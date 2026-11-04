@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:led_panel/data/models/led_panel/animation_configs/crawl_config_model.dart';
 import 'package:led_panel/data/models/led_panel/animation_configs/scramble_config_model.dart';
 import 'package:led_panel/data/models/led_panel/animation_configs/typewriter_config_model.dart';
@@ -5,6 +6,7 @@ import 'package:led_panel/data/models/led_panel/animation_configs/wave_config_mo
 import 'package:led_panel/data/models/led_panel/animation_configs/animation_config_model.dart';
 import 'package:led_panel/data/models/led_panel/animation_configs/marquee_config_model.dart';
 import 'package:led_panel/data/models/led_panel/animation_configs/none_config_model.dart';
+import 'package:led_panel/presentation/icons/animation_icons.dart';
 import 'package:led_panel/presentation/widgets/fields/animation_fields/animation_fields.dart';
 import 'package:led_panel/presentation/widgets/fields/animation_fields/crawl_fields.dart';
 import 'package:led_panel/presentation/widgets/fields/animation_fields/marquee_fields.dart';
@@ -25,7 +27,7 @@ enum AnimationTypeEnum {
   /// No animation, static text
   none(
     label: 'None',
-    asset: 'assets/images/animation_icons/none.png',
+    icon: AnimationIcons.none,
     fromJson: NoneConfigModel.fromJson,
     defaultConfigFactory: NoneConfigModel.new,
     fields: NoneFields(),
@@ -35,7 +37,7 @@ enum AnimationTypeEnum {
   /// Scrolling text from one side to the other
   marquee(
     label: 'Marquee',
-    asset: 'assets/images/animation_icons/marquee.png',
+    icon: AnimationIcons.marquee,
     fromJson: MarqueeConfigModel.fromJson,
     defaultConfigFactory: MarqueeConfigModel.new,
     fields: MarqueeFields(),
@@ -45,7 +47,7 @@ enum AnimationTypeEnum {
   /// Text appears one character at a time
   typewriter(
     label: 'Typewriter',
-    asset: 'assets/images/animation_icons/typewriter.png',
+    icon: AnimationIcons.typewriter,
     fromJson: TypewriterConfigModel.fromJson,
     defaultConfigFactory: TypewriterConfigModel.new,
     fields: TypewriterFields(),
@@ -55,7 +57,7 @@ enum AnimationTypeEnum {
   /// Text appears in a wave-like motion
   wave(
     label: 'Wave',
-    asset: 'assets/images/animation_icons/wave.png',
+    icon: AnimationIcons.wave,
     fromJson: WaveConfigModel.fromJson,
     defaultConfigFactory: WaveConfigModel.new,
     fields: WaveFields(),
@@ -65,7 +67,7 @@ enum AnimationTypeEnum {
   /// Text appears in a scrambled manner before revealing the final message
   scramble(
     label: 'Scramble',
-    asset: 'assets/images/animation_icons/scramble.png',
+    icon: AnimationIcons.scramble,
     fromJson: ScrambleConfigModel.fromJson,
     defaultConfigFactory: ScrambleConfigModel.new,
     fields: ScrambleFields(),
@@ -75,7 +77,7 @@ enum AnimationTypeEnum {
   /// Text appears to crawl across the screen (STAR WARS style)
   crawl(
     label: 'Crawl',
-    asset: 'assets/images/animation_icons/crawl.png',
+    icon: AnimationIcons.crawl,
     fromJson: CrawlConfigModel.fromJson,
     defaultConfigFactory: CrawlConfigModel.new,
     fields: CrawlFields(),
@@ -84,7 +86,7 @@ enum AnimationTypeEnum {
 
   const AnimationTypeEnum({
     required this.label,
-    required this.asset,
+    required this.icon,
     required this.fromJson,
     required this.defaultConfigFactory,
     required this.fields,
@@ -93,8 +95,8 @@ enum AnimationTypeEnum {
 
   /// The human-readable label for the animation type.
   final String label;
-  /// The path to the asset representing the animation type.
-  final String asset;
+  /// The icon representing the animation type.
+  final IconData icon;
   /// A function to deserialize the animation configuration from JSON.
   final Function fromJson;
   /// A factory function to create a default configuration for the animation type.

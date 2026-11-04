@@ -43,14 +43,10 @@ class AnimationOption extends StatelessWidget {
             ),
           ),
           clipBehavior: .antiAlias,
-          child: Image.asset(
-            animationType.asset,
-            fit: .scaleDown,
-            errorBuilder: (_, _, _) => Icon(
-              Icons.animation,
-              size: AppSizes.iconMd,
-              color: context.colors.onSurface,
-            ),
+          child: Icon(
+            animationType.icon,
+            size: AppSizes.iconMd,
+            color: selected ? context.colors.primary : context.colors.onSurface,
           ),
         ),
       ),

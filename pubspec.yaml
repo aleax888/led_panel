@@ -38,6 +38,16 @@ flutter:
   generate: true
 
   fonts:
+    # Icons
+    - family: AnimationIcons
+      fonts:
+        - asset: assets/icons/animation_icons.ttf
+    
+    - family: DotShapeIcons
+      fonts:
+        - asset: assets/icons/dot_shape_icons.ttf
+
+    # Fonts 
     - family: IntelOneMono
       fonts:
         - asset: assets/fonts/IntelOneMono/IntelOneMono-Regular.ttf

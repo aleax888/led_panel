@@ -43,15 +43,7 @@ class ShapeOption extends StatelessWidget {
             ),
           ),
           clipBehavior: .antiAlias,
-          child: Image.asset(
-            animationType.asset,
-            fit: .contain,
-            errorBuilder: (_, _, _) => Icon(
-              Icons.animation,
-              size: AppSizes.iconMd,
-              color: context.colors.onSurface,
-            ),
-          ),
+          child: Icon(animationType.icon, color: context.colors.onSurface),
         ),
       ),
     );
