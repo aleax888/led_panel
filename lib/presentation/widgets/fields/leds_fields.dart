@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:led_panel/presentation/widgets/selector/selector_factory.dart';
 import 'package:led_panel/utils/extensions/context_extension.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:led_panel/bloc/configs/leds/leds_cubit.dart';
 import 'package:led_panel/data/models/led_panel/animation_configs/leds_config_model.dart';
 import 'package:led_panel/presentation/widgets/color_picker/color_picker_field.dart';
 import 'package:led_panel/presentation/widgets/numeric_value_selector/numeric_value_selector.dart';
-import 'package:led_panel/presentation/widgets/shape_selector/shape_selector.dart';
 
 /// Class that builds the LED fields for the LED configuration.
 class LedsFields {
@@ -30,8 +30,9 @@ class LedsFields {
       ),
 
       // Shape ----------------------------------------------
-      ShapeSelector(
-        selectedShape: config.shape,
+      SelectorFactory.shape(
+        context,
+        selectedValue: config.shape,
         onChanged: (shape) => ledsCubit.onShapeChanged(shape),
       ),
 

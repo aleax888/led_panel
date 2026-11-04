@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:led_panel/presentation/widgets/selector/selector_factory.dart';
 import 'package:led_panel/utils/extensions/context_extension.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:led_panel/bloc/configs/text/text_cubit.dart';
 import 'package:led_panel/data/models/led_panel/text_config_model.dart';
 import 'package:led_panel/presentation/widgets/color_picker/color_picker_field.dart';
-import 'package:led_panel/presentation/widgets/font_family_selector/font_family_selector.dart';
 import 'package:led_panel/presentation/widgets/numeric_value_selector/numeric_value_selector.dart';
 
 /// Class that builds the text fields for the text configuration.
@@ -42,8 +42,9 @@ class TextFields {
       ),
 
       // Font Family ----------------------------------------------
-      FontFamilySelector(
-        selectedFontFamily: config.fontFamily,
+      SelectorFactory.fontFamily(
+        context,
+        selectedValue: config.fontFamily,
         onChanged: (fontFamily) => textCubit.onFontFamilyChanged(fontFamily),
       ),
 

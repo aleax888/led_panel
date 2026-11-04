@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:led_panel/presentation/widgets/selector/selector_factory.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:led_panel/bloc/locale/locale_cubit.dart';
-import 'package:led_panel/presentation/widgets/locale_selector/locale_selector.dart';
 import 'package:led_panel/utils/extensions/context_extension.dart';
 
 /// A dialog widget that allows users to select a locale from a list of available locales.
@@ -15,8 +15,9 @@ class LocaleSelectionDialog extends StatelessWidget {
       title: Text(context.locale.locale, style: context.textTheme.titleLarge),
       content: SizedBox(
         width: double.maxFinite,
-        child: LocaleSelector(
-          selectedLocale: localeCubit.state.locale,
+        child: SelectorFactory.locale(
+          context,
+          selectedValue: localeCubit.state.locale,
           onChanged: (locale) {
             localeCubit.changeLocaleMode(locale);
             Navigator.pop(context);

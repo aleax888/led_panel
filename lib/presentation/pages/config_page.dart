@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:led_panel/presentation/widgets/selector/selector_factory.dart';
 
 import 'package:led_panel/bloc/led_panel/led_panel_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -12,8 +13,6 @@ import 'package:led_panel/presentation/widgets/fields/text_fields.dart';
 
 import 'package:led_panel/utils/extensions/context_extension.dart';
 import 'package:led_panel/presentation/pages/display_page.dart';
-import 'package:led_panel/presentation/widgets/animation_selector/animation_selector.dart';
-import 'package:led_panel/presentation/widgets/background_selector.dart/background_selector.dart';
 import 'package:led_panel/presentation/widgets/led_panel/led_panel.dart';
 import 'package:led_panel/presentation/widgets/multi_tabs/multi_tabs_view.dart';
 import 'package:led_panel/presentation/widgets/multi_tabs/separated_list_tab.dart';
@@ -173,8 +172,9 @@ class _ConfigPageState extends State<ConfigPage>
                     SeparatedListTab(
                       children: [
                         // Animation Type ----------------------------------------------
-                        AnimationSelector(
-                          selectedAnimation: context
+                        SelectorFactory.animation(
+                          context,
+                          selectedValue: context
                               .watch<LedPanelBloc>()
                               .state
                               .config
@@ -200,8 +200,9 @@ class _ConfigPageState extends State<ConfigPage>
                     SeparatedListTab(
                       children: [
                         // Background Type ----------------------------------------------
-                        BackgroundSelector(
-                          selectedBackground: context
+                        SelectorFactory.background(
+                          context,
+                          selectedValue: context
                               .watch<LedPanelBloc>()
                               .state
                               .config

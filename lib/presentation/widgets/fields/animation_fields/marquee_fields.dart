@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:led_panel/presentation/widgets/selector/selector_factory.dart';
 import 'package:led_panel/utils/extensions/context_extension.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:led_panel/bloc/configs/animations/marquee/marquee_cubit.dart';
-import 'package:led_panel/data/enums/marquee_direction_enum.dart';
 import 'package:led_panel/data/models/led_panel/animation_configs/animation_config_model.dart';
-import 'package:led_panel/presentation/widgets/direction_selector/direction_selector.dart';
 import 'package:led_panel/presentation/widgets/fields/animation_fields/animation_fields.dart';
 import 'package:led_panel/presentation/widgets/numeric_value_selector/numeric_value_selector.dart';
 
@@ -25,9 +24,9 @@ class MarqueeFields extends AnimationFields {
 
     return [
       // Direction ----------------------------------------------
-      DirectionSelector(
-        options: MarqueeDirectionEnum.values,
-        selectedDirection: config.direction,
+      SelectorFactory.marqueeDirection(
+        context,
+        selectedValue: config.direction,
         onChanged: (direction) => marqueeCubit.onDirectionChanged(direction),
       ),
 

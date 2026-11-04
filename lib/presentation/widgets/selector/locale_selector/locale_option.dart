@@ -1,49 +1,50 @@
 import 'package:flutter/material.dart';
-import 'package:led_panel/theme/constants/app_spacing.dart';
 import 'package:led_panel/utils/extensions/localization_extensions.dart';
-import 'package:led_panel/data/enums/dot_shape_enum.dart';
+import 'package:led_panel/data/enums/locale_enum.dart';
+import 'package:led_panel/theme/constants/app_radius.dart';
+import 'package:led_panel/theme/constants/app_sizes.dart';
+import 'package:led_panel/theme/constants/app_spacing.dart';
 import 'package:led_panel/utils/extensions/context_extension.dart';
 
-import 'package:led_panel/theme/constants/app_sizes.dart';
-
-/// Displays a selectable shape option.
-class ShapeOption extends StatelessWidget {
-  final DotShapeEnum animationType;
+/// Displays a selectable locale option.
+class LocaleOption extends StatelessWidget {
+  final LocaleEnum locale;
   final bool selected;
   final VoidCallback? onTap;
 
-  const ShapeOption({
+  const LocaleOption({
     super.key,
-    required this.animationType,
+    required this.locale,
     this.selected = false,
     this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
+    final String label = locale.localizedLabel(context.locale);
+
     return Semantics(
       button: true,
       selected: selected,
-      label: animationType.localizedLabel(context.locale),
+      label: label,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(AppSizes.avatarLg),
+        borderRadius: AppRadius.borderRadiusLg,
         child: Container(
-          width: AppSizes.avatarLg,
-          height: AppSizes.avatarLg,
-          padding: AppSpacing.listItemPadding,
+          padding: AppSpacing.cardPadding,
           decoration: BoxDecoration(
             color: context.colors.surface,
-            shape: .circle,
             border: Border.all(
               color: selected ? context.colors.primary : context.colors.outline,
               width: selected
                   ? AppSizes.borderWidthThick
                   : AppSizes.borderWidthThin,
             ),
+            borderRadius: AppRadius.borderRadiusLg,
           ),
-          clipBehavior: .antiAlias,
-          child: Icon(animationType.icon, color: context.colors.onSurface),
+          child: Center(
+            child: Text(label, style: context.textTheme.labelLarge),
+          ),
         ),
       ),
     );
