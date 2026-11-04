@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:led_panel/presentation/widgets/selector/selector_factory.dart';
+import 'package:led_panel/presentation/widgets/option_selector/option_selector_factory.dart';
 import 'package:led_panel/utils/extensions/context_extension.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:led_panel/bloc/configs/animations/crawl/crawl_cubit.dart';
@@ -24,7 +24,7 @@ class CrawlFields extends AnimationFields {
 
     return [
       // Direction ----------------------------------------------
-      SelectorFactory.crawlDirection(
+      OptionSelectorFactory.crawlDirection(
         context,
         selectedValue: config.direction,
         onChanged: (direction) => crawlCubit.onDirectionChanged(direction),

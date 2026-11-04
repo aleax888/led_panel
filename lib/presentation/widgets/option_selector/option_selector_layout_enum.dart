@@ -1,2 +1,2 @@
 /// How a selector distributes its options horizontally.
-enum SelectorLayoutEnum { scrollable, expanded }
+enum OptionSelectorLayoutEnum { scrollable, expanded }

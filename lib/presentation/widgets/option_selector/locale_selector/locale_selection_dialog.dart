@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:led_panel/presentation/widgets/selector/selector_factory.dart';
+import 'package:led_panel/presentation/widgets/option_selector/option_selector_factory.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:led_panel/bloc/locale/locale_cubit.dart';
 import 'package:led_panel/utils/extensions/context_extension.dart';
@@ -15,7 +15,7 @@ class LocaleSelectionDialog extends StatelessWidget {
       title: Text(context.locale.locale, style: context.textTheme.titleLarge),
       content: SizedBox(
         width: double.maxFinite,
-        child: SelectorFactory.locale(
+        child: OptionSelectorFactory.locale(
           context,
           selectedValue: localeCubit.state.locale,
           onChanged: (locale) {

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:led_panel/bloc/theme/theme_cubit.dart';
-import 'package:led_panel/presentation/widgets/selector/locale_selector/locale_selection_dialog.dart';
+import 'package:led_panel/presentation/widgets/option_selector/locale_selector/locale_selection_dialog.dart';
 import 'package:led_panel/utils/extensions/context_extension.dart';
 import 'package:led_panel/presentation/widgets/app_version.dart';
 import 'package:led_panel/presentation/widgets/side_menu/side_menu_option.dart';

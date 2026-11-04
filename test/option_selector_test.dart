@@ -8,12 +8,12 @@ import 'package:led_panel/data/enums/locale_enum.dart';
 import 'package:led_panel/data/enums/crawl_direction_enum.dart';
 import 'package:led_panel/data/enums/marquee_direction_enum.dart';
 import 'package:led_panel/presentation/widgets/input_label.dart';
-import 'package:led_panel/presentation/widgets/selector/option_selector.dart';
-import 'package:led_panel/presentation/widgets/selector/selector_factory.dart';
-import 'package:led_panel/presentation/widgets/selector/selector_layout_enum.dart';
+import 'package:led_panel/presentation/widgets/option_selector/option_selector.dart';
+import 'package:led_panel/presentation/widgets/option_selector/option_selector_factory.dart';
+import 'package:led_panel/presentation/widgets/option_selector/option_selector_layout_enum.dart';
 
 void main() {
-  for (final layout in SelectorLayoutEnum.values) {
+  for (final layout in OptionSelectorLayoutEnum.values) {
     testWidgets('$layout emits values and reflects parent selection', (
       tester,
     ) async {
@@ -79,28 +79,28 @@ void main() {
     tester,
   ) async {
     final factories = <Widget Function(BuildContext)>[
-      (context) => SelectorFactory.animation(
+      (context) => OptionSelectorFactory.animation(
         context,
         selectedValue: AnimationTypeEnum.values.first,
       ),
-      (context) => SelectorFactory.background(
+      (context) => OptionSelectorFactory.background(
         context,
         selectedValue: BackgroundTypeEnum.values.first,
       ),
-      (context) => SelectorFactory.shape(
+      (context) => OptionSelectorFactory.shape(
         context,
         selectedValue: DotShapeEnum.values.first,
       ),
-      (context) => SelectorFactory.fontFamily(context, selectedValue: 'Roboto'),
-      (context) => SelectorFactory.locale(
+      (context) => OptionSelectorFactory.fontFamily(context, selectedValue: 'Roboto'),
+      (context) => OptionSelectorFactory.locale(
         context,
         selectedValue: LocaleEnum.values.first,
       ),
-      (context) => SelectorFactory.crawlDirection(
+      (context) => OptionSelectorFactory.crawlDirection(
         context,
         selectedValue: CrawlTextDirectionEnum.values.first,
       ),
-      (context) => SelectorFactory.marqueeDirection(
+      (context) => OptionSelectorFactory.marqueeDirection(
         context,
         selectedValue: MarqueeDirectionEnum.values.first,
       ),

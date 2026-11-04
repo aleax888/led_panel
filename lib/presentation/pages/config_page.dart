@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:led_panel/presentation/widgets/selector/selector_factory.dart';
+import 'package:led_panel/presentation/widgets/option_selector/option_selector_factory.dart';
 
 import 'package:led_panel/bloc/led_panel/led_panel_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -172,7 +172,7 @@ class _ConfigPageState extends State<ConfigPage>
                     SeparatedListTab(
                       children: [
                         // Animation Type ----------------------------------------------
-                        SelectorFactory.animation(
+                        OptionSelectorFactory.animation(
                           context,
                           selectedValue: context
                               .watch<LedPanelBloc>()
@@ -200,7 +200,7 @@ class _ConfigPageState extends State<ConfigPage>
                     SeparatedListTab(
                       children: [
                         // Background Type ----------------------------------------------
-                        SelectorFactory.background(
+                        OptionSelectorFactory.background(
                           context,
                           selectedValue: context
                               .watch<LedPanelBloc>()

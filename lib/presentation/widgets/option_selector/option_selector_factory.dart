@@ -2,23 +2,23 @@ import 'package:flutter/material.dart';
 import 'package:led_panel/utils/extensions/context_extension.dart';
 import 'package:led_panel/utils/extensions/localization_extensions.dart';
 import 'package:led_panel/theme/constants/app_typography.dart';
-import 'package:led_panel/presentation/widgets/selector/option_selector.dart';
-import 'package:led_panel/presentation/widgets/selector/selector_layout_enum.dart';
+import 'package:led_panel/presentation/widgets/option_selector/option_selector.dart';
+import 'package:led_panel/presentation/widgets/option_selector/option_selector_layout_enum.dart';
 import 'package:led_panel/data/enums/animation_type_enum.dart';
-import 'package:led_panel/presentation/widgets/selector/animation_selector/animation_option.dart';
+import 'package:led_panel/presentation/widgets/option_selector/animation_selector/animation_option.dart';
 import 'package:led_panel/data/enums/background_type_enum.dart';
-import 'package:led_panel/presentation/widgets/selector/background_selector/background_option.dart';
+import 'package:led_panel/presentation/widgets/option_selector/background_selector/background_option.dart';
 import 'package:led_panel/data/enums/dot_shape_enum.dart';
-import 'package:led_panel/presentation/widgets/selector/shape_selector/shape_option.dart';
-import 'package:led_panel/presentation/widgets/selector/font_family_selector/font_family_option.dart';
+import 'package:led_panel/presentation/widgets/option_selector/shape_selector/shape_option.dart';
+import 'package:led_panel/presentation/widgets/option_selector/font_family_selector/font_family_option.dart';
 import 'package:led_panel/data/enums/locale_enum.dart';
-import 'package:led_panel/presentation/widgets/selector/locale_selector/locale_option.dart';
+import 'package:led_panel/presentation/widgets/option_selector/locale_selector/locale_option.dart';
 import 'package:led_panel/data/enums/crawl_direction_enum.dart';
-import 'package:led_panel/presentation/widgets/selector/direction_selector/direction_selector_option.dart';
+import 'package:led_panel/presentation/widgets/option_selector/direction_selector/direction_selector_option.dart';
 import 'package:led_panel/data/enums/marquee_direction_enum.dart';
 
 /// Typed configurations for the shared option selector.
-abstract final class SelectorFactory {
+abstract final class OptionSelectorFactory {
   static const _fontFamilies = [
     AppTypography.fontRoboto,
     AppTypography.fontIntelOneMono,
@@ -118,7 +118,7 @@ abstract final class SelectorFactory {
     selectedValue: selectedValue,
     onChanged: onChanged,
     label: context.locale.direction,
-    layout: SelectorLayoutEnum.expanded,
+    layout: OptionSelectorLayoutEnum.expanded,
     optionBuilder: (context, value, selected, onTap) => DirectionSelectorOption(
       label: value.localizedLabel(context.locale),
       icon: value.icon,
@@ -138,7 +138,7 @@ abstract final class SelectorFactory {
     selectedValue: selectedValue,
     onChanged: onChanged,
     label: context.locale.direction,
-    layout: SelectorLayoutEnum.expanded,
+    layout: OptionSelectorLayoutEnum.expanded,
     optionBuilder: (context, value, selected, onTap) => DirectionSelectorOption(
       label: value.localizedLabel(context.locale),
       icon: value.icon,
