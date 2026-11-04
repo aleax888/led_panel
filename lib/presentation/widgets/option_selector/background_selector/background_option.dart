@@ -42,7 +42,7 @@ class BackgroundOption extends StatelessWidget {
           child: Icon(
             backgroundType.icon,
             size: AppSizes.iconMd,
-            color: context.colors.onSurface,
+            color: selected ? context.colors.primary : context.colors.onSurface,
           ),
         ),
       ),

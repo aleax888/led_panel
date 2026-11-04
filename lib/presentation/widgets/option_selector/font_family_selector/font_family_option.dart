@@ -44,6 +44,9 @@ class FontFamilyOption extends StatelessWidget {
             'Aa',
             style: context.textTheme.headlineLarge?.copyWith(
               fontFamily: fontFamily,
+              color: selected
+                  ? context.colors.primary
+                  : null,
             ),
           ),
         ),

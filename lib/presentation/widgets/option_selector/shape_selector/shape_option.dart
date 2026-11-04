@@ -43,7 +43,10 @@ class ShapeOption extends StatelessWidget {
             ),
           ),
           clipBehavior: .antiAlias,
-          child: Icon(shape.icon, color: context.colors.onSurface),
+          child: Icon(
+            shape.icon,
+            color: selected ? context.colors.primary : context.colors.onSurface,
+          ),
         ),
       ),
     );

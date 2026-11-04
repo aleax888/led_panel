@@ -43,7 +43,12 @@ class LocaleOption extends StatelessWidget {
             borderRadius: AppRadius.borderRadiusLg,
           ),
           child: Center(
-            child: Text(label, style: context.textTheme.labelLarge),
+            child: Text(
+              label,
+              style: context.textTheme.labelLarge?.copyWith(
+                color: selected ? context.colors.primary : null,
+              ),
+            ),
           ),
         ),
       ),

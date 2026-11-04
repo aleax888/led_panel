@@ -112,6 +112,7 @@ class _HomePageState extends State<HomePage> {
                                         .textTheme
                                         .headlineLarge
                                         ?.fontSize,
+                                    color: context.colors.onPrimary,
                                   ),
                                 ),
                               ),
