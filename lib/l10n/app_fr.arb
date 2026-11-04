@@ -85,5 +85,6 @@
   "tomorrow": "Demain",
   "pasteTheConfig": "Collez la configuration...",
   "importError": "Erreur lors de l’importation",
-  "importConfig": "Importer la configuration"
+  "importConfig": "Importer la configuration",
+  "invalidValue": "Valeur invalide"
 }

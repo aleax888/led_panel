@@ -85,5 +85,6 @@
   "tomorrow": "Tomorrow",
   "pasteTheConfig": "Paste the config...",
   "importError": "Import error",
-  "importConfig": "Import configuration"
+  "importConfig": "Import configuration",
+  "invalidValue": "Invalid value"
 }

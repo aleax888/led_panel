@@ -30,7 +30,7 @@ class TextFields {
         onChanged: (message) => textCubit.onMessageChanged(message),
         onEditingComplete: () => focusNode.unfocus(),
         onTapOutside: (event) => focusNode.unfocus(),
-        maxLines: 2,
+        maxLines: 4,
         minLines: 1,
         decoration: InputDecoration(hintText: context.locale.typeYourMessage),
       ),

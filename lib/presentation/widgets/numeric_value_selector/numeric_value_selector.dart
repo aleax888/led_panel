@@ -3,6 +3,7 @@ import 'package:led_panel/presentation/widgets/input_label.dart';
 import 'package:led_panel/presentation/widgets/numeric_value_selector/step_button.dart';
 import 'package:led_panel/theme/constants/app_spacing.dart';
 import 'package:led_panel/utils/extensions/context_extension.dart';
+import 'package:led_panel/utils/toast_handler.dart';
 
 /// Provides synchronized slider, step button, and text field value controls.
 class NumericValueSelector extends StatefulWidget {
@@ -38,6 +39,8 @@ class NumericValueSelector extends StatefulWidget {
 }
 
 class _NumericValueSelectorState extends State<NumericValueSelector> {
+  late final FocusNode _focusNode = FocusNode()
+    ..addListener(_handleFocusChanged);
   late int _currentValue = widget.value;
   late final TextEditingController _textController = TextEditingController(
     text: _currentValue.toString(),
@@ -54,13 +57,16 @@ class _NumericValueSelectorState extends State<NumericValueSelector> {
     if (widget.value != oldWidget.value) {
       setState(() {
         _currentValue = widget.value;
-        _textController.text = _currentValue.toString();
+        if (!_focusNode.hasFocus) {
+          _textController.text = _currentValue.toString();
+        }
       });
     }
   }
 
   @override
   void dispose() {
+    _focusNode.dispose();
     _textController.dispose();
     super.dispose();
   }
@@ -76,14 +82,17 @@ class _NumericValueSelectorState extends State<NumericValueSelector> {
           crossAxisAlignment: .start,
           children: [
             // Label ----------------------------------------------
-            Expanded(child: InputLabel(label: widget.label)),
+            Expanded(flex: 4, child: InputLabel(label: widget.label)),
 
             // Text input ----------------------------------------------
             Expanded(
               flex: 2,
-              child: TextField(
+              child: TextFormField(
                 controller: _textController,
+                focusNode: _focusNode,
                 onChanged: _applyTypedValue,
+                onEditingComplete: () => FocusScope.of(context).unfocus(),
+                onTapOutside: (event) => FocusScope.of(context).unfocus(),
                 keyboardType: .number,
                 textAlign: .end,
                 decoration: InputDecoration(
@@ -95,7 +104,7 @@ class _NumericValueSelectorState extends State<NumericValueSelector> {
                         )
                       : null,
                 ),
-                style: Theme.of(context).textTheme.titleMedium,
+                style: context.textTheme.titleMedium,
               ),
             ),
           ],
@@ -149,24 +158,36 @@ class _NumericValueSelectorState extends State<NumericValueSelector> {
 
   void _incrementValue() => _applyValue(_currentValue + widget.incrementStep);
 
-  /// Applies a manually entered value, updating the field only when clamping
-  /// is needed so typing is not interrupted.
+  /// Applies valid input without changing text or interrupting typing.
   void _applyTypedValue(String rawValue) {
-    if (rawValue.isEmpty) return;
-
     final int? typedValue = int.tryParse(rawValue);
-    if (typedValue == null) return;
-
-    final int clampedValue = typedValue.clamp(widget.minValue, widget.maxValue);
-    setState(() => _currentValue = clampedValue);
-    widget.onChanged?.call(clampedValue);
-
-    if (clampedValue != typedValue) {
-      _textController
-        ..text = clampedValue.toString()
-        ..selection = TextSelection.collapsed(
-          offset: _textController.text.length,
-        );
+    if (typedValue == null ||
+        typedValue < widget.minValue ||
+        typedValue > widget.maxValue) {
+      return;
     }
+
+    setState(() => _currentValue = typedValue);
+    widget.onChanged?.call(typedValue);
+  }
+
+  void _handleFocusChanged() {
+    if (_focusNode.hasFocus) return;
+
+    final int? typedValue = int.tryParse(_textController.text);
+    if (typedValue != null &&
+        typedValue >= widget.minValue &&
+        typedValue <= widget.maxValue) {
+      return;
+    }
+
+    final int correctedValue = (typedValue ?? _currentValue).clamp(
+      widget.minValue,
+      widget.maxValue,
+    );
+    _applyValue(correctedValue);
+    ToastHandler.showWarning(
+      '${context.locale.invalidValue} [${widget.minValue}–${widget.maxValue}].',
+    );
   }
 }

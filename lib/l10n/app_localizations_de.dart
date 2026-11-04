@@ -266,4 +266,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get importConfig => 'Konfiguration importieren';
+
+  @override
+  String get invalidValue => 'Ungültiger Wert';
 }
