@@ -5,6 +5,7 @@ import 'package:led_panel/presentation/widgets/color_picker/color_option.dart';
 import 'package:led_panel/presentation/widgets/color_picker/color_picker_dialog.dart';
 import 'package:led_panel/presentation/widgets/color_picker/color_preview.dart';
 import 'package:led_panel/presentation/widgets/input_label.dart';
+import 'package:led_panel/presentation/widgets/layout/app_fading_scroll.dart';
 import 'package:led_panel/theme/constants/app_radius.dart';
 import 'package:led_panel/theme/constants/app_sizes.dart';
 import 'package:led_panel/theme/constants/app_spacing.dart';
@@ -86,8 +87,7 @@ class _ColorPickerFieldState extends State<ColorPickerField> {
 
         // Options ----------------------------------------------
         Expanded(
-          child: SingleChildScrollView(
-            scrollDirection: .horizontal,
+          child: AppFadingScroll(
             child: Row(
               spacing: AppSpacing.sm,
               children: [

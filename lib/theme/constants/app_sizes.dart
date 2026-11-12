@@ -59,6 +59,7 @@ class AppSizes {
   // Layout general
   // ---------------------------------------------------------------------
   static const double maxContentWidth = 600;
+  static const double scrollFadeExtent = 24;
   static const double dividerThickness = 1;
 
   // ---------------------------------------------------------------------

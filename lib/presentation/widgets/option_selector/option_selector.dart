@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:led_panel/presentation/widgets/layout/app_fading_scroll.dart';
 import 'package:led_panel/presentation/widgets/input_label.dart';
 import 'package:led_panel/presentation/widgets/option_selector/option_selector_layout_enum.dart';
 import 'package:led_panel/theme/constants/app_sizes.dart';
@@ -48,14 +49,17 @@ class OptionSelector<T> extends StatelessWidget {
           ? AppSizes.avatarMd
           : AppSizes.avatarLg,
       child: switch (layout) {
-        OptionSelectorLayoutEnum.scrollable => ListView.separated(
-          scrollDirection: Axis.horizontal,
-          physics: const BouncingScrollPhysics(),
-          padding: const EdgeInsets.only(top: AppSpacing.sm),
-          itemCount: options.length,
-          separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.sm),
-          itemBuilder: (context, index) =>
-              _buildOption(context, options[index]),
+        OptionSelectorLayoutEnum.scrollable => AppFadingScroll.builder(
+          scrollableBuilder: (context, controller) => ListView.separated(
+            controller: controller,
+            scrollDirection: Axis.horizontal,
+            physics: const BouncingScrollPhysics(),
+            padding: const EdgeInsets.only(top: AppSpacing.sm),
+            itemCount: options.length,
+            separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.sm),
+            itemBuilder: (context, index) =>
+                _buildOption(context, options[index]),
+          ),
         ),
         OptionSelectorLayoutEnum.expanded => Row(
           spacing: AppSpacing.md,
