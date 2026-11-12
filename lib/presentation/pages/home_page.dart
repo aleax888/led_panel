@@ -83,28 +83,7 @@ class _HomePageState extends State<HomePage> {
                                   style: ElevatedButton.styleFrom(
                                     padding: EdgeInsets.zero,
                                   ),
-                                  onPressed: () async {
-                                    try {
-                                      final config =
-                                          LedPanelConfigModel.fromJson(
-                                            jsonDecode(
-                                              await showDialog<String?>(
-                                                    context: context,
-                                                    builder: (_) =>
-                                                        _ImportConfigDialog(),
-                                                  ) ??
-                                                  '',
-                                            ),
-                                          );
-                                      _goToConfig(config);
-                                    } catch (e) {
-                                      if (mounted) {
-                                        ToastHandler.showError(
-                                          context.locale.importError,
-                                        );
-                                      }
-                                    }
-                                  },
+                                  onPressed: _importConfig,
                                   child: Icon(
                                     Icons.import_export_outlined,
                                     size: context
@@ -162,6 +141,22 @@ class _HomePageState extends State<HomePage> {
         );
       },
     );
+  }
+
+  Future<void> _importConfig() async {
+    final json = await showDialog<String>(
+      context: context,
+      builder: (_) => _ImportConfigDialog(),
+    );
+    // The page may have been removed while the dialog was open.
+    if (!mounted || json == null) return;
+
+    try {
+      final config = LedPanelConfigModel.fromJson(jsonDecode(json));
+      _goToConfig(config);
+    } catch (_) {
+      ToastHandler.showError(context.locale.importError);
+    }
   }
 
   void _goToConfig([LedPanelConfigModel? initialConfig]) {
