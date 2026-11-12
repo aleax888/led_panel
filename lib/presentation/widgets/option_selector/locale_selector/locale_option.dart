@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:led_panel/utils/extensions/localization_extensions.dart';
 import 'package:led_panel/data/enums/locale_enum.dart';
 import 'package:led_panel/theme/constants/app_radius.dart';
 import 'package:led_panel/theme/constants/app_sizes.dart';
@@ -21,7 +20,7 @@ class LocaleOption extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final String label = locale.localizedLabel(context.locale);
+    final String label = locale.label;
 
     return Semantics(
       button: true,
@@ -43,11 +42,23 @@ class LocaleOption extends StatelessWidget {
             borderRadius: AppRadius.borderRadiusLg,
           ),
           child: Center(
-            child: Text(
-              label,
-              style: context.textTheme.labelLarge?.copyWith(
-                color: selected ? context.colors.primary : null,
-              ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              spacing: AppSpacing.sm,
+              children: [
+                ExcludeSemantics(
+                  child: Text(
+                    locale.flagEmoji,
+                    style: context.textTheme.titleLarge,
+                  ),
+                ),
+                Text(
+                  '$label (${locale.countryCode})',
+                  style: context.textTheme.labelLarge?.copyWith(
+                    color: selected ? context.colors.primary : null,
+                  ),
+                ),
+              ],
             ),
           ),
         ),
