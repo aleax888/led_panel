@@ -49,16 +49,12 @@ class OptionSelector<T> extends StatelessWidget {
           ? AppSizes.avatarMd
           : AppSizes.avatarLg,
       child: switch (layout) {
-        OptionSelectorLayoutEnum.scrollable => AppFadingScroll.builder(
-          scrollableBuilder: (context, controller) => ListView.separated(
-            controller: controller,
-            scrollDirection: Axis.horizontal,
-            physics: const BouncingScrollPhysics(),
-            padding: const EdgeInsets.only(top: AppSpacing.sm),
-            itemCount: options.length,
-            separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.sm),
-            itemBuilder: (context, index) =>
-                _buildOption(context, options[index]),
+        OptionSelectorLayoutEnum.scrollable => Padding(
+          padding: const EdgeInsets.only(top: AppSpacing.sm),
+          child: AppFadingScroll.items(
+            initialSelectedIndex: options.indexOf(selectedValue),
+            spacing: AppSpacing.sm,
+            items: [for (final value in options) _buildOption(context, value)],
           ),
         ),
         OptionSelectorLayoutEnum.expanded => Row(

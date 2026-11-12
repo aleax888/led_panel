@@ -87,15 +87,18 @@ class _ColorPickerFieldState extends State<ColorPickerField> {
 
         // Options ----------------------------------------------
         Expanded(
-          child: AppFadingScroll(
-            child: Row(
-              spacing: AppSpacing.sm,
-              children: [
-                ..._colorOptions.map(
-                  (e) => ColorOption(color: e, onTap: () => _onColorChanged(e)),
-                ),
-              ],
+          child: AppFadingScroll.items(
+            // Restored colors are plain Color instances, whereas palette
+            // entries may be MaterialColor swatches. Compare displayed values.
+            initialSelectedIndex: _colorOptions.indexWhere(
+              (color) => color.toARGB32() == _selectedColor.toARGB32(),
             ),
+            spacing: AppSpacing.sm,
+            items: [
+              ..._colorOptions.map(
+                (e) => ColorOption(color: e, onTap: () => _onColorChanged(e)),
+              ),
+            ],
           ),
         ),
       ],

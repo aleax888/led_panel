@@ -119,7 +119,7 @@ void main() {
         find.byType(InputLabel),
         index == 4 ? findsNothing : findsOneWidget,
       );
-      expect(find.byType(ListView), index < 5 ? findsOneWidget : findsNothing);
+      expect(find.byType(Scrollable), index < 5 ? findsOneWidget : findsNothing);
       final inkWells = tester.widgetList<InkWell>(find.byType(InkWell));
       expect(inkWells, isNotEmpty);
       expect(inkWells.every((option) => option.onTap == null), isTrue);
