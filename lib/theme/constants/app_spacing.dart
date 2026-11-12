@@ -20,9 +20,32 @@ class AppSpacing {
   // ---------------------------------------------------------------------
   // Paddings reutilizables
   // ---------------------------------------------------------------------
-  static const EdgeInsets screenPadding = EdgeInsets.symmetric(horizontal: md);
+  /// Horizontal inset for fixed page content. Scrollables own their padding.
+  static const EdgeInsets pageHorizontalPadding = EdgeInsets.symmetric(
+    horizontal: md,
+  );
+  static const double pageTopSpacing = md;
+  static const double tabsContentGap = lg;
+  static const EdgeInsets tabContentPadding = EdgeInsets.fromLTRB(
+    md,
+    md,
+    md,
+    lg,
+  );
+
+  // Compatibility alias for existing component consumers.
+  static const EdgeInsets screenPadding = pageHorizontalPadding;
   static const EdgeInsets cardPadding = EdgeInsets.all(md);
-  static const EdgeInsets buttonPadding = EdgeInsets.symmetric(horizontal: lg, vertical: sm);
-  static const EdgeInsets inputPadding = EdgeInsets.symmetric(horizontal: md, vertical: sm);
-  static const EdgeInsets listItemPadding = EdgeInsets.symmetric(horizontal: md, vertical: xs);
+  static const EdgeInsets buttonPadding = EdgeInsets.symmetric(
+    horizontal: lg,
+    vertical: sm,
+  );
+  static const EdgeInsets inputPadding = EdgeInsets.symmetric(
+    horizontal: md,
+    vertical: sm,
+  );
+  static const EdgeInsets listItemPadding = EdgeInsets.symmetric(
+    horizontal: md,
+    vertical: xs,
+  );
 }

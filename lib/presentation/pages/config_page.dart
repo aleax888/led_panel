@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:led_panel/presentation/widgets/layout/app_page_body.dart';
+
 import 'package:flutter/material.dart';
 import 'package:led_panel/presentation/widgets/option_selector/option_selector_factory.dart';
 
@@ -58,6 +60,7 @@ class _ConfigPageState extends State<ConfigPage>
 
   @override
   void dispose() {
+    _tabController.dispose();
     _messageFocusNode.dispose();
     super.dispose();
   }
@@ -72,14 +75,11 @@ class _ConfigPageState extends State<ConfigPage>
           style: context.textTheme.labelLarge,
         ),
       ),
-      body: SafeArea(
+      body: AppPageBody(
         child: Column(
           spacing: AppSpacing.md,
           children: [
-            SizedBox(),
-
-            Container(
-              margin: AppSpacing.screenPadding,
+            AppPageInset(
               child: Stack(
                 children: [
                   GestureDetector(
@@ -92,7 +92,7 @@ class _ConfigPageState extends State<ConfigPage>
                         final fixedDimensions =
                             PanelSizehandler.getFixedDimensions(
                               context,
-                              AppSpacing.screenPadding,
+                              AppSpacing.pageHorizontalPadding,
                             );
                         // Led Panel Preview ----------------------------------------------
                         return RepaintBoundary(
@@ -146,98 +146,91 @@ class _ConfigPageState extends State<ConfigPage>
 
             // Configuration Controls ----------------------------------------------
             Expanded(
-              child: Padding(
-                padding: AppSpacing.screenPadding,
-                child: MultiTabsView(
-                  controller: _tabController,
-                  tabNames: [
-                    context.locale.text,
-                    context.locale.anim,
-                    context.locale.bg,
-                    context.locale.leds,
-                  ],
-                  tabViews: [
-                    SeparatedListTab(
-                      children: [
-                        // Text Config ----------------------------------------------
-                        ..._textFields.build(
-                          context,
-                          _messageFocusNode,
-                          (config) => ledPanelBloc.add(
-                            LedPanelTextConfigChanged(config),
+              child: MultiTabsView(
+                controller: _tabController,
+                tabNames: [
+                  context.locale.text,
+                  context.locale.anim,
+                  context.locale.bg,
+                  context.locale.leds,
+                ],
+                tabViews: [
+                  SeparatedListTab(
+                    children: [
+                      // Text Config ----------------------------------------------
+                      ..._textFields.build(
+                        context,
+                        _messageFocusNode,
+                        (config) =>
+                            ledPanelBloc.add(LedPanelTextConfigChanged(config)),
+                      ),
+                    ],
+                  ),
+                  SeparatedListTab(
+                    children: [
+                      // Animation Type ----------------------------------------------
+                      OptionSelectorFactory.animation(
+                        context,
+                        selectedValue: context
+                            .watch<LedPanelBloc>()
+                            .state
+                            .config
+                            .animation
+                            .type,
+                        onChanged: (animationType) => ledPanelBloc.add(
+                          LedPanelAnimationTypeChanged(
+                            animationType.fields.currentConfig(context),
                           ),
                         ),
-                      ],
-                    ),
-                    SeparatedListTab(
-                      children: [
-                        // Animation Type ----------------------------------------------
-                        OptionSelectorFactory.animation(
-                          context,
-                          selectedValue: context
-                              .watch<LedPanelBloc>()
-                              .state
-                              .config
-                              .animation
-                              .type,
-                          onChanged: (animationType) => ledPanelBloc.add(
-                            LedPanelAnimationTypeChanged(
-                              animationType.fields.currentConfig(context),
-                            ),
-                          ),
-                        ),
+                      ),
 
-                        // Animation Config ----------------------------------------------
-                        ...ledPanelBloc.state.config.animation.type.fields
-                            .build(
-                              context,
-                              (config) => ledPanelBloc.add(
-                                LedPanelAnimationConfigChanged(config),
-                              ),
-                            ),
-                      ],
-                    ),
-                    SeparatedListTab(
-                      children: [
-                        // Background Type ----------------------------------------------
-                        OptionSelectorFactory.background(
-                          context,
-                          selectedValue: context
-                              .watch<LedPanelBloc>()
-                              .state
-                              .config
-                              .background
-                              .type,
-                          onChanged: (backgroundType) => ledPanelBloc.add(
-                            LedPanelBackgroundTypeChanged(
-                              backgroundType.fields.currentConfig(context),
-                            ),
+                      // Animation Config ----------------------------------------------
+                      ...ledPanelBloc.state.config.animation.type.fields.build(
+                        context,
+                        (config) => ledPanelBloc.add(
+                          LedPanelAnimationConfigChanged(config),
+                        ),
+                      ),
+                    ],
+                  ),
+                  SeparatedListTab(
+                    children: [
+                      // Background Type ----------------------------------------------
+                      OptionSelectorFactory.background(
+                        context,
+                        selectedValue: context
+                            .watch<LedPanelBloc>()
+                            .state
+                            .config
+                            .background
+                            .type,
+                        onChanged: (backgroundType) => ledPanelBloc.add(
+                          LedPanelBackgroundTypeChanged(
+                            backgroundType.fields.currentConfig(context),
                           ),
                         ),
+                      ),
 
-                        // Background Config ----------------------------------------------
-                        ...ledPanelBloc.state.config.background.type.fields
-                            .build(
-                              context,
-                              (config) => ledPanelBloc.add(
-                                LedPanelBackgroundConfigChanged(config),
-                              ),
-                            ),
-                      ],
-                    ),
-                    SeparatedListTab(
-                      children: [
-                        // Leds Config ----------------------------------------------
-                        ..._ledsFields.build(
-                          context,
-                          (config) => ledPanelBloc.add(
-                            LedPanelLedsConfigChanged(config),
-                          ),
+                      // Background Config ----------------------------------------------
+                      ...ledPanelBloc.state.config.background.type.fields.build(
+                        context,
+                        (config) => ledPanelBloc.add(
+                          LedPanelBackgroundConfigChanged(config),
                         ),
-                      ],
-                    ),
-                  ],
-                ),
+                      ),
+                    ],
+                  ),
+                  SeparatedListTab(
+                    children: [
+                      // Leds Config ----------------------------------------------
+                      ..._ledsFields.build(
+                        context,
+                        (config) =>
+                            ledPanelBloc.add(LedPanelLedsConfigChanged(config)),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
           ],

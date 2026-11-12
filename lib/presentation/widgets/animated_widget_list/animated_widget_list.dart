@@ -7,12 +7,14 @@ import 'package:led_panel/theme/constants/app_durations.dart';
 class AnimatedWidgetList extends StatefulWidget {
   final List<Widget> children;
   final EdgeInsetsGeometry? itemPadding;
+  final EdgeInsetsGeometry padding;
   final Duration duration;
 
   const AnimatedWidgetList({
     super.key,
     required this.children,
     this.itemPadding,
+    this.padding = EdgeInsets.zero,
     this.duration = AppDurations.fast,
   });
 
@@ -40,6 +42,7 @@ class _AnimatedWidgetListState extends State<AnimatedWidgetList> {
   Widget build(BuildContext context) {
     return AnimatedList(
       key: _listKey,
+      padding: widget.padding,
       initialItemCount: _items.length,
       itemBuilder: (context, index, animation) {
         return Padding(

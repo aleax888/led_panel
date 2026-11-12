@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:led_panel/presentation/widgets/layout/app_page_body.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:led_panel/bloc/led_panel_list/led_panel_list_bloc.dart';
@@ -42,7 +44,7 @@ class _HomePageState extends State<HomePage> {
               style: context.textTheme.labelLarge,
             ),
           ),
-          body: SafeArea(
+          body: AppPageBody(
             child: state.isLoading
                 ? Center(child: CircularProgressIndicator())
                 : Column(
@@ -50,10 +52,7 @@ class _HomePageState extends State<HomePage> {
                     mainAxisAlignment: .start,
                     crossAxisAlignment: .start,
                     children: [
-                      SizedBox(),
-
-                      Padding(
-                        padding: AppSpacing.screenPadding,
+                      AppPageInset(
                         child: Row(
                           spacing: AppSpacing.xs,
                           children: [
@@ -123,41 +122,38 @@ class _HomePageState extends State<HomePage> {
 
                       // Configurations List ----------------------------------------------
                       Expanded(
-                        child: Container(
-                          padding: AppSpacing.screenPadding,
-                          child: MultiTabsView(
-                            tabNames: [
-                              context.locale.recents,
-                              context.locale.favorites,
-                            ],
-                            tabViews: [
-                              // Recents ----------------------------------------------
-                              ScrollableTab(
-                                children: state.configList
-                                    .where((e) => !e.favorite)
-                                    .map(
-                                      (e) => SavedConfigItem(
-                                        key: ValueKey(e.id),
-                                        config: e,
-                                      ),
-                                    )
-                                    .toList(),
-                              ),
+                        child: MultiTabsView(
+                          tabNames: [
+                            context.locale.recents,
+                            context.locale.favorites,
+                          ],
+                          tabViews: [
+                            // Recents ----------------------------------------------
+                            ScrollableTab(
+                              children: state.configList
+                                  .where((e) => !e.favorite)
+                                  .map(
+                                    (e) => SavedConfigItem(
+                                      key: ValueKey(e.id),
+                                      config: e,
+                                    ),
+                                  )
+                                  .toList(),
+                            ),
 
-                              // Favorities ----------------------------------------------
-                              ScrollableTab(
-                                children: state.configList
-                                    .where((e) => e.favorite)
-                                    .map(
-                                      (e) => SavedConfigItem(
-                                        key: ValueKey(e.id),
-                                        config: e,
-                                      ),
-                                    )
-                                    .toList(),
-                              ),
-                            ],
-                          ),
+                            // Favorities ----------------------------------------------
+                            ScrollableTab(
+                              children: state.configList
+                                  .where((e) => e.favorite)
+                                  .map(
+                                    (e) => SavedConfigItem(
+                                      key: ValueKey(e.id),
+                                      config: e,
+                                    ),
+                                  )
+                                  .toList(),
+                            ),
+                          ],
                         ),
                       ),
                     ],

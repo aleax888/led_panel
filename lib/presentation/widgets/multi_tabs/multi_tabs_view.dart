@@ -1,3 +1,4 @@
+import 'package:led_panel/presentation/widgets/layout/app_page_body.dart';
 import 'package:flutter/material.dart';
 
 import 'package:led_panel/presentation/widgets/multi_tabs/multi_tabs_bar.dart';
@@ -9,7 +10,9 @@ class MultiTabsView extends StatefulWidget {
   final List<Widget> tabViews;
   final TabController? controller;
   final ValueChanged<int>? onTabChanged;
-  final EdgeInsetsGeometry? padding;
+
+  /// Fixed clearance outside the content viewport, independent of list padding.
+  final EdgeInsetsGeometry viewportPadding;
 
   const MultiTabsView({
     super.key,
@@ -17,7 +20,7 @@ class MultiTabsView extends StatefulWidget {
     required this.tabViews,
     this.controller,
     this.onTabChanged,
-    this.padding,
+    this.viewportPadding = EdgeInsets.zero,
   }) : assert(
          tabNames.length == tabViews.length,
          'tabNames and tabViews must have the same length',
@@ -29,7 +32,7 @@ class MultiTabsView extends StatefulWidget {
 
 class _MultiTabsViewState extends State<MultiTabsView>
     with SingleTickerProviderStateMixin {
-  late final TabController _controller;
+  late TabController _controller;
   late bool _ownsController;
 
   @override
@@ -68,19 +71,21 @@ class _MultiTabsViewState extends State<MultiTabsView>
   @override
   Widget build(BuildContext context) {
     return Column(
-      spacing: AppSpacing.lg,
+      spacing: AppSpacing.tabsContentGap,
       children: [
         // Tab bar ----------------------------------------------
-        MultiTabsBar(
-          controller: _controller,
-          tabNames: widget.tabNames,
-          onTap: widget.onTabChanged,
+        AppPageInset(
+          child: MultiTabsBar(
+            controller: _controller,
+            tabNames: widget.tabNames,
+            onTap: widget.onTabChanged,
+          ),
         ),
 
         // Tab views ----------------------------------------------
         Expanded(
-          child: Container(
-            padding: widget.padding,
+          child: Padding(
+            padding: widget.viewportPadding,
             child: TabBarView(
               controller: _controller,
               children: widget.tabViews,
