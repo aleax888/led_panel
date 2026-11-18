@@ -38,15 +38,15 @@ LED Panel is a Flutter mobile application that enables users to design and previ
   <tr style="border: none;">
     <td align="center" style="border: none;">
       <strong>Home</strong><br><br>
-      <img src="./docs/preview_home.png" width="250" alt="Home view">
+      <img src="./docs/phone_ss/ss.home.png" width="250" alt="Home view">
     </td>
     <td align="center" style="border: none;">
       <strong>Theme</strong><br><br>
-      <img src="./docs/preview_theme.png" width="250" alt="Darl and light theme">
+      <img src="./docs/phone_ss/ss.theme.png" width="250" alt="Darl and light theme">
     </td>
     <td align="center" style="border: none;">
       <strong>Text config</strong><br><br>
-      <img src="./docs/preview_text_config.png" width="250" alt="Text configuration">
+      <img src="./docs/phone_ss/ss.text_config.png" width="250" alt="Text configuration">
     </td>;
   </tr>
 </table>
@@ -55,15 +55,15 @@ LED Panel is a Flutter mobile application that enables users to design and previ
   <tr style="border: none;">
     <td align="center" style="border: none;">
       <strong>Animation config</strong><br><br>
-      <img src="./docs/preview_anim_config.png" width="250" alt="Animation configuration">
+      <img src="./docs/phone_ss/ss.anim_config.png" width="250" alt="Animation configuration">
     </td>
     <td align="center" style="border: none;">
       <strong>BG config</strong><br><br>
-      <img src="./docs/preview_bg_config.png" width="250" alt="Background configuration">
+      <img src="./docs/phone_ss/ss.bg_config.png" width="250" alt="Background configuration">
     </td>
     <td align="center" style="border: none;">
       <strong>LEDs config</strong><br><br>
-      <img src="./docs/preview_leds_config.png" width="250" alt="LEDs configuration">
+      <img src="./docs/phone_ss/ss.leds_config.png" width="250" alt="LEDs configuration">
     </td>
   </tr>
 </table>
@@ -71,32 +71,32 @@ LED Panel is a Flutter mobile application that enables users to design and previ
 <table align="center" style="border: none; border-collapse: collapse;">
   <tr>
     <td align="center" style="border: none;">
-      <strong>Animated Preview</strong><br><br>
-      <img src="./docs/gif_marquee.gif" width="500" alt="Animated preview">
+      <strong>Marquee Preview</strong><br><br>
+      <img src="./docs/anim_previews/gif_marquee.gif" width="500" alt="Marquee preview">
     </td>
   </tr>
   <tr>
     <td align="center" style="border: none;">
-      <strong>Animated Preview</strong><br><br>
-      <img src="./docs/gif_typewriter.gif" width="500" alt="Animated preview">
+      <strong>Typewriter Preview</strong><br><br>
+      <img src="./docs/anim_previews/gif_typewriter.gif" width="500" alt="Typewriter preview">
     </td>
   </tr>
   <tr>
     <td align="center" style="border: none;">
-      <strong>Animated Preview</strong><br><br>
-      <img src="./docs/gif_wave.gif" width="500" alt="Animated preview">
+      <strong>Wave Preview</strong><br><br>
+      <img src="./docs/anim_previews/gif_wave.gif" width="500" alt="Wave preview">
     </td>
   </tr>
   <tr>
     <td align="center" style="border: none;">
-      <strong>Animated Preview</strong><br><br>
-      <img src="./docs/gif_scramble.gif" width="500" alt="Animated preview">
+      <strong>Scramble Preview</strong><br><br>
+      <img src="./docs/anim_previews/gif_scramble.gif" width="500" alt="Scramble preview">
     </td>
   </tr>
   <tr>
     <td align="center" style="border: none;">
-      <strong>Animated Preview</strong><br><br>
-      <img src="./docs/gif_crawl.gif" width="500" alt="Animated preview">
+      <strong>Crawl Preview</strong><br><br>
+      <img src="./docs/anim_previews/gif_crawl.gif" width="500" alt="Crawl preview">
     </td>
   </tr>
 </table>

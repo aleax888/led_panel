@@ -1,4 +1,4 @@
-package com.example.led_panel
+package com.aleax.led_panel
 
 import io.flutter.embedding.android.FlutterActivity
 
