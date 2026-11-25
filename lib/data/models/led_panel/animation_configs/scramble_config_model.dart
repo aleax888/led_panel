@@ -59,4 +59,12 @@ class ScrambleConfigModel extends AnimationConfigModel {
       'scramble_characters': scrambleCharacters,
     };
   }
+
+  @override
+  bool isEqual(AnimationConfigModel other) {
+    return other is ScrambleConfigModel &&
+        characterDuration == other.characterDuration &&
+        completionPause == other.completionPause &&
+        scrambleCharacters == other.scrambleCharacters;
+  }
 }

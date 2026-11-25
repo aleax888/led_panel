@@ -87,4 +87,13 @@ class CrawlConfigModel extends AnimationConfigModel {
       'direction': direction.label,
     };
   }
+
+  @override
+  bool isEqual(AnimationConfigModel other) {
+    return other is CrawlConfigModel &&
+        perspective == other.perspective &&
+        tilt == other.tilt &&
+        speed == other.speed &&
+        direction == other.direction;
+  }
 }

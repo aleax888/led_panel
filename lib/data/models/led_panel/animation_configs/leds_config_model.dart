@@ -59,4 +59,11 @@ class LedsConfigModel {
       'padding': padding,
     };
   }
+
+  bool isEqual(LedsConfigModel other) {
+    return color == other.color &&
+        shape == other.shape &&
+        size == other.size &&
+        padding == other.padding;
+  }
 }

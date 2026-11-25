@@ -62,4 +62,12 @@ class TypewriterConfigModel extends AnimationConfigModel {
       'completion_pause': completionPause.inMilliseconds,
     };
   }
+
+  @override
+  bool isEqual(AnimationConfigModel other) {
+    return other is TypewriterConfigModel &&
+        characterDuration == other.characterDuration &&
+        characterDurationNoise == other.characterDurationNoise &&
+        completionPause == other.completionPause;
+  }
 }

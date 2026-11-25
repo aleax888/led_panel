@@ -9,4 +9,6 @@ abstract class AnimationConfigModel {
   /// Returns a new instance of the animation configuration with properties scaled by the given [proportion].
   AnimationConfigModel copyWithProportion(double proportion);
   Map<String, dynamic> toJson();
+
+  bool isEqual(AnimationConfigModel other);
 }

@@ -26,4 +26,9 @@ class NoneConfigModel extends AnimationConfigModel {
   Map<String, dynamic> toJson() {
     return {'type': type.name};
   }
+
+  @override
+  bool isEqual(AnimationConfigModel other) {
+    return other is NoneConfigModel;
+  }
 }

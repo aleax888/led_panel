@@ -112,4 +112,14 @@ class LedPanelConfigModel {
       'leds': leds.toJson(),
     };
   }
+
+  bool isEqual(LedPanelConfigModel other) {
+    return id == other.id &&
+        createdAt == other.createdAt &&
+        favorite == other.favorite &&
+        text.isEqual(other.text) &&
+        animation.isEqual(other.animation) &&
+        background.isEqual(other.background) &&
+        leds.isEqual(other.leds);
+  }
 }

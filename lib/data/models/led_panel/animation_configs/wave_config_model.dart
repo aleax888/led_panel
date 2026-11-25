@@ -58,4 +58,12 @@ class WaveConfigModel extends AnimationConfigModel {
       'phase_step': phaseStep,
     };
   }
+
+  @override
+  bool isEqual(AnimationConfigModel other) {
+    return other is WaveConfigModel &&
+        amplitude == other.amplitude &&
+        frequency == other.frequency &&
+        phaseStep == other.phaseStep;
+  }
 }

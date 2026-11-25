@@ -84,4 +84,14 @@ class TextConfigModel {
       'glow_radius': glowRadius,
     };
   }
+
+  bool isEqual(TextConfigModel other) {
+    return message == other.message &&
+        color == other.color &&
+        fontSize == other.fontSize &&
+        fontFamily == other.fontFamily &&
+        letterSpacing == other.letterSpacing &&
+        wordSpacing == other.wordSpacing &&
+        glowRadius == other.glowRadius;
+  }
 }

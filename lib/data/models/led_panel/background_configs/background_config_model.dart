@@ -7,4 +7,6 @@ abstract class BackgroundConfigModel {
 
   BackgroundConfigModel copyWith();
   Map<String, dynamic> toJson();
+
+  bool isEqual(BackgroundConfigModel other);
 }

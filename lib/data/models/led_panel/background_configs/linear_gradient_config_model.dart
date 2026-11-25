@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:led_panel/data/enums/background_type_enum.dart';
@@ -60,5 +61,13 @@ class LinearGradientConfigModel implements BackgroundConfigModel {
       'stops': stops,
       'tilt': tilt,
     };
+  }
+
+  @override
+  bool isEqual(BackgroundConfigModel other) {
+    return other is LinearGradientConfigModel &&
+        listEquals(colors, other.colors) &&
+        listEquals(stops, other.stops) &&
+        tilt == other.tilt;
   }
 }

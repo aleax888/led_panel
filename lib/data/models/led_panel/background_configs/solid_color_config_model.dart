@@ -27,4 +27,10 @@ class SolidColorConfigModel implements BackgroundConfigModel {
   Map<String, dynamic> toJson() {
     return {'type': type.name, 'color': color.toARGB32()};
   }
+
+  @override
+  bool isEqual(BackgroundConfigModel other) {
+    return other is SolidColorConfigModel &&
+        color == other.color;
+  }
 }

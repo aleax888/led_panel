@@ -24,4 +24,10 @@ class ImageConfigModel implements BackgroundConfigModel {
   Map<String, dynamic> toJson() {
     return {'type': type.name, 'url': url};
   }
+
+  @override
+  bool isEqual(BackgroundConfigModel other) {
+    return other is ImageConfigModel &&
+        url == other.url;
+  }
 }

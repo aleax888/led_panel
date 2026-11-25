@@ -44,4 +44,11 @@ class MarqueeConfigModel extends AnimationConfigModel {
   Map<String, dynamic> toJson() {
     return {'type': type.name, 'speed': speed, 'direction': direction.label};
   }
+
+  @override
+  bool isEqual(AnimationConfigModel other) {
+    return other is MarqueeConfigModel &&
+        speed == other.speed &&
+        direction == other.direction;
+  }
 }
