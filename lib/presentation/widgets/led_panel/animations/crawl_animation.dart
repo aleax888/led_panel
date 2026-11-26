@@ -152,14 +152,13 @@ class _CrawlAnimationState extends State<CrawlAnimation>
         Duration.microsecondsPerSecond;
     _lastElapsed = elapsed;
 
-    if (_maxOffset <= 0 || widget.animationConfig.travelTimeMs <= 0) return;
+    if (_maxOffset <= 0 || widget.animationConfig.speed <= 0) {
+      return;
+    }
 
     final double nextOffset =
         _offset.value +
-        widget.panelHeight *
-            deltaSeconds *
-            1000 /
-            widget.animationConfig.travelTimeMs;
+        widget.panelHeight * deltaSeconds * widget.animationConfig.speed / 100;
 
     _offset.value = nextOffset >= _maxOffset
         ? nextOffset % _maxOffset

@@ -84,34 +84,28 @@ class AppLocalizationsIt extends AppLocalizations {
   String get ledsShape => 'FORMA';
 
   @override
-  String get timePerWidth => 'TEMPO PER LARGHEZZA DEL PANNELLO';
-
-  @override
-  String get timePerHeight => 'TEMPO PER ALTEZZA DEL PANNELLO';
-
-  @override
   String get tilt => 'INCLINAZIONE';
 
   @override
-  String get characterDuration => 'DURATA DEL CARATTERE';
+  String get characterDuration => 'PER LETTERA';
 
   @override
-  String get completionPause => 'PAUSA FINALE';
+  String get completionPause => 'PAUSA';
 
   @override
-  String get scrambleCharacters => 'CARATTERI CASUALI';
+  String get scrambleCharacters => 'SIMBOLI';
 
   @override
-  String get characterDurationNoise => 'VARIAZIONE DELLA DURATA';
+  String get characterDurationNoise => 'ATTESA EXTRA';
 
   @override
   String get amplitude => 'AMPIEZZA';
 
   @override
-  String get wavePeriod => 'PERIODO ONDA (0 = FERMA)';
+  String get waveFrequency => 'FREQUENZA';
 
   @override
-  String get phaseStep => 'PASSO DI FASE';
+  String get phaseStep => 'FASE';
 
   @override
   String get font => 'CARATTERE';
@@ -266,4 +260,99 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get invalidValue => 'Valore non valido';
+
+  @override
+  String get speed => 'VELOCITÀ';
+
+  @override
+  String get fontSizeHelp =>
+      'Dimensione delle lettere rispetto all’altezza del pannello.';
+
+  @override
+  String get glowHelp => 'Estensione del bagliore delle lettere.';
+
+  @override
+  String get ledColorHelp => 'Scegli il colore dei LED.';
+
+  @override
+  String get backgroundColorHelp => 'Scegli il colore dietro il testo.';
+
+  @override
+  String get ledSizeHelp =>
+      'Dimensione della cella LED rispetto all’altezza del pannello.';
+
+  @override
+  String get spacingHelp => 'Spazio tra i LED.';
+
+  @override
+  String get widthSpeedHelp =>
+      'Al 100 %/s il testo percorre la larghezza del pannello in un secondo.';
+
+  @override
+  String get heightSpeedHelp =>
+      'Al 100 %/s il testo percorre l’altezza del pannello in un secondo.';
+
+  @override
+  String get letterTimeHelp => 'Attesa prima della lettera successiva.';
+
+  @override
+  String get pauseHelp => 'Quanto resta visibile il messaggio completo.';
+
+  @override
+  String get delayHelp => 'Attesa extra massima prima di ogni lettera.';
+
+  @override
+  String get symbolsHelp => 'Simboli mostrati prima delle lettere.';
+
+  @override
+  String get amplitudeHelp => 'Quanto si alzano e si abbassano le lettere.';
+
+  @override
+  String get frequencyHelp => 'Onde al secondo. A zero l’onda resta ferma.';
+
+  @override
+  String get phaseHelp =>
+      'Ritardo di ogni lettera rispetto alla precedente nell’onda.';
+
+  @override
+  String get gradientAngleHelp =>
+      'Ruota la sfumatura per cambiare la direzione dei colori.';
+
+  @override
+  String get tiltHelp => 'Inclinazione del testo in avanti o indietro.';
+
+  @override
+  String get stopHelp => 'Posizione di questo colore nella sfumatura.';
+
+  @override
+  String get animationHelp => 'Scegli come il messaggio appare o si muove.';
+
+  @override
+  String get backgroundHelp => 'Scegli cosa appare dietro il testo.';
+
+  @override
+  String get shapeHelp => 'Scegli la forma di ogni LED.';
+
+  @override
+  String get fontHelp => 'Scegli lo stile delle lettere.';
+
+  @override
+  String get directionHelp => 'Scegli in che direzione si muove il testo.';
+
+  @override
+  String get messageHelp => 'Scrivi il messaggio da mostrare.';
+
+  @override
+  String get textColorHelp => 'Scegli il colore delle lettere.';
+
+  @override
+  String get gradientHelp =>
+      'Tocca un colore per modificarlo o trascinalo per spostarlo.';
+
+  @override
+  String get imageHelp =>
+      'Scatta una foto, scegli un’immagine o incolla un link.';
+
+  @override
+  String get urlHelp => 'Incolla un link diretto a un’immagine.';
 }

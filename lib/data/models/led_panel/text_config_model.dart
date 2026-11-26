@@ -27,7 +27,7 @@ class TextConfigModel {
     this.fontSize = 0.4,
     this.fontFamily = AppTypography.fontPixelifySans,
     this.glowRadius = 0.13,
-  }) : assert(fontSize >= 0 && fontSize <= 1),
+  }) : assert(fontSize >= 0 && fontSize <= 1.2),
        assert(glowRadius >= 0 && glowRadius <= 1);
 
   TextConfigModel copyWith({

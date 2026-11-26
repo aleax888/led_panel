@@ -25,6 +25,7 @@ class SolidColorFields implements BackgroundFields {
       // Color ----------------------------------------------
       ColorPickerField(
         label: context.locale.color,
+        help: context.locale.backgroundColorHelp,
         color: config.color,
         onChanged: (color) => solidColorCubit.onColorChanged(color),
       ),

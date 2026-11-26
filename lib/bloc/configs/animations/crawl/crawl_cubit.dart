@@ -11,10 +11,8 @@ class CrawlCubit extends Cubit<CrawlState> {
   CrawlCubit({final CrawlConfigModel? config})
     : super(CrawlState(config: config));
 
-  void onTravelTimeChanged(int travelTimeMs) {
-    emit(
-      state.copyWith(config: state.config.copyWith(travelTimeMs: travelTimeMs)),
-    );
+  void onSpeedChanged(double speed) {
+    emit(state.copyWith(config: state.config.copyWith(speed: speed)));
   }
 
   void onTiltChanged(int tilt) {

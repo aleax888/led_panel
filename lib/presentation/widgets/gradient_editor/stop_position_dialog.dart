@@ -22,6 +22,7 @@ class _StopPositionDialogState extends State<StopPositionDialog> {
       ),
       content: NumericValueSelector(
         label: context.locale.position,
+        help: context.locale.stopHelp,
         unit: '%',
         value: _position,
         minValue: 0,

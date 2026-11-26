@@ -25,6 +25,7 @@ class WaveFields extends AnimationFields {
       // Amplitude ----------------------------------------------
       NumericValueSelector(
         label: context.locale.amplitude,
+        help: context.locale.amplitudeHelp,
         unit: '%',
         value: config.amplitudePercent,
         minValue: 0,
@@ -34,18 +35,21 @@ class WaveFields extends AnimationFields {
 
       // Frequency ----------------------------------------------
       NumericValueSelector(
-        label: context.locale.wavePeriod,
-        seconds: true,
-        unit: 's',
-        value: config.periodMs,
+        label: context.locale.waveFrequency,
+        help: context.locale.frequencyHelp,
+        decimalPlaces: 3,
+        unit: 'Hz',
+        value: (config.frequencyHz * 1000).round(),
         minValue: 0,
         maxValue: 20000,
-        onChanged: (periodMs) => waveCubit.onPeriodChanged(periodMs),
+        onChanged: (frequencyHz) =>
+            waveCubit.onFrequencyChanged(frequencyHz / 1000),
       ),
 
       // Phase Step ----------------------------------------------
       NumericValueSelector(
         label: context.locale.phaseStep,
+        help: context.locale.phaseHelp,
         unit: '°',
         value: config.phaseStepDegrees.round(),
         minValue: 0,

@@ -15,6 +15,7 @@ typedef SelectorOptionBuilder<T> =
 
 /// Builds a controlled selector while delegating each option's appearance.
 class OptionSelector<T> extends StatelessWidget {
+  final String? help;
   final List<T> options;
   final T selectedValue;
   final ValueChanged<T>? onChanged;
@@ -24,6 +25,7 @@ class OptionSelector<T> extends StatelessWidget {
 
   const OptionSelector({
     super.key,
+    this.help,
     required this.options,
     required this.selectedValue,
     required this.optionBuilder,
@@ -69,6 +71,6 @@ class OptionSelector<T> extends StatelessWidget {
     final selectorLabel = label;
     return selectorLabel == null
         ? child
-        : InputLabel(label: selectorLabel, child: child);
+        : InputLabel(help: help, label: selectorLabel, child: child);
   }
 }

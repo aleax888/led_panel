@@ -10,10 +10,8 @@ class MarqueeCubit extends Cubit<MarqueeState> {
   MarqueeCubit({final MarqueeConfigModel? config})
     : super(MarqueeState(config: config));
 
-  void onTravelTimeChanged(int travelTimeMs) {
-    emit(
-      state.copyWith(config: state.config.copyWith(travelTimeMs: travelTimeMs)),
-    );
+  void onSpeedChanged(double speed) {
+    emit(state.copyWith(config: state.config.copyWith(speed: speed)));
   }
 
   void onDirectionChanged(MarqueeDirectionEnum direction) {

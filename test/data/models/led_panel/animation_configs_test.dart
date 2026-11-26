@@ -9,11 +9,18 @@ import 'package:led_panel/data/models/led_panel/animation_configs/scramble_confi
 import 'package:led_panel/data/models/led_panel/animation_configs/typewriter_config_model.dart';
 
 void main() {
+  test('stored durations retain their rates when reopened', () {
+    expect(MarqueeConfigModel.fromJson({'travel_time_ms': 4000}).speed, 25);
+    expect(CrawlConfigModel.fromJson({'travel_time_ms': 2000}).speed, 50);
+    expect(WaveConfigModel.fromJson({'period_ms': 2000}).frequencyHz, 0.5);
+    expect(WaveConfigModel.fromJson({'period_ms': 0}).frequencyHz, 0);
+  });
+
   for (final config in const <AnimationConfigModel>[
     NoneConfigModel(),
-    MarqueeConfigModel(travelTimeMs: 17, direction: .toRight),
-    CrawlConfigModel(travelTimeMs: 32, tilt: -0.3),
-    WaveConfigModel(amplitude: 0.25, periodMs: 1250),
+    MarqueeConfigModel(speed: 17, direction: .toRight),
+    CrawlConfigModel(speed: 32, tilt: -0.3),
+    WaveConfigModel(amplitude: 0.25, frequencyHz: 0.8),
     ScrambleConfigModel(scrambleCharacters: 'abc'),
     TypewriterConfigModel(characterDuration: Duration(milliseconds: 250)),
   ]) {

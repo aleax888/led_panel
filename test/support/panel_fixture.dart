@@ -13,7 +13,7 @@ final samplePanel = LedPanelConfigModel(
     fontSize: 0.42,
     color: Colors.amber,
   ),
-  animation: const WaveConfigModel(amplitude: 0.23, periodMs: 2000),
+  animation: const WaveConfigModel(amplitude: 0.23, frequencyHz: 0.5),
   background: const LinearGradientConfigModel(
     colors: [Colors.blue, Colors.black],
     stops: [0.2, 0.8],

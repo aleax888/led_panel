@@ -1,3 +1,4 @@
+import 'package:led_panel/presentation/widgets/input_label.dart';
 import 'package:flutter/material.dart';
 import 'package:led_panel/presentation/widgets/option_selector/option_selector_factory.dart';
 import 'package:led_panel/utils/extensions/context_extension.dart';
@@ -24,19 +25,24 @@ class TextFields {
 
     return [
       // Message ----------------------------------------------
-      TextFormField(
-        initialValue: config.message,
-        focusNode: focusNode,
-        onChanged: (message) => textCubit.onMessageChanged(message),
-        onEditingComplete: () => focusNode.unfocus(),
-        onTapOutside: (event) => focusNode.unfocus(),
-        maxLines: 4,
-        minLines: 1,
-        decoration: InputDecoration(hintText: context.locale.typeYourMessage),
+      InputLabel(
+        label: context.locale.text,
+        help: context.locale.messageHelp,
+        child: TextFormField(
+          initialValue: config.message,
+          focusNode: focusNode,
+          onChanged: (message) => textCubit.onMessageChanged(message),
+          onEditingComplete: () => focusNode.unfocus(),
+          onTapOutside: (event) => focusNode.unfocus(),
+          maxLines: 4,
+          minLines: 1,
+          decoration: InputDecoration(hintText: context.locale.typeYourMessage),
+        ),
       ),
 
       // Color ----------------------------------------------
       ColorPickerField(
+        help: context.locale.textColorHelp,
         color: config.color,
         onChanged: (color) => textCubit.onColorChanged(color),
       ),
@@ -51,16 +57,18 @@ class TextFields {
       // Font Size ----------------------------------------------
       NumericValueSelector(
         label: context.locale.size,
+        help: context.locale.fontSizeHelp,
         unit: '%',
         value: config.fontSizePercent,
         minValue: 1,
-        maxValue: 100,
+        maxValue: 120,
         onChanged: (size) => textCubit.onFontSizeChanged(size / 100),
       ),
 
       // Glow Radius ----------------------------------------------
       NumericValueSelector(
         label: context.locale.glow,
+        help: context.locale.glowHelp,
         unit: '%',
         value: config.glowRadiusPercent,
         minValue: 0,

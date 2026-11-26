@@ -1,3 +1,4 @@
+import 'package:led_panel/presentation/widgets/input_label.dart';
 import 'package:flutter/material.dart';
 import 'package:led_panel/utils/extensions/context_extension.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -32,17 +33,22 @@ class LinearGradientFields implements BackgroundFields {
 
     return [
       // Gradient ----------------------------------------------
-      GradientEditor(
-        stops: stops,
-        onChanged: (updatedStops) => linearGradientCubit.onGradientChanged(
-          updatedStops.map((stop) => stop.color).toList(),
-          updatedStops.map((stop) => stop.position / 100).toList(),
+      InputLabel(
+        label: context.locale.backgroundGradient,
+        help: context.locale.gradientHelp,
+        child: GradientEditor(
+          stops: stops,
+          onChanged: (updatedStops) => linearGradientCubit.onGradientChanged(
+            updatedStops.map((stop) => stop.color).toList(),
+            updatedStops.map((stop) => stop.position / 100).toList(),
+          ),
         ),
       ),
 
       // Tilt
       NumericValueSelector(
         label: context.locale.tilt,
+        help: context.locale.gradientAngleHelp,
         unit: '°',
         value: config.tiltDegrees.round(),
         minValue: 00,

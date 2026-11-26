@@ -41,6 +41,7 @@ abstract final class OptionSelectorFactory {
     selectedValue: selectedValue,
     onChanged: onChanged,
     label: context.locale.animation,
+    help: context.locale.animationHelp,
     optionBuilder: (context, value, selected, onTap) =>
         AnimationOption(animationType: value, selected: selected, onTap: onTap),
   );
@@ -56,6 +57,7 @@ abstract final class OptionSelectorFactory {
     selectedValue: selectedValue,
     onChanged: onChanged,
     label: context.locale.background,
+    help: context.locale.backgroundHelp,
     optionBuilder: (context, value, selected, onTap) => BackgroundOption(
       backgroundType: value,
       selected: selected,
@@ -74,6 +76,7 @@ abstract final class OptionSelectorFactory {
     selectedValue: selectedValue,
     onChanged: onChanged,
     label: context.locale.ledsShape,
+    help: context.locale.shapeHelp,
     optionBuilder: (context, value, selected, onTap) =>
         ShapeOption(shape: value, selected: selected, onTap: onTap),
   );
@@ -89,6 +92,7 @@ abstract final class OptionSelectorFactory {
     selectedValue: selectedValue,
     onChanged: onChanged,
     label: context.locale.font,
+    help: context.locale.fontHelp,
     optionBuilder: (context, value, selected, onTap) =>
         FontFamilyOption(fontFamily: value, selected: selected, onTap: onTap),
   );
@@ -118,6 +122,7 @@ abstract final class OptionSelectorFactory {
     selectedValue: selectedValue,
     onChanged: onChanged,
     label: context.locale.direction,
+    help: context.locale.directionHelp,
     layout: OptionSelectorLayoutEnum.expanded,
     optionBuilder: (context, value, selected, onTap) => DirectionSelectorOption(
       label: value.localizedLabel(context.locale),
@@ -138,6 +143,7 @@ abstract final class OptionSelectorFactory {
     selectedValue: selectedValue,
     onChanged: onChanged,
     label: context.locale.direction,
+    help: context.locale.directionHelp,
     layout: OptionSelectorLayoutEnum.expanded,
     optionBuilder: (context, value, selected, onTap) => DirectionSelectorOption(
       label: value.localizedLabel(context.locale),

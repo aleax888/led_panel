@@ -1,6 +1,5 @@
 /// Tamaños, anchos, altos, grosores y elevaciones constantes de la app.
-class AppSizes {
-  AppSizes._();
+abstract class AppSizes {
 
   // ---------------------------------------------------------------------
   // Grosor de bordes

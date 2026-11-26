@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:led_panel/presentation/widgets/input_label.dart';
 import 'package:led_panel/presentation/widgets/numeric_value_selector/step_button.dart';
@@ -8,28 +9,31 @@ import 'package:led_panel/utils/toast_handler.dart';
 
 /// Provides synchronized slider, step button, and text field value controls.
 class NumericValueSelector extends StatefulWidget {
+  final String? help;
   final String label;
   final String? unit;
   final int value;
   final int minValue;
   final int maxValue;
 
-  /// Displays integer millisecond values as localized decimal seconds.
-  final bool seconds;
+  /// Number of decimal places represented by the integer value.
+  final int decimalPlaces;
   final int sliderDivisions;
   final ValueChanged<int>? onChanged;
 
   const NumericValueSelector({
     super.key,
+    this.help,
     required this.label,
     this.unit,
     this.value = 0,
     this.minValue = 0,
     this.maxValue = 100,
-    this.seconds = false,
-    this.sliderDivisions = 9,
+    this.decimalPlaces = 0,
+    this.sliderDivisions = 10,
     this.onChanged,
   }) : assert(minValue <= maxValue),
+       assert(decimalPlaces >= 0 && decimalPlaces <= 3),
        assert(sliderDivisions > 0);
 
   @override
@@ -41,14 +45,21 @@ class _NumericValueSelectorState extends State<NumericValueSelector> {
     ..addListener(_handleFocusChanged);
   late int _currentValue = widget.value.clamp(widget.minValue, widget.maxValue);
   final _textController = TextEditingController();
-  late NumberFormat _secondsFormat;
+  NumberFormat get _decimalFormat =>
+      NumberFormat.decimalPatternDigits(
+          locale: _localeName,
+          decimalDigits: widget.decimalPlaces,
+        )
+        ..minimumFractionDigits = 0
+        ..turnOffGrouping();
   String? _localeName;
 
-  String _format(int value) =>
-      widget.seconds ? _secondsFormat.format(value / 1000) : value.toString();
+  String _format(int value) => widget.decimalPlaces > 0
+      ? _decimalFormat.format(value / [1, 10, 100, 1000][widget.decimalPlaces])
+      : value.toString();
 
   int? _parse(String text) {
-    if (!widget.seconds) return int.tryParse(text);
+    if (widget.decimalPlaces == 0) return int.tryParse(text);
     final normalized = text.trim().replaceAll(',', '.');
     if (!RegExp(
       r'^-?(?:[0-9]+(?:\.[0-9]{0,3})?|\.[0-9]{1,3})$',
@@ -57,7 +68,10 @@ class _NumericValueSelectorState extends State<NumericValueSelector> {
     }
     final parts = normalized.split('.');
     final fraction = parts.length == 2 ? parts.last : '';
-    return int.tryParse(parts.first + fraction.padRight(3, '0'));
+    if (fraction.length > widget.decimalPlaces) return null;
+    return int.tryParse(
+      parts.first + fraction.padRight(widget.decimalPlaces, '0'),
+    );
   }
 
   @override
@@ -66,7 +80,6 @@ class _NumericValueSelectorState extends State<NumericValueSelector> {
     final locale = Localizations.localeOf(context).toString();
     if (_localeName != locale) {
       _localeName = locale;
-      _secondsFormat = NumberFormat('0.###', locale);
       _textController.text = _format(_currentValue);
     }
   }
@@ -78,7 +91,7 @@ class _NumericValueSelectorState extends State<NumericValueSelector> {
     final boundsChanged =
         widget.minValue != oldWidget.minValue ||
         widget.maxValue != oldWidget.maxValue;
-    final unitChanged = widget.seconds != oldWidget.seconds;
+    final unitChanged = widget.decimalPlaces != oldWidget.decimalPlaces;
     if (!valueChanged && !boundsChanged && !unitChanged) return;
 
     final value = valueChanged ? widget.value : _currentValue;
@@ -110,19 +123,33 @@ class _NumericValueSelectorState extends State<NumericValueSelector> {
           crossAxisAlignment: .start,
           children: [
             // Label ----------------------------------------------
-            Expanded(flex: 4, child: InputLabel(label: widget.label)),
+            Expanded(
+              flex: 4,
+              child: InputLabel(help: widget.help, label: widget.label),
+            ),
 
             // Text input ----------------------------------------------
             Expanded(
               flex: 2,
               child: TextFormField(
                 controller: _textController,
+                inputFormatters: widget.decimalPlaces == 2
+                    ? [
+                        TextInputFormatter.withFunction((oldValue, newValue) {
+                          return RegExp(
+                                r'^-?[0-9]*([.,][0-9]{0,2})?$',
+                              ).hasMatch(newValue.text)
+                              ? newValue
+                              : oldValue;
+                        }),
+                      ]
+                    : null,
                 focusNode: _focusNode,
                 onChanged: _handleTypedValue,
                 onEditingComplete: () => FocusScope.of(context).unfocus(),
                 onTapOutside: (event) => FocusScope.of(context).unfocus(),
                 keyboardType: TextInputType.numberWithOptions(
-                  decimal: widget.seconds,
+                  decimal: widget.decimalPlaces > 0,
                   signed: widget.minValue < 0,
                 ),
                 textAlign: .end,

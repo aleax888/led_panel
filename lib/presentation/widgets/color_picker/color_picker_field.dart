@@ -12,12 +12,14 @@ import 'package:led_panel/theme/constants/app_spacing.dart';
 
 /// Provides a color field with a preview, picker dialog, and quick color options.
 class ColorPickerField extends StatefulWidget {
+  final String? help;
   final String? label;
   final Color? color;
   final ValueChanged<Color> onChanged;
 
   const ColorPickerField({
     super.key,
+    this.help,
     this.label,
     required this.color,
     required this.onChanged,
@@ -61,45 +63,55 @@ class _ColorPickerFieldState extends State<ColorPickerField> {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
+    return Column(
       spacing: AppSpacing.sm,
-      crossAxisAlignment: .end,
+      crossAxisAlignment: .start,
       children: [
-        // Preview ----------------------------------------------
-        GestureDetector(
-          onTap: () => _openColorPicker(context),
-          child: InputLabel(
-            label: widget.label ?? context.locale.color,
-            child: ColorPreview(color: _selectedColor),
-          ),
+        // Label ----------------------------------------------
+        InputLabel(
+          help: widget.help,
+          label: widget.label ?? context.locale.color,
         ),
 
-        // Divider ----------------------------------------------
-        SizedBox(
-          height: AppSizes.avatarMd,
-          child: VerticalDivider(
-            radius: AppRadius.borderRadiusLg,
-            indent: AppSpacing.sm,
-            endIndent: AppSpacing.sm,
-            color: context.colors.onSurfaceVariant,
-          ),
-        ),
-
-        // Options ----------------------------------------------
-        Expanded(
-          child: AppFadingScroll.items(
-            // Restored colors are plain Color instances, whereas palette
-            // entries may be MaterialColor swatches. Compare displayed values.
-            initialSelectedIndex: _colorOptions.indexWhere(
-              (color) => color.toARGB32() == _selectedColor.toARGB32(),
+        Row(
+          spacing: AppSpacing.sm,
+          crossAxisAlignment: .end,
+          children: [
+            // Preview ----------------------------------------------
+            GestureDetector(
+              onTap: () => _openColorPicker(context),
+              child: ColorPreview(color: _selectedColor),
             ),
-            spacing: AppSpacing.sm,
-            items: [
-              ..._colorOptions.map(
-                (e) => ColorOption(color: e, onTap: () => _onColorChanged(e)),
+
+            // Divider ----------------------------------------------
+            SizedBox(
+              height: AppSizes.avatarMd,
+              child: VerticalDivider(
+                radius: AppRadius.borderRadiusLg,
+                indent: AppSpacing.sm,
+                endIndent: AppSpacing.sm,
+                color: context.colors.onSurfaceVariant,
               ),
-            ],
-          ),
+            ),
+
+            // Options ----------------------------------------------
+            Expanded(
+              child: AppFadingScroll.items(
+                // Restored colors are plain Color instances, whereas palette
+                // entries may be MaterialColor swatches. Compare displayed values.
+                initialSelectedIndex: _colorOptions.indexWhere(
+                  (color) => color.toARGB32() == _selectedColor.toARGB32(),
+                ),
+                spacing: AppSpacing.sm,
+                items: [
+                  ..._colorOptions.map(
+                    (e) =>
+                        ColorOption(color: e, onTap: () => _onColorChanged(e)),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ],
     );

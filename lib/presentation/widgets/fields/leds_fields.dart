@@ -25,6 +25,7 @@ class LedsFields {
       // Color ----------------------------------------------
       ColorPickerField(
         label: context.locale.leds,
+        help: context.locale.ledColorHelp,
         color: config.color,
         onChanged: (color) => ledsCubit.onColorChanged(color),
       ),
@@ -39,6 +40,7 @@ class LedsFields {
       // Size ----------------------------------------------
       NumericValueSelector(
         label: context.locale.ledsSize,
+        help: context.locale.ledSizeHelp,
         unit: '%',
         value: config.sizePercent,
         minValue: 1,
@@ -49,6 +51,7 @@ class LedsFields {
       // Padding ----------------------------------------------
       NumericValueSelector(
         label: context.locale.ledsSpacing,
+        help: context.locale.spacingHelp,
         unit: '%',
         value: config.spacingPercent,
         minValue: 0,

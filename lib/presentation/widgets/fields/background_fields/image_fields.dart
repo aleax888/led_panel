@@ -1,3 +1,4 @@
+import 'package:led_panel/presentation/widgets/input_label.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:led_panel/bloc/configs/backgrounds/image/image_cubit.dart';
@@ -23,63 +24,67 @@ class ImageFields implements BackgroundFields {
     });
 
     return [
-      Row(
-        children: [
-          // Image from camera ----------------------------------------------
-          Expanded(
-            child: Container(
-              width: .infinity,
-              height: AppSizes.buttonHeightXl,
-              padding: AppSpacing.screenPadding,
-              child: ElevatedButton(
-                onPressed: () async => _updateUrl(
-                  await ImagePickerService.fromCamera(),
-                  imageCubit,
-                ),
-                child: Icon(Icons.camera_alt_outlined, size: AppSizes.iconLg),
-              ),
-            ),
-          ),
-          // Image from gallery ----------------------------------------------
-          Expanded(
-            child: Container(
-              width: .infinity,
-              height: AppSizes.buttonHeightXl,
-              padding: AppSpacing.screenPadding,
-              child: ElevatedButton(
-                onPressed: () async => _updateUrl(
-                  await ImagePickerService.fromGallery(),
-                  imageCubit,
-                ),
-                child: Icon(
-                  Icons.photo_library_outlined,
-                  size: AppSizes.iconLg,
-                ),
-              ),
-            ),
-          ),
-          // Image from internet ----------------------------------------------
-          Expanded(
-            child: Container(
-              width: .infinity,
-              height: AppSizes.buttonHeightXl,
-              padding: AppSpacing.screenPadding,
-              child: ElevatedButton(
-                onPressed: () async => _updateUrl(
-                  await showDialog<String?>(
-                    context: context,
-                    builder: (_) => _GetUrlDialog(),
+      InputLabel(
+        label: context.locale.backgroundImage,
+        help: context.locale.imageHelp,
+        child: Row(
+          children: [
+            // Image from camera ----------------------------------------------
+            Expanded(
+              child: Container(
+                width: .infinity,
+                height: AppSizes.buttonHeightXl,
+                padding: AppSpacing.screenPadding,
+                child: ElevatedButton(
+                  onPressed: () async => _updateUrl(
+                    await ImagePickerService.fromCamera(),
+                    imageCubit,
                   ),
-                  imageCubit,
+                  child: Icon(Icons.camera_alt_outlined, size: AppSizes.iconLg),
                 ),
-                child: Icon(Icons.link, size: AppSizes.iconLg),
               ),
             ),
-          ),
+            // Image from gallery ----------------------------------------------
+            Expanded(
+              child: Container(
+                width: .infinity,
+                height: AppSizes.buttonHeightXl,
+                padding: AppSpacing.screenPadding,
+                child: ElevatedButton(
+                  onPressed: () async => _updateUrl(
+                    await ImagePickerService.fromGallery(),
+                    imageCubit,
+                  ),
+                  child: Icon(
+                    Icons.photo_library_outlined,
+                    size: AppSizes.iconLg,
+                  ),
+                ),
+              ),
+            ),
+            // Image from internet ----------------------------------------------
+            Expanded(
+              child: Container(
+                width: .infinity,
+                height: AppSizes.buttonHeightXl,
+                padding: AppSpacing.screenPadding,
+                child: ElevatedButton(
+                  onPressed: () async => _updateUrl(
+                    await showDialog<String?>(
+                      context: context,
+                      builder: (_) => _GetUrlDialog(),
+                    ),
+                    imageCubit,
+                  ),
+                  child: Icon(Icons.link, size: AppSizes.iconLg),
+                ),
+              ),
+            ),
 
-          // Opacity ----------------------------------------------
-          // TODO
-        ],
+            // Opacity ----------------------------------------------
+            // TODO
+          ],
+        ),
       ),
     ];
   }
@@ -107,11 +112,15 @@ class _GetUrlDialog extends StatelessWidget {
         context.locale.fromNetwork,
         style: context.textTheme.titleMedium,
       ),
-      content: TextFormField(
-        controller: controller,
-        maxLines: 2,
-        minLines: 1,
-        decoration: InputDecoration(hintText: context.locale.pasteYourUrl),
+      content: InputLabel(
+        label: 'URL',
+        help: context.locale.urlHelp,
+        child: TextFormField(
+          controller: controller,
+          maxLines: 2,
+          minLines: 1,
+          decoration: InputDecoration(hintText: context.locale.pasteYourUrl),
+        ),
       ),
       actionsPadding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.md,

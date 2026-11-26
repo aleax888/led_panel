@@ -8,29 +8,37 @@ class MarqueeConfigModel extends AnimationConfigModel {
   @override
   final AnimationTypeEnum type = AnimationTypeEnum.marquee;
 
-  /// Milliseconds to travel one panel width.
-  final int travelTimeMs;
+  /// Percentage of the panel width traveled per second.
+  final double speed;
 
   /// The direction in which the text scrolls, represented by [MarqueeDirectionEnum].
   final MarqueeDirectionEnum direction;
 
-  const MarqueeConfigModel({this.travelTimeMs = 4000, this.direction = .toLeft})
-    : assert(travelTimeMs > 0);
+  const MarqueeConfigModel({this.speed = 25, this.direction = .toLeft})
+    : assert(speed >= 0 && speed <= 250);
 
   @override
   MarqueeConfigModel copyWith({
-    int? travelTimeMs,
+    double? speed,
     MarqueeDirectionEnum? direction,
   }) {
     return MarqueeConfigModel(
-      travelTimeMs: travelTimeMs ?? this.travelTimeMs,
+      speed: speed ?? this.speed,
       direction: direction ?? this.direction,
     );
   }
 
   factory MarqueeConfigModel.fromJson(Map<String, dynamic> json) {
+    final previousMs = json['travel_time_ms'] as num?;
     return MarqueeConfigModel(
-      travelTimeMs: (json['travel_time_ms'] as num?)?.toInt() ?? 4000,
+      speed:
+          ((json['speed'] as num?)?.toDouble() ??
+                  (json['speed_percent_per_second'] as num?)?.toDouble() ??
+                  (previousMs != null && previousMs > 0
+                      ? 100000 / previousMs
+                      : 25))
+              .clamp(0, 250)
+              .toDouble(),
       direction: MarqueeDirectionEnum.values.firstWhere(
         (e) => e.label == json['direction'],
         orElse: () => .toLeft,
@@ -40,17 +48,13 @@ class MarqueeConfigModel extends AnimationConfigModel {
 
   @override
   Map<String, dynamic> toJson() {
-    return {
-      'type': type.name,
-      'travel_time_ms': travelTimeMs,
-      'direction': direction.label,
-    };
+    return {'type': type.name, 'speed': speed, 'direction': direction.label};
   }
 
   @override
   bool isEqual(AnimationConfigModel other) {
     return other is MarqueeConfigModel &&
-        travelTimeMs == other.travelTimeMs &&
+        speed == other.speed &&
         direction == other.direction;
   }
 }

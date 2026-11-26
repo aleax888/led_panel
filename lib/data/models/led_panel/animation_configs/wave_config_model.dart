@@ -12,8 +12,8 @@ class WaveConfigModel extends AnimationConfigModel {
   final double amplitude;
   int get amplitudePercent => (amplitude * 100).round();
 
-  /// Milliseconds per oscillation. Zero freezes the wave.
-  final int periodMs;
+  /// Complete oscillations per second. Zero freezes the wave.
+  final double frequencyHz;
 
   /// The phase step of the wave animation, affecting the speed of the wave's movement.
   final double phaseStep;
@@ -23,28 +23,35 @@ class WaveConfigModel extends AnimationConfigModel {
 
   const WaveConfigModel({
     this.amplitude = 0.12,
-    this.periodMs = 1571,
+    this.frequencyHz = 0.637,
     this.phaseStep = 0.65,
   }) : assert(amplitude >= 0 && amplitude <= 1),
-       assert(periodMs >= 0);
+       assert(frequencyHz >= 0);
 
   @override
   WaveConfigModel copyWith({
     double? amplitude,
-    int? periodMs,
+    double? frequencyHz,
     double? phaseStep,
   }) {
     return WaveConfigModel(
       amplitude: amplitude ?? this.amplitude,
-      periodMs: periodMs ?? this.periodMs,
+      frequencyHz: frequencyHz ?? this.frequencyHz,
       phaseStep: phaseStep ?? this.phaseStep,
     );
   }
 
   factory WaveConfigModel.fromJson(Map<String, dynamic> json) {
+    final previousMs = json['period_ms'] as num?;
     return WaveConfigModel(
       amplitude: (json['amplitude'] as num?)?.toDouble() ?? 0.12,
-      periodMs: (json['period_ms'] as num?)?.toInt() ?? 1571,
+      frequencyHz:
+          (json['frequency_hz'] as num?)?.toDouble() ??
+          (previousMs == null
+              ? 0.637
+              : previousMs > 0
+              ? 1000 / previousMs
+              : 0),
       phaseStep: (json['phase_step'] as num?)?.toDouble() ?? 0.65,
     );
   }
@@ -54,7 +61,7 @@ class WaveConfigModel extends AnimationConfigModel {
     return {
       'type': type.name,
       'amplitude': amplitude,
-      'period_ms': periodMs,
+      'frequency_hz': frequencyHz,
       'phase_step': phaseStep,
     };
   }
@@ -63,7 +70,7 @@ class WaveConfigModel extends AnimationConfigModel {
   bool isEqual(AnimationConfigModel other) {
     return other is WaveConfigModel &&
         amplitude == other.amplitude &&
-        periodMs == other.periodMs &&
+        frequencyHz == other.frequencyHz &&
         phaseStep == other.phaseStep;
   }
 }

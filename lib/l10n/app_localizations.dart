@@ -256,18 +256,6 @@ abstract class AppLocalizations {
   /// **'SHAPE'**
   String get ledsShape;
 
-  /// No description provided for @timePerWidth.
-  ///
-  /// In en, this message translates to:
-  /// **'TIME PER PANEL WIDTH'**
-  String get timePerWidth;
-
-  /// No description provided for @timePerHeight.
-  ///
-  /// In en, this message translates to:
-  /// **'TIME PER PANEL HEIGHT'**
-  String get timePerHeight;
-
   /// No description provided for @tilt.
   ///
   /// In en, this message translates to:
@@ -277,25 +265,25 @@ abstract class AppLocalizations {
   /// No description provided for @characterDuration.
   ///
   /// In en, this message translates to:
-  /// **'CHARACTER DURATION'**
+  /// **'PER LETTER'**
   String get characterDuration;
 
   /// No description provided for @completionPause.
   ///
   /// In en, this message translates to:
-  /// **'COMPLETION PAUSE'**
+  /// **'PAUSE'**
   String get completionPause;
 
   /// No description provided for @scrambleCharacters.
   ///
   /// In en, this message translates to:
-  /// **'SCRAMBLE CHARACTERS'**
+  /// **'SYMBOLS'**
   String get scrambleCharacters;
 
   /// No description provided for @characterDurationNoise.
   ///
   /// In en, this message translates to:
-  /// **'CHARACTER DURATION NOISE'**
+  /// **'EXTRA DELAY'**
   String get characterDurationNoise;
 
   /// No description provided for @amplitude.
@@ -304,16 +292,16 @@ abstract class AppLocalizations {
   /// **'AMPLITUDE'**
   String get amplitude;
 
-  /// No description provided for @wavePeriod.
+  /// No description provided for @waveFrequency.
   ///
   /// In en, this message translates to:
-  /// **'WAVE PERIOD (0 = STILL)'**
-  String get wavePeriod;
+  /// **'FREQUENCY'**
+  String get waveFrequency;
 
   /// No description provided for @phaseStep.
   ///
   /// In en, this message translates to:
-  /// **'PHASE STEP'**
+  /// **'PHASE'**
   String get phaseStep;
 
   /// No description provided for @font.
@@ -621,6 +609,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invalid value'**
   String get invalidValue;
+
+  /// No description provided for @speed.
+  ///
+  /// In en, this message translates to:
+  /// **'SPEED'**
+  String get speed;
+
+  /// No description provided for @fontSizeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Letter size relative to panel height.'**
+  String get fontSizeHelp;
+
+  /// No description provided for @glowHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'How far the glow spreads.'**
+  String get glowHelp;
+
+  /// No description provided for @ledColorHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the LED color.'**
+  String get ledColorHelp;
+
+  /// No description provided for @backgroundColorHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the color behind the text.'**
+  String get backgroundColorHelp;
+
+  /// No description provided for @ledSizeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'LED cell size relative to panel height.'**
+  String get ledSizeHelp;
+
+  /// No description provided for @spacingHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Space between LEDs.'**
+  String get spacingHelp;
+
+  /// No description provided for @widthSpeedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'At 100 %/s the text moves one panel width per second.'**
+  String get widthSpeedHelp;
+
+  /// No description provided for @heightSpeedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'At 100 %/s the text moves one panel height per second.'**
+  String get heightSpeedHelp;
+
+  /// No description provided for @letterTimeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait before the next letter appears.'**
+  String get letterTimeHelp;
+
+  /// No description provided for @pauseHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'How long the full message stays visible.'**
+  String get pauseHelp;
+
+  /// No description provided for @delayHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest extra wait before a letter.'**
+  String get delayHelp;
+
+  /// No description provided for @symbolsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Symbols shown before the letters appear.'**
+  String get symbolsHelp;
+
+  /// No description provided for @amplitudeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'How far the letters move up and down.'**
+  String get amplitudeHelp;
+
+  /// No description provided for @frequencyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Waves per second. Zero holds the wave still.'**
+  String get frequencyHelp;
+
+  /// No description provided for @phaseHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'How far each letter lags behind the previous one in the wave.'**
+  String get phaseHelp;
+
+  /// No description provided for @gradientAngleHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the gradient to change the direction of its colors.'**
+  String get gradientAngleHelp;
+
+  /// No description provided for @tiltHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'How far the text leans forward or back.'**
+  String get tiltHelp;
+
+  /// No description provided for @stopHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Where this color sits along the gradient.'**
+  String get stopHelp;
+
+  /// No description provided for @animationHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how the message appears or moves.'**
+  String get animationHelp;
+
+  /// No description provided for @backgroundHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what appears behind the text.'**
+  String get backgroundHelp;
+
+  /// No description provided for @shapeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the shape of each LED.'**
+  String get shapeHelp;
+
+  /// No description provided for @fontHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a style for the letters.'**
+  String get fontHelp;
+
+  /// No description provided for @directionHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose which way the text moves.'**
+  String get directionHelp;
+
+  /// No description provided for @messageHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the message to show on the panel.'**
+  String get messageHelp;
+
+  /// No description provided for @textColorHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the color of the letters.'**
+  String get textColorHelp;
+
+  /// No description provided for @gradientHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a color to edit it or drag it to move it.'**
+  String get gradientHelp;
+
+  /// No description provided for @imageHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo, pick an image or paste a link.'**
+  String get imageHelp;
+
+  /// No description provided for @urlHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a direct link to an image.'**
+  String get urlHelp;
 }
 
 class _AppLocalizationsDelegate

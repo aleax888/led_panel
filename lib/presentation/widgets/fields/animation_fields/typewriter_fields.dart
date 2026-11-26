@@ -25,37 +25,40 @@ class TypewriterFields extends AnimationFields {
       // Character Duration ----------------------------------------------
       NumericValueSelector(
         label: context.locale.characterDuration,
-        seconds: true,
+        help: context.locale.letterTimeHelp,
+        decimalPlaces: 2,
         unit: 's',
-        value: config.characterDuration.inMilliseconds,
-        minValue: 20,
-        maxValue: 500,
+        value: (config.characterDuration.inMilliseconds / 10).round(),
+        minValue: 2,
+        maxValue: 50,
         onChanged: (duration) =>
-            typewritterCubit.onCharacterDurationChanged(duration),
+            typewritterCubit.onCharacterDurationChanged(duration * 10),
       ),
 
       // Noise ----------------------------------------------
       NumericValueSelector(
         label: context.locale.characterDurationNoise,
-        seconds: true,
+        help: context.locale.delayHelp,
+        decimalPlaces: 2,
         unit: 's',
-        value: config.characterDurationNoise.inMilliseconds,
+        value: (config.characterDurationNoise.inMilliseconds / 10).round(),
         minValue: 0,
-        maxValue: 1000,
+        maxValue: 100,
         onChanged: (duration) =>
-            typewritterCubit.onCharacterDurationNoiseChanged(duration),
+            typewritterCubit.onCharacterDurationNoiseChanged(duration * 10),
       ),
 
       // Completion Pause ----------------------------------------------
       NumericValueSelector(
         label: context.locale.completionPause,
-        seconds: true,
+        help: context.locale.pauseHelp,
+        decimalPlaces: 2,
         unit: 's',
-        value: config.completionPause.inMilliseconds,
+        value: (config.completionPause.inMilliseconds / 10).round(),
         minValue: 0,
-        maxValue: 5000,
+        maxValue: 500,
         onChanged: (duration) =>
-            typewritterCubit.onCompletionPauseChanged(duration),
+            typewritterCubit.onCompletionPauseChanged(duration * 10),
       ),
     ];
   }

@@ -44,8 +44,7 @@ class _WaveAnimationState extends State<WaveAnimation>
 
   @override
   Widget build(BuildContext context) {
-    final period = widget.animationConfig.periodMs;
-    final phase = period > 0 ? 2 * pi * _elapsed * 1000 / period : 0.0;
+    final phase = 2 * pi * _elapsed * widget.animationConfig.frequencyHz;
     return OverflowBox(
       minWidth: 0,
       maxWidth: double.infinity,

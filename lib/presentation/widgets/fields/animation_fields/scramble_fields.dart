@@ -26,30 +26,33 @@ class ScrambleFields extends AnimationFields {
       // Character Duration ----------------------------------------------
       NumericValueSelector(
         label: context.locale.characterDuration,
-        seconds: true,
+        help: context.locale.letterTimeHelp,
+        decimalPlaces: 2,
         unit: 's',
-        value: config.characterDuration.inMilliseconds,
-        minValue: 20,
-        maxValue: 500,
+        value: (config.characterDuration.inMilliseconds / 10).round(),
+        minValue: 2,
+        maxValue: 50,
         onChanged: (duration) =>
-            scrambleCubit.onCharacterDurationChanged(duration),
+            scrambleCubit.onCharacterDurationChanged(duration * 10),
       ),
 
       // Completion Pause ----------------------------------------------
       NumericValueSelector(
         label: context.locale.completionPause,
-        seconds: true,
+        help: context.locale.pauseHelp,
+        decimalPlaces: 2,
         unit: 's',
-        value: config.completionPause.inMilliseconds,
+        value: (config.completionPause.inMilliseconds / 10).round(),
         minValue: 0,
-        maxValue: 5000,
+        maxValue: 500,
         onChanged: (duration) =>
-            scrambleCubit.onCompletionPauseChanged(duration),
+            scrambleCubit.onCompletionPauseChanged(duration * 10),
       ),
 
       // Scramble Characters ----------------------------------------------
       InputLabel(
         label: context.locale.scrambleCharacters,
+        help: context.locale.symbolsHelp,
         child: TextFormField(
           initialValue: config.scrambleCharacters,
           onChanged: (characters) =>

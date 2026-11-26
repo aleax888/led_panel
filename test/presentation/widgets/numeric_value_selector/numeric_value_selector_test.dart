@@ -5,7 +5,27 @@ import 'package:led_panel/presentation/widgets/numeric_value_selector/step_butto
 import '../../../support/widget_app.dart';
 
 void main() {
-  testWidgets('seconds preserve millisecond precision between slider stops', (
+  for (final tapIcon in [false, true]) {
+    testWidgets('tapping the ${tapIcon ? "icon" : "label"} shows the help', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        localizedWidget(
+          const NumericValueSelector(
+            label: 'Speed',
+            help: 'Distance traveled each second.',
+          ),
+        ),
+      );
+      await tester.tap(
+        tapIcon ? find.byIcon(Icons.info_outline) : find.text('Speed'),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Distance traveled each second.'), findsOneWidget);
+    });
+  }
+
+  testWidgets('seconds accept at most two decimals between slider stops', (
     tester,
   ) async {
     final changes = <int>[];
@@ -13,20 +33,22 @@ void main() {
       localizedWidget(
         NumericValueSelector(
           label: 'Time',
-          seconds: true,
-          value: 1250,
-          maxValue: 2000,
+          decimalPlaces: 2,
+          value: 125,
+          maxValue: 200,
           sliderDivisions: 2,
           onChanged: changes.add,
         ),
       ),
     );
     expect(find.text('1.25'), findsOneWidget);
+    await tester.enterText(find.byType(TextFormField), '0,08');
     await tester.enterText(find.byType(TextFormField), '0,085');
-    expect(changes.last, 85);
+    expect(find.text('0,08'), findsOneWidget);
+    expect(changes.last, 8);
     await tester.tap(find.byType(StepButton).last);
     await tester.pump();
-    expect(changes.last, 1000);
+    expect(changes.last, 100);
     expect(find.text('1'), findsOneWidget);
   });
 
