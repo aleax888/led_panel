@@ -1,7 +1,7 @@
 import 'package:led_panel/data/enums/animation_type_enum.dart';
 import 'package:led_panel/data/enums/background_type_enum.dart';
 import 'package:led_panel/data/models/led_panel/animation_configs/animation_config_model.dart';
-import 'package:led_panel/data/models/led_panel/animation_configs/leds_config_model.dart';
+import 'package:led_panel/data/models/led_panel/leds_config_model.dart';
 import 'package:led_panel/data/models/led_panel/animation_configs/marquee_config_model.dart';
 import 'package:led_panel/data/models/led_panel/background_configs/background_config_model.dart';
 import 'package:led_panel/data/models/led_panel/background_configs/solid_color_config_model.dart';
@@ -11,16 +11,22 @@ import 'package:led_panel/data/models/led_panel/text_config_model.dart';
 class LedPanelConfigModel {
   /// The unique identifier for the LED panel configuration.
   final String? id;
+
   /// The creation date and time of the LED panel configuration.
   final DateTime? createdAt;
+
   /// Indicates whether the LED panel configuration is marked as a favorite.
   final bool favorite;
+
   /// The text configuration for the LED panel, including font, size, and color.
   final TextConfigModel text;
+
   /// The animation configuration for the LED panel, including type and specific settings.
   final AnimationConfigModel animation;
+
   /// The background configuration for the LED panel, including type and specific settings.
   final BackgroundConfigModel background;
+
   /// The LED configuration for the LED panel, including settings for individual LEDs.
   final LedsConfigModel leds;
 
@@ -51,13 +57,6 @@ class LedPanelConfigModel {
       animation: animation ?? this.animation,
       background: background ?? this.background,
       leds: leds ?? this.leds,
-    );
-  }
-
-  LedPanelConfigModel copyWithProportion(double proportion) {
-    return copyWith(
-      text: text.copyWithProportion(proportion),
-      animation: animation.copyWithProportion(proportion),
     );
   }
 

@@ -51,51 +51,21 @@ class TextFields {
       // Font Size ----------------------------------------------
       NumericValueSelector(
         label: context.locale.size,
-        unit: 'pt',
-        value: config.fontSize.round(),
-        minValue: 100,
-        maxValue: 300,
-        incrementStep: 2,
-        decrementStep: 2,
-        onChanged: (size) => textCubit.onFontSizeChanged(size.toDouble()),
+        unit: '%',
+        value: config.fontSizePercent,
+        minValue: 1,
+        maxValue: 100,
+        onChanged: (size) => textCubit.onFontSizeChanged(size / 100),
       ),
 
       // Glow Radius ----------------------------------------------
       NumericValueSelector(
         label: context.locale.glow,
-        unit: 'pt',
-        value: config.glowRadius.round(),
+        unit: '%',
+        value: config.glowRadiusPercent,
         minValue: 0,
-        maxValue: 50,
-        incrementStep: 1,
-        decrementStep: 1,
-        onChanged: (radius) => textCubit.onGlowRadiusChanged(radius.toDouble()),
-      ),
-
-      // Letter Spacing ----------------------------------------------
-      NumericValueSelector(
-        label: context.locale.letterSpacing,
-        unit: 'pt',
-        value: config.letterSpacing.round(),
-        minValue: -10,
-        maxValue: 50,
-        incrementStep: 1,
-        decrementStep: 1,
-        onChanged: (spacing) =>
-            textCubit.onLetterSpacingChanged(spacing.toDouble()),
-      ),
-
-      // Word Spacing ----------------------------------------------
-      NumericValueSelector(
-        label: context.locale.wordSpacing,
-        unit: 'pt',
-        value: config.wordSpacing.round(),
-        minValue: -10,
-        maxValue: 50,
-        incrementStep: 1,
-        decrementStep: 1,
-        onChanged: (spacing) =>
-            textCubit.onWordSpacingChanged(spacing.toDouble()),
+        maxValue: 100,
+        onChanged: (radius) => textCubit.onGlowRadiusChanged(radius / 100),
       ),
     ];
   }

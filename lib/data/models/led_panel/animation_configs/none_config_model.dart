@@ -13,11 +13,6 @@ class NoneConfigModel extends AnimationConfigModel {
     return NoneConfigModel();
   }
 
-  @override
-  NoneConfigModel copyWithProportion(double proportion) {
-    return this;
-  }
-
   factory NoneConfigModel.fromJson(Map<String, dynamic> json) {
     return NoneConfigModel();
   }

@@ -14,7 +14,7 @@ void main() {
       expect(restored.toJson(), saved.toJson());
       expect(restored.text.message, 'Station 12');
       expect(restored.createdAt, DateTime.utc(2024, 5, 12));
-      expect(restored.leds.size, 9);
+      expect(restored.leds.size, 0.09);
       expect(restored.favorite, isTrue);
       expect(samplePanel.favorite, isFalse);
     },

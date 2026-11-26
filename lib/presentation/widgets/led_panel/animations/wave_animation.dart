@@ -4,14 +4,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:led_panel/data/models/led_panel/animation_configs/wave_config_model.dart';
 import 'package:led_panel/data/models/led_panel/text_config_model.dart';
-import 'package:led_panel/presentation/widgets/led_panel/animations/styled_animation.dart';
+import 'package:led_panel/presentation/widgets/led_panel/styled_text.dart';
 
 /// A widget that implements a wave animation for a LED panel.
 class WaveAnimation extends StatefulWidget {
+  final double panelHeight;
   final TextConfigModel textConfig;
   final WaveConfigModel animationConfig;
   const WaveAnimation({
     super.key,
+    required this.panelHeight,
     required this.textConfig,
     required this.animationConfig,
   });
@@ -42,6 +44,8 @@ class _WaveAnimationState extends State<WaveAnimation>
 
   @override
   Widget build(BuildContext context) {
+    final period = widget.animationConfig.periodMs;
+    final phase = period > 0 ? 2 * pi * _elapsed * 1000 / period : 0.0;
     return OverflowBox(
       minWidth: 0,
       maxWidth: double.infinity,
@@ -57,13 +61,13 @@ class _WaveAnimationState extends State<WaveAnimation>
             Transform.translate(
               offset: Offset(
                 0,
-                sin(
-                      _elapsed * widget.animationConfig.frequency -
-                          index * widget.animationConfig.phaseStep,
-                    ) *
-                    widget.animationConfig.amplitude,
+                sin(phase - index * widget.animationConfig.phaseStep) *
+                    widget.animationConfig.amplitude *
+                    widget.textConfig.fontSize *
+                    widget.panelHeight,
               ),
-              child: StyledAnimation(
+              child: StyledText(
+                panelHeight: widget.panelHeight,
                 textConfig: widget.textConfig.copyWith(message: character),
               ),
             ),

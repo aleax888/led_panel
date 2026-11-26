@@ -32,14 +32,14 @@ class MarqueeFields extends AnimationFields {
 
       // Speed ----------------------------------------------
       NumericValueSelector(
-        label: context.locale.speed,
-        unit: 'px/s',
-        value: config.speed.round(),
-        minValue: 20,
-        maxValue: 500,
-        incrementStep: 5,
-        decrementStep: 5,
-        onChanged: (speed) => marqueeCubit.onSpeedChanged(speed.toDouble()),
+        label: context.locale.timePerWidth,
+        seconds: true,
+        unit: 's',
+        value: config.travelTimeMs,
+        minValue: 100,
+        maxValue: 60000,
+        onChanged: (travelTimeMs) =>
+            marqueeCubit.onTravelTimeChanged(travelTimeMs),
       ),
     ];
   }

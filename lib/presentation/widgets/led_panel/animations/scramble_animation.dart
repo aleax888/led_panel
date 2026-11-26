@@ -4,14 +4,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:led_panel/data/models/led_panel/animation_configs/scramble_config_model.dart';
 import 'package:led_panel/data/models/led_panel/text_config_model.dart';
-import 'package:led_panel/presentation/widgets/led_panel/animations/styled_animation.dart';
+import 'package:led_panel/presentation/widgets/led_panel/styled_text.dart';
 
 /// A widget that implements a scramble animation for a LED panel.
 class ScrambleAnimation extends StatefulWidget {
+  final double panelHeight;
   final TextConfigModel textConfig;
   final ScrambleConfigModel animationConfig;
   const ScrambleAnimation({
     super.key,
+    required this.panelHeight,
     required this.textConfig,
     required this.animationConfig,
   });
@@ -74,7 +76,8 @@ class _ScrambleAnimationState extends State<ScrambleAnimation>
         children: [
           /// Animated text ----------------------------------------------
           for (var index = 0; index < _characters.length; index++)
-            StyledAnimation(
+            StyledText(
+              panelHeight: widget.panelHeight,
               textConfig: widget.textConfig.copyWith(
                 message: _characterFor(index),
               ),

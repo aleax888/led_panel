@@ -5,6 +5,31 @@ import 'package:led_panel/presentation/widgets/numeric_value_selector/step_butto
 import '../../../support/widget_app.dart';
 
 void main() {
+  testWidgets('seconds preserve millisecond precision between slider stops', (
+    tester,
+  ) async {
+    final changes = <int>[];
+    await tester.pumpWidget(
+      localizedWidget(
+        NumericValueSelector(
+          label: 'Time',
+          seconds: true,
+          value: 1250,
+          maxValue: 2000,
+          sliderDivisions: 2,
+          onChanged: changes.add,
+        ),
+      ),
+    );
+    expect(find.text('1.25'), findsOneWidget);
+    await tester.enterText(find.byType(TextFormField), '0,085');
+    expect(changes.last, 85);
+    await tester.tap(find.byType(StepButton).last);
+    await tester.pump();
+    expect(changes.last, 1000);
+    expect(find.text('1'), findsOneWidget);
+  });
+
   testWidgets('step buttons stop at the bounds and synchronize the slider', (
     tester,
   ) async {
@@ -16,8 +41,7 @@ void main() {
           value: 1,
           minValue: 0,
           maxValue: 2,
-          incrementStep: 3,
-          decrementStep: 3,
+          sliderDivisions: 1,
           onChanged: changes.add,
         ),
       ),

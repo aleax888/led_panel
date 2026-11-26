@@ -7,10 +7,13 @@ import 'package:meta/meta.dart';
 part 'marquee_state.dart';
 
 class MarqueeCubit extends Cubit<MarqueeState> {
-  MarqueeCubit({final MarqueeConfigModel? config}) : super(MarqueeState(config: config));
+  MarqueeCubit({final MarqueeConfigModel? config})
+    : super(MarqueeState(config: config));
 
-  void onSpeedChanged(double speed) {
-    emit(state.copyWith(config: state.config.copyWith(speed: speed)));
+  void onTravelTimeChanged(int travelTimeMs) {
+    emit(
+      state.copyWith(config: state.config.copyWith(travelTimeMs: travelTimeMs)),
+    );
   }
 
   void onDirectionChanged(MarqueeDirectionEnum direction) {

@@ -6,10 +6,13 @@ class ScrambleConfigModel extends AnimationConfigModel {
   /// The type of animation, which is set to [AnimationTypeEnum.scramble].
   @override
   final AnimationTypeEnum type = AnimationTypeEnum.scramble;
+
   /// The duration for each character in the scramble animation, affecting how long each character is displayed.
   final Duration characterDuration;
+
   /// The duration to pause after the scramble animation is complete.
   final Duration completionPause;
+
   /// The set of characters to use in the scramble animation.
   final String scrambleCharacters;
 
@@ -32,11 +35,6 @@ class ScrambleConfigModel extends AnimationConfigModel {
     );
   }
 
-  @override
-  ScrambleConfigModel copyWithProportion(double proportion) {
-    return copyWith();
-  }
-
   factory ScrambleConfigModel.fromJson(Map<String, dynamic> json) {
     return ScrambleConfigModel(
       characterDuration: Duration(
@@ -45,7 +43,8 @@ class ScrambleConfigModel extends AnimationConfigModel {
       completionPause: Duration(
         milliseconds: (json['completion_pause'] as num?)?.toInt() ?? 1000,
       ),
-      scrambleCharacters: json['scramble_characters'] as String? ??
+      scrambleCharacters:
+          json['scramble_characters'] as String? ??
           'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#%&*+-=?',
     );
   }

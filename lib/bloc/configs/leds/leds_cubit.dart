@@ -1,7 +1,7 @@
 import 'dart:ui';
 
 import 'package:led_panel/data/enums/dot_shape_enum.dart';
-import 'package:led_panel/data/models/led_panel/animation_configs/leds_config_model.dart';
+import 'package:led_panel/data/models/led_panel/leds_config_model.dart';
 
 import 'package:bloc/bloc.dart';
 import 'package:meta/meta.dart';
@@ -23,7 +23,7 @@ class LedsCubit extends Cubit<LedsState> {
     emit(state.copyWith(config: state.config.copyWith(size: size)));
   }
 
-  void onPaddingChanged(double padding) {
-    emit(state.copyWith(config: state.config.copyWith(padding: padding)));
+  void onSpacingChanged(double spacing) {
+    emit(state.copyWith(config: state.config.copyWith(spacing: spacing)));
   }
 }

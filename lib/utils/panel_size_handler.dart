@@ -15,24 +15,14 @@ class PanelSizehandler {
 
     final fixedPanelWidth = (screenWidth - padding.horizontal) / relation;
     final fixedPanelHeight = (fixedPanelWidth * screenWidth) / screenHeight;
-    final proportion = fixedPanelWidth / screenHeight;
 
-    return FixedDimensions(
-      width: fixedPanelWidth,
-      height: fixedPanelHeight,
-      proportion: proportion,
-    );
+    return FixedDimensions(width: fixedPanelWidth, height: fixedPanelHeight);
   }
 }
 
 class FixedDimensions {
   final double width;
   final double height;
-  final double proportion;
 
-  const FixedDimensions({
-    required this.width,
-    required this.height,
-    required this.proportion,
-  });
+  const FixedDimensions({required this.width, required this.height});
 }

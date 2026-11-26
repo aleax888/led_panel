@@ -19,7 +19,7 @@ Future<void> pumpPanelApp(
   SharedPreferences.setMockInitialValues({
     'locale': 'en',
     'theme_mode': 'light',
-    'led_panel_list': jsonEncode(panels.map((p) => p.toJson()).toList()),
+    'led_panel_list_v2': jsonEncode(panels.map((p) => p.toJson()).toList()),
   });
   await initializeDateFormatting();
   await tester.pumpWidget(const LedPanelApp());

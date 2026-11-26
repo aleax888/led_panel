@@ -4,13 +4,13 @@ import 'package:led_panel/data/models/led_panel/animation_configs/crawl_config_m
 
 void main() {
   test('onTiltChanged updates a restored configuration', () {
-    const initial = CrawlConfigModel(speed: 42);
+    const initial = CrawlConfigModel(travelTimeMs: 42);
     final cubit = CrawlCubit(config: initial);
     addTearDown(cubit.close);
     expect(cubit.state.config.toJson(), initial.toJson());
     cubit.onTiltChanged(0);
     expect(cubit.state.config.tilt, 0);
     expect(cubit.state.config.perspective, initial.perspective);
-    expect(cubit.state.config.speed, 42);
+    expect(cubit.state.config.travelTimeMs, 42);
   });
 }

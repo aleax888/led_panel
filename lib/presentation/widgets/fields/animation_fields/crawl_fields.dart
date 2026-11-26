@@ -32,25 +32,23 @@ class CrawlFields extends AnimationFields {
 
       // Speed ----------------------------------------------
       NumericValueSelector(
-        label: context.locale.speed,
-        unit: 'px/s',
-        value: config.speed.round(),
-        minValue: 20,
-        maxValue: 500,
-        incrementStep: 5,
-        decrementStep: 5,
-        onChanged: (speed) => crawlCubit.onSpeedChanged(speed.toDouble()),
+        label: context.locale.timePerHeight,
+        seconds: true,
+        unit: 's',
+        value: config.travelTimeMs,
+        minValue: 100,
+        maxValue: 60000,
+        onChanged: (travelTimeMs) =>
+            crawlCubit.onTravelTimeChanged(travelTimeMs),
       ),
 
       // Tilt ----------------------------------------------
       NumericValueSelector(
         label: context.locale.tilt,
-        unit: 'Â°',
+        unit: '°',
         value: config.tiltDegrees.round(),
         minValue: -90,
         maxValue: 90,
-        incrementStep: 5,
-        decrementStep: 5,
         onChanged: (tilt) => crawlCubit.onTiltChanged(tilt),
       ),
     ];

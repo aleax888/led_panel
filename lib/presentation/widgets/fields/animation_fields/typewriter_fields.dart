@@ -25,12 +25,11 @@ class TypewriterFields extends AnimationFields {
       // Character Duration ----------------------------------------------
       NumericValueSelector(
         label: context.locale.characterDuration,
-        unit: 'ms',
+        seconds: true,
+        unit: 's',
         value: config.characterDuration.inMilliseconds,
         minValue: 20,
         maxValue: 500,
-        incrementStep: 5,
-        decrementStep: 5,
         onChanged: (duration) =>
             typewritterCubit.onCharacterDurationChanged(duration),
       ),
@@ -38,12 +37,11 @@ class TypewriterFields extends AnimationFields {
       // Noise ----------------------------------------------
       NumericValueSelector(
         label: context.locale.characterDurationNoise,
-        unit: 'ms',
+        seconds: true,
+        unit: 's',
         value: config.characterDurationNoise.inMilliseconds,
         minValue: 0,
         maxValue: 1000,
-        incrementStep: 10,
-        decrementStep: 10,
         onChanged: (duration) =>
             typewritterCubit.onCharacterDurationNoiseChanged(duration),
       ),
@@ -51,12 +49,11 @@ class TypewriterFields extends AnimationFields {
       // Completion Pause ----------------------------------------------
       NumericValueSelector(
         label: context.locale.completionPause,
-        unit: 'ms',
+        seconds: true,
+        unit: 's',
         value: config.completionPause.inMilliseconds,
         minValue: 0,
         maxValue: 5000,
-        incrementStep: 50,
-        decrementStep: 50,
         onChanged: (duration) =>
             typewritterCubit.onCompletionPauseChanged(duration),
       ),

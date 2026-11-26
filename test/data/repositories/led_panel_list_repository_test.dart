@@ -6,6 +6,22 @@ import '../../support/panel_fixture.dart';
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
   test(
+    'discards the old alpha list and retains new panels and preferences',
+    () async {
+      SharedPreferences.setMockInitialValues({
+        'led_panel_list': 'old data',
+        'locale': 'es',
+      });
+      final repo = SharedPrefsLedPanelListRepository();
+      expect(await repo.getAll(), isEmpty);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.containsKey('led_panel_list'), isFalse);
+      expect(prefs.getString('locale'), 'es');
+      await repo.save(samplePanel);
+      expect((await repo.getAll()).single.id, samplePanel.id);
+    },
+  );
+  test(
     'editing replaces one ID and deletion preserves the other panel',
     () async {
       final repo = SharedPrefsLedPanelListRepository();

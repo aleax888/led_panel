@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:led_panel/data/models/led_panel/animation_configs/crawl_config_model.dart';
 import 'package:led_panel/data/models/led_panel/text_config_model.dart';
-import 'package:led_panel/presentation/widgets/led_panel/animations/styled_animation.dart';
+import 'package:led_panel/presentation/widgets/led_panel/styled_text.dart';
 import 'package:led_panel/presentation/widgets/led_panel/height_spacer.dart';
 
 /// A widget that implements a crawl animation for a LED panel.
@@ -119,7 +119,11 @@ class _CrawlAnimationState extends State<CrawlAnimation>
             HeightSpacer(space: widget.panelHeight),
 
             // Led text ----------------------------------------------
-            StyledAnimation(textConfig: widget.textConfig, maxLines: null),
+            StyledText(
+              panelHeight: widget.panelHeight,
+              textConfig: widget.textConfig,
+              maxLines: null,
+            ),
 
             // Spacer (animation logic) ----------------------------------------------
             HeightSpacer(space: widget.panelHeight),
@@ -148,10 +152,14 @@ class _CrawlAnimationState extends State<CrawlAnimation>
         Duration.microsecondsPerSecond;
     _lastElapsed = elapsed;
 
-    if (_maxOffset <= 0 || widget.animationConfig.speed <= 0) return;
+    if (_maxOffset <= 0 || widget.animationConfig.travelTimeMs <= 0) return;
 
     final double nextOffset =
-        _offset.value + widget.animationConfig.speed * deltaSeconds;
+        _offset.value +
+        widget.panelHeight *
+            deltaSeconds *
+            1000 /
+            widget.animationConfig.travelTimeMs;
 
     _offset.value = nextOffset >= _maxOffset
         ? nextOffset % _maxOffset

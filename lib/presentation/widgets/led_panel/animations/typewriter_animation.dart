@@ -4,14 +4,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:led_panel/data/models/led_panel/animation_configs/typewriter_config_model.dart';
 import 'package:led_panel/data/models/led_panel/text_config_model.dart';
-import 'package:led_panel/presentation/widgets/led_panel/animations/styled_animation.dart';
+import 'package:led_panel/presentation/widgets/led_panel/styled_text.dart';
 
 /// A widget that implements a typewriter animation for a LED panel.
 class TypewriterAnimation extends StatefulWidget {
+  final double panelHeight;
   final TextConfigModel textConfig;
   final TypewriterConfigModel animationConfig;
   const TypewriterAnimation({
     super.key,
+    required this.panelHeight,
     required this.textConfig,
     required this.animationConfig,
   });
@@ -70,7 +72,8 @@ class _TypewriterAnimationState extends State<TypewriterAnimation>
       maxWidth: double.infinity,
       minHeight: 0,
       maxHeight: double.infinity,
-      child: StyledAnimation(
+      child: StyledText(
+        panelHeight: widget.panelHeight,
         textConfig: widget.textConfig.copyWith(
           message: _characters.take(_visibleCharacterCount).join(),
         ),

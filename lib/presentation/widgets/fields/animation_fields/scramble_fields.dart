@@ -26,12 +26,11 @@ class ScrambleFields extends AnimationFields {
       // Character Duration ----------------------------------------------
       NumericValueSelector(
         label: context.locale.characterDuration,
-        unit: 'ms',
+        seconds: true,
+        unit: 's',
         value: config.characterDuration.inMilliseconds,
         minValue: 20,
         maxValue: 500,
-        incrementStep: 5,
-        decrementStep: 5,
         onChanged: (duration) =>
             scrambleCubit.onCharacterDurationChanged(duration),
       ),
@@ -39,12 +38,11 @@ class ScrambleFields extends AnimationFields {
       // Completion Pause ----------------------------------------------
       NumericValueSelector(
         label: context.locale.completionPause,
-        unit: 'ms',
+        seconds: true,
+        unit: 's',
         value: config.completionPause.inMilliseconds,
         minValue: 0,
         maxValue: 5000,
-        incrementStep: 50,
-        decrementStep: 50,
         onChanged: (duration) =>
             scrambleCubit.onCompletionPauseChanged(duration),
       ),

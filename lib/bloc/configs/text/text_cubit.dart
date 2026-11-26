@@ -30,20 +30,6 @@ class TextCubit extends Cubit<TextState> {
     emit(state.copyWith(config: state.config.copyWith(fontFamily: fontFamily)));
   }
 
-  void onLetterSpacingChanged(double letterSpacing) {
-    emit(
-      state.copyWith(
-        config: state.config.copyWith(letterSpacing: letterSpacing),
-      ),
-    );
-  }
-
-  void onWordSpacingChanged(double wordSpacing) {
-    emit(
-      state.copyWith(config: state.config.copyWith(wordSpacing: wordSpacing)),
-    );
-  }
-
   void onGlowRadiusChanged(double glowRadius) {
     emit(state.copyWith(config: state.config.copyWith(glowRadius: glowRadius)));
   }

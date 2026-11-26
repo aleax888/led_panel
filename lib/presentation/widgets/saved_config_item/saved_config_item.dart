@@ -52,9 +52,7 @@ class _SavedConfigItemState extends State<SavedConfigItem> {
                 InkWell(
                   onTap: _onLaunch,
                   child: LedPanel(
-                    config: widget.config.copyWithProportion(
-                      fixedDimensions.proportion,
-                    ),
+                    config: widget.config,
                     panelWidth: constraints.maxWidth,
                     panelHeight: fixedDimensions.height,
                     borderRadius: AppRadius.borderRadiusMd,
@@ -69,7 +67,10 @@ class _SavedConfigItemState extends State<SavedConfigItem> {
               // Date ----------------------------------------------
               Expanded(
                 child: Text(
-                  AppDateFormater.compact(widget.config.createdAt, context.locale),
+                  AppDateFormater.compact(
+                    widget.config.createdAt,
+                    context.locale,
+                  ),
                   style: context.textTheme.bodyMedium,
                 ),
               ),

@@ -11,9 +11,9 @@ import 'package:led_panel/data/models/led_panel/animation_configs/typewriter_con
 void main() {
   for (final config in const <AnimationConfigModel>[
     NoneConfigModel(),
-    MarqueeConfigModel(speed: 17, direction: .toRight),
-    CrawlConfigModel(speed: 32, tilt: -0.3),
-    WaveConfigModel(amplitude: 25, frequency: 1.25),
+    MarqueeConfigModel(travelTimeMs: 17, direction: .toRight),
+    CrawlConfigModel(travelTimeMs: 32, tilt: -0.3),
+    WaveConfigModel(amplitude: 0.25, periodMs: 1250),
     ScrambleConfigModel(scrambleCharacters: 'abc'),
     TypewriterConfigModel(characterDuration: Duration(milliseconds: 250)),
   ]) {

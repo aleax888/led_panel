@@ -6,36 +6,35 @@ import 'package:led_panel/theme/constants/app_typography.dart';
 class TextConfigModel {
   /// The message to be displayed on the LED panel.
   final String message;
+
   /// The color of the text, represented as a [Color].
   final Color color;
-  /// The font size of the text, affecting its visual appearance.
+
+  /// Font size as a fraction of the panel height.
   final double fontSize;
+  int get fontSizePercent => (fontSize * 100).round();
+
   /// The font family used for the text, determining its style.
   final String fontFamily;
-  /// The letter spacing for the text, affecting the space between individual letters.
-  final double letterSpacing;
-  /// The word spacing for the text, affecting the space between words.
-  final double wordSpacing;
-  /// The glow radius for the text, affecting the intensity of the glow effect around the text.
+
+  /// Glow radius as a fraction of the resolved font size.
   final double glowRadius;
+  int get glowRadiusPercent => (glowRadius * 100).round();
 
   const TextConfigModel({
     this.message = 'HELLO WORLD!',
     this.color = AppColors.primary,
-    this.fontSize = 150.0,
+    this.fontSize = 0.4,
     this.fontFamily = AppTypography.fontPixelifySans,
-    this.letterSpacing = 0.0,
-    this.wordSpacing = 0.0,
-    this.glowRadius = 20.0,
-  });
+    this.glowRadius = 0.13,
+  }) : assert(fontSize >= 0 && fontSize <= 1),
+       assert(glowRadius >= 0 && glowRadius <= 1);
 
   TextConfigModel copyWith({
     String? message,
     Color? color,
     double? fontSize,
     String? fontFamily,
-    double? letterSpacing,
-    double? wordSpacing,
     double? glowRadius,
   }) {
     return TextConfigModel(
@@ -43,18 +42,7 @@ class TextConfigModel {
       color: color ?? this.color,
       fontSize: fontSize ?? this.fontSize,
       fontFamily: fontFamily ?? this.fontFamily,
-      letterSpacing: letterSpacing ?? this.letterSpacing,
-      wordSpacing: wordSpacing ?? this.wordSpacing,
       glowRadius: glowRadius ?? this.glowRadius,
-    );
-  }
-
-  TextConfigModel copyWithProportion(double proportion) {
-    return copyWith(
-      fontSize: fontSize * proportion,
-      letterSpacing: letterSpacing * proportion,
-      wordSpacing: wordSpacing * proportion,
-      glowRadius: glowRadius * proportion,
     );
   }
 
@@ -64,12 +52,10 @@ class TextConfigModel {
       color: json['color'] != null
           ? Color(json['color'] as int)
           : AppColors.primary,
-      fontSize: (json['font_size'] as num?)?.toDouble() ?? 150.0,
+      fontSize: (json['font_size'] as num?)?.toDouble() ?? 0.4,
       fontFamily:
           json['font_family'] as String? ?? AppTypography.fontPixelifySans,
-      letterSpacing: (json['letter_spacing'] as num?)?.toDouble() ?? 0.0,
-      wordSpacing: (json['word_spacing'] as num?)?.toDouble() ?? 0.0,
-      glowRadius: (json['glow_radius'] as num?)?.toDouble() ?? 20.0,
+      glowRadius: (json['glow_radius'] as num?)?.toDouble() ?? 0.13,
     );
   }
 
@@ -79,8 +65,6 @@ class TextConfigModel {
       'color': color.toARGB32(),
       'font_size': fontSize,
       'font_family': fontFamily,
-      'letter_spacing': letterSpacing,
-      'word_spacing': wordSpacing,
       'glow_radius': glowRadius,
     };
   }
@@ -90,8 +74,6 @@ class TextConfigModel {
         color == other.color &&
         fontSize == other.fontSize &&
         fontFamily == other.fontFamily &&
-        letterSpacing == other.letterSpacing &&
-        wordSpacing == other.wordSpacing &&
         glowRadius == other.glowRadius;
   }
 }

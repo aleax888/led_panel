@@ -6,10 +6,13 @@ class TypewriterConfigModel extends AnimationConfigModel {
   /// The type of animation, which is set to [AnimationTypeEnum.typewriter].
   @override
   final AnimationTypeEnum type = AnimationTypeEnum.typewriter;
+
   /// The duration for each character in the typewriter animation, affecting how long each character is displayed.
   final Duration characterDuration;
+
   /// The additional random duration added to each character's display time, creating a more natural typing effect.
   final Duration characterDurationNoise;
+
   /// The duration to pause after the typewriter animation is complete.
   final Duration completionPause;
 
@@ -31,11 +34,6 @@ class TypewriterConfigModel extends AnimationConfigModel {
           characterDurationNoise ?? this.characterDurationNoise,
       completionPause: completionPause ?? this.completionPause,
     );
-  }
-
-  @override
-  TypewriterConfigModel copyWithProportion(double proportion) {
-    return this;
   }
 
   factory TypewriterConfigModel.fromJson(Map<String, dynamic> json) {

@@ -7,32 +7,30 @@ class MarqueeConfigModel extends AnimationConfigModel {
   /// The type of animation, which is set to [AnimationTypeEnum.marquee].
   @override
   final AnimationTypeEnum type = AnimationTypeEnum.marquee;
-  /// The speed of the marquee animation, affecting how fast the text moves.
-  final double speed;
+
+  /// Milliseconds to travel one panel width.
+  final int travelTimeMs;
+
   /// The direction in which the text scrolls, represented by [MarqueeDirectionEnum].
   final MarqueeDirectionEnum direction;
 
-  const MarqueeConfigModel({this.speed = 80.0, this.direction = .toLeft});
+  const MarqueeConfigModel({this.travelTimeMs = 4000, this.direction = .toLeft})
+    : assert(travelTimeMs > 0);
 
   @override
   MarqueeConfigModel copyWith({
-    double? speed,
+    int? travelTimeMs,
     MarqueeDirectionEnum? direction,
   }) {
     return MarqueeConfigModel(
-      speed: speed ?? this.speed,
+      travelTimeMs: travelTimeMs ?? this.travelTimeMs,
       direction: direction ?? this.direction,
     );
   }
 
-  @override
-  MarqueeConfigModel copyWithProportion(double proportion) {
-    return copyWith(speed: speed * proportion);
-  }
-
   factory MarqueeConfigModel.fromJson(Map<String, dynamic> json) {
     return MarqueeConfigModel(
-      speed: (json['speed'] as num?)?.toDouble() ?? 80.0,
+      travelTimeMs: (json['travel_time_ms'] as num?)?.toInt() ?? 4000,
       direction: MarqueeDirectionEnum.values.firstWhere(
         (e) => e.label == json['direction'],
         orElse: () => .toLeft,
@@ -42,13 +40,17 @@ class MarqueeConfigModel extends AnimationConfigModel {
 
   @override
   Map<String, dynamic> toJson() {
-    return {'type': type.name, 'speed': speed, 'direction': direction.label};
+    return {
+      'type': type.name,
+      'travel_time_ms': travelTimeMs,
+      'direction': direction.label,
+    };
   }
 
   @override
   bool isEqual(AnimationConfigModel other) {
     return other is MarqueeConfigModel &&
-        speed == other.speed &&
+        travelTimeMs == other.travelTimeMs &&
         direction == other.direction;
   }
 }

@@ -101,9 +101,7 @@ class _ConfigPageState extends State<ConfigPage>
                             panelWidth: fixedDimensions.width,
                             panelHeight: fixedDimensions.height,
                             borderRadius: AppRadius.borderRadiusLg,
-                            config: state.config.copyWithProportion(
-                              fixedDimensions.proportion,
-                            ),
+                            config: state.config,
                           ),
                         );
                       },

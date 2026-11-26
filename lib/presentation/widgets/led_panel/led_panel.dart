@@ -35,28 +35,35 @@ class _LedPanelState extends State<LedPanel> {
         width: _panelWidth,
         height: _panelHeight,
         decoration: BoxDecoration(borderRadius: widget.borderRadius),
-        child: Stack(
-          alignment: .center,
-          clipBehavior: .hardEdge,
-          children: [
-            // Background ----------------------------------------------
-            Positioned.fill(
-              child: widget.config.background.type.renderer.build(
-                widget.config.background,
+        child: LayoutBuilder(
+          builder: (context, constraints) => Stack(
+            alignment: .center,
+            clipBehavior: .hardEdge,
+            children: [
+              // Background ----------------------------------------------
+              Positioned.fill(
+                child: widget.config.background.type.renderer.build(
+                  widget.config.background,
+                ),
               ),
-            ),
 
-            // Leds ----------------------------------------------
-            RepaintBoundary(child: DotPattern(config: widget.config.leds)),
+              // Leds ----------------------------------------------
+              RepaintBoundary(
+                child: DotPattern(
+                  panelHeight: constraints.maxHeight,
+                  config: widget.config.leds,
+                ),
+              ),
 
-            // Animation ----------------------------------------------
-            widget.config.animation.type.renderer.build(
-              widget.config.text,
-              widget.config.animation,
-              _panelWidth,
-              _panelHeight,
-            ),
-          ],
+              // Animation ----------------------------------------------
+              widget.config.animation.type.renderer.build(
+                widget.config.text,
+                widget.config.animation,
+                constraints.maxWidth,
+                constraints.maxHeight,
+              ),
+            ],
+          ),
         ),
       ),
     );

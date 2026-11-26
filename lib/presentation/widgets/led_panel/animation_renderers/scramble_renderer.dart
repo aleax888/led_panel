@@ -8,6 +8,9 @@ class ScrambleRenderer extends AnimationRenderer<ScrambleConfigModel> {
   const ScrambleRenderer();
 
   @override
-  Widget build(text, config, width, height) =>
-      ScrambleAnimation(textConfig: text, animationConfig: config);
+  Widget build(text, config, width, height) => ScrambleAnimation(
+    panelHeight: height,
+    textConfig: text,
+    animationConfig: config,
+  );
 }

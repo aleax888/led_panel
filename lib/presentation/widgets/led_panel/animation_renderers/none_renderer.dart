@@ -8,5 +8,6 @@ class NoneRenderer extends AnimationRenderer<NoneConfigModel> {
   const NoneRenderer();
 
   @override
-  Widget build(text, config, width, height) => NoneAnimation(textConfig: text);
+  Widget build(text, config, width, height) =>
+      NoneAnimation(panelHeight: height, textConfig: text);
 }

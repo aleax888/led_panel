@@ -13,8 +13,8 @@ class WaveCubit extends Cubit<WaveState> {
     emit(state.copyWith(config: state.config.copyWith(amplitude: amplitude)));
   }
 
-  void onFrequencyChanged(double frequency) {
-    emit(state.copyWith(config: state.config.copyWith(frequency: frequency)));
+  void onPeriodChanged(int periodMs) {
+    emit(state.copyWith(config: state.config.copyWith(periodMs: periodMs)));
   }
 
   void onPhaseStepChanged(int phaseStep) {

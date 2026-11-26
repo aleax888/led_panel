@@ -2,20 +2,26 @@ import 'dart:math';
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:led_panel/data/enums/dot_shape_enum.dart';
-import 'package:led_panel/data/models/led_panel/animation_configs/leds_config_model.dart';
+import 'package:led_panel/data/models/led_panel/leds_config_model.dart';
 
 /// Displays a repeating pattern of shapes as background, rendered via a
 /// cached tile + ImageShader so the paint cost is O(1) regardless of
 /// screen size.
 class DotPattern extends StatefulWidget {
+  final double panelHeight;
   final LedsConfigModel config;
-  const DotPattern({super.key, required this.config});
+  const DotPattern({
+    super.key,
+    required this.panelHeight,
+    required this.config,
+  });
 
   @override
   State<DotPattern> createState() => _DotPatternState();
 }
 
 class _DotPatternState extends State<DotPattern> {
+  int _tileGeneration = 0;
   ui.Image? _tile;
   double? _tileDpr;
 
@@ -33,7 +39,8 @@ class _DotPatternState extends State<DotPattern> {
     super.didUpdateWidget(old);
     final needsRebuild =
         old.config.size != widget.config.size ||
-        old.config.padding != widget.config.padding ||
+        old.panelHeight != widget.panelHeight ||
+        old.config.spacing != widget.config.spacing ||
         old.config.color != widget.config.color ||
         old.config.shape != widget.config.shape;
     if (needsRebuild) {
@@ -49,14 +56,12 @@ class _DotPatternState extends State<DotPattern> {
 
   Future<void> _buildTile(double dpr) async {
     _tileDpr = dpr;
-    final step = widget.config.size;
+    final step = widget.config.size * widget.panelHeight;
     final px = (step * dpr).ceil().clamp(1, 4096);
 
     final center = Offset(px / 2, px / 2);
-    // Half-extent of the shape itself, after leaving `tilePadding` of
-    // breathing room on each side.
-    final extent = ((widget.config.size / 2 - widget.config.padding) * dpr)
-        .clamp(0.0, px / 2);
+    // Spacing is the fraction of each tile left between adjacent LEDs.
+    final extent = (px / 2 * (1 - widget.config.spacing)).clamp(0.0, px / 2);
 
     final recorder = ui.PictureRecorder();
     final canvas = Canvas(recorder);
@@ -64,12 +69,13 @@ class _DotPatternState extends State<DotPattern> {
 
     canvas.drawPath(_pathFor(widget.config.shape, center, extent), paint);
 
-    final oldTile = _tile;
+    final generation = ++_tileGeneration;
     final image = await recorder.endRecording().toImage(px, px);
-    if (!mounted) {
+    if (!mounted || generation != _tileGeneration) {
       image.dispose();
       return;
     }
+    final oldTile = _tile;
     setState(() => _tile = image);
     oldTile?.dispose();
   }
@@ -146,9 +152,14 @@ class _DotPatternState extends State<DotPattern> {
   @override
   Widget build(BuildContext context) {
     final tile = _tile;
-    if (tile == null) return const SizedBox.shrink();
+    if (tile == null || widget.panelHeight <= 0 || widget.config.size <= 0) {
+      return const SizedBox.shrink();
+    }
     return CustomPaint(
-      painter: _TiledPatternPainter(tile, _tileDpr ?? 1.0),
+      painter: _TiledPatternPainter(
+        tile,
+        widget.panelHeight * widget.config.size,
+      ),
       size: Size.infinite,
     );
   }
@@ -156,8 +167,8 @@ class _DotPatternState extends State<DotPattern> {
 
 class _TiledPatternPainter extends CustomPainter {
   final ui.Image tile;
-  final double dpr;
-  _TiledPatternPainter(this.tile, this.dpr);
+  final double step;
+  _TiledPatternPainter(this.tile, this.step);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -165,12 +176,12 @@ class _TiledPatternPainter extends CustomPainter {
       tile,
       TileMode.repeated,
       TileMode.repeated,
-      Matrix4.diagonal3Values(1 / dpr, 1 / dpr, 1).storage,
+      Matrix4.diagonal3Values(step / tile.width, step / tile.height, 1).storage,
     );
     canvas.drawRect(Offset.zero & size, Paint()..shader = shader);
   }
 
   @override
   bool shouldRepaint(covariant _TiledPatternPainter old) =>
-      old.tile != tile || old.dpr != dpr;
+      old.tile != tile || old.step != step;
 }

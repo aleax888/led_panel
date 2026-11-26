@@ -9,17 +9,18 @@ void main() {
   testWidgets('wave advances while the LED pattern retains the chosen size', (
     tester,
   ) async {
-    await tester.pumpWidget(
+    Future<void> render(double height) => tester.pumpWidget(
       MaterialApp(
         home: Center(
           child: LedPanel(
             config: samplePanel,
             panelWidth: 300,
-            panelHeight: 120,
+            panelHeight: height,
           ),
         ),
       ),
     );
+    await render(120);
     final firstLetter = find
         .descendant(
           of: find.byType(WaveAnimation),
@@ -32,6 +33,13 @@ void main() {
       tester.widget<Transform>(firstLetter).transform.storage[13],
       isNot(yBefore),
     );
-    expect(tester.widget<DotPattern>(find.byType(DotPattern)).config.size, 9);
+    for (final height in [120.0, 60.0]) {
+      await render(height);
+      final pattern = tester.widget<DotPattern>(find.byType(DotPattern));
+      expect(pattern.config.sizePercent, 9);
+      expect(pattern.panelHeight, height);
+      final letter = tester.widget<Text>(find.text('S').first);
+      expect(letter.style!.fontSize, closeTo(height * 0.42, 0.001));
+    }
   });
 }

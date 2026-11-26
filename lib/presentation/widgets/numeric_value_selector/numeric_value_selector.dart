@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:led_panel/presentation/widgets/input_label.dart';
 import 'package:led_panel/presentation/widgets/numeric_value_selector/step_button.dart';
 import 'package:led_panel/theme/constants/app_spacing.dart';
@@ -10,10 +11,12 @@ class NumericValueSelector extends StatefulWidget {
   final String label;
   final String? unit;
   final int value;
-  final int decrementStep;
-  final int incrementStep;
   final int minValue;
   final int maxValue;
+
+  /// Displays integer millisecond values as localized decimal seconds.
+  final bool seconds;
+  final int sliderDivisions;
   final ValueChanged<int>? onChanged;
 
   const NumericValueSelector({
@@ -21,18 +24,13 @@ class NumericValueSelector extends StatefulWidget {
     required this.label,
     this.unit,
     this.value = 0,
-    this.decrementStep = 1,
-    this.incrementStep = 1,
     this.minValue = 0,
     this.maxValue = 100,
+    this.seconds = false,
+    this.sliderDivisions = 9,
     this.onChanged,
-  }) : assert(
-         value >= minValue && value <= maxValue,
-         'initialValue must be between minValue and maxValue',
-       ),
-       assert(minValue <= maxValue, 'minValue cannot be greater than maxValue'),
-       assert(decrementStep > 0, 'decrementStep must be greater than 0'),
-       assert(incrementStep > 0, 'incrementStep must be greater than 0');
+  }) : assert(minValue <= maxValue),
+       assert(sliderDivisions > 0);
 
   @override
   State<NumericValueSelector> createState() => _NumericValueSelectorState();
@@ -41,27 +39,57 @@ class NumericValueSelector extends StatefulWidget {
 class _NumericValueSelectorState extends State<NumericValueSelector> {
   late final FocusNode _focusNode = FocusNode()
     ..addListener(_handleFocusChanged);
-  late int _currentValue = widget.value;
-  late final TextEditingController _textController = TextEditingController(
-    text: _currentValue.toString(),
-  );
+  late int _currentValue = widget.value.clamp(widget.minValue, widget.maxValue);
+  final _textController = TextEditingController();
+  late NumberFormat _secondsFormat;
+  String? _localeName;
 
-  int? get _sliderDivisions {
-    final int range = widget.maxValue - widget.minValue;
-    return range > 0 ? range : null;
+  String _format(int value) =>
+      widget.seconds ? _secondsFormat.format(value / 1000) : value.toString();
+
+  int? _parse(String text) {
+    if (!widget.seconds) return int.tryParse(text);
+    final normalized = text.trim().replaceAll(',', '.');
+    if (!RegExp(
+      r'^-?(?:[0-9]+(?:\.[0-9]{0,3})?|\.[0-9]{1,3})$',
+    ).hasMatch(normalized)) {
+      return null;
+    }
+    final parts = normalized.split('.');
+    final fraction = parts.length == 2 ? parts.last : '';
+    return int.tryParse(parts.first + fraction.padRight(3, '0'));
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final locale = Localizations.localeOf(context).toString();
+    if (_localeName != locale) {
+      _localeName = locale;
+      _secondsFormat = NumberFormat('0.###', locale);
+      _textController.text = _format(_currentValue);
+    }
   }
 
   @override
   void didUpdateWidget(covariant NumericValueSelector oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.value != oldWidget.value) {
-      setState(() {
-        _currentValue = widget.value;
-        if (!_focusNode.hasFocus) {
-          _textController.text = _currentValue.toString();
-        }
-      });
+    final valueChanged = widget.value != oldWidget.value;
+    final boundsChanged =
+        widget.minValue != oldWidget.minValue ||
+        widget.maxValue != oldWidget.maxValue;
+    final unitChanged = widget.seconds != oldWidget.seconds;
+    if (!valueChanged && !boundsChanged && !unitChanged) return;
+
+    final value = valueChanged ? widget.value : _currentValue;
+    final bounded = value.clamp(widget.minValue, widget.maxValue);
+    if (unitChanged ||
+        !_focusNode.hasFocus ||
+        bounded != value ||
+        bounded != _currentValue) {
+      _textController.text = _format(bounded);
     }
+    _currentValue = bounded;
   }
 
   @override
@@ -90,10 +118,13 @@ class _NumericValueSelectorState extends State<NumericValueSelector> {
               child: TextFormField(
                 controller: _textController,
                 focusNode: _focusNode,
-                onChanged: _applyTypedValue,
+                onChanged: _handleTypedValue,
                 onEditingComplete: () => FocusScope.of(context).unfocus(),
                 onTapOutside: (event) => FocusScope.of(context).unfocus(),
-                keyboardType: .number,
+                keyboardType: TextInputType.numberWithOptions(
+                  decimal: widget.seconds,
+                  signed: widget.minValue < 0,
+                ),
                 textAlign: .end,
                 decoration: InputDecoration(
                   isDense: true,
@@ -115,7 +146,7 @@ class _NumericValueSelectorState extends State<NumericValueSelector> {
             StepButton(
               symbol: '−',
               onPressed: _currentValue > widget.minValue
-                  ? _decrementValue
+                  ? () => _moveToDivision(forward: false)
                   : null,
             ),
 
@@ -125,9 +156,9 @@ class _NumericValueSelectorState extends State<NumericValueSelector> {
                 value: _currentValue.toDouble(),
                 min: widget.minValue.toDouble(),
                 max: widget.maxValue.toDouble(),
-                divisions: _sliderDivisions,
-                label: '$_currentValue',
-                onChanged: (double value) => _applyValue(value.round()),
+                divisions: widget.sliderDivisions,
+                label: _format(_currentValue),
+                onChanged: (value) => _applyValue(value.round()),
               ),
             ),
 
@@ -135,7 +166,7 @@ class _NumericValueSelectorState extends State<NumericValueSelector> {
             StepButton(
               symbol: '+',
               onPressed: _currentValue < widget.maxValue
-                  ? _incrementValue
+                  ? () => _moveToDivision(forward: true)
                   : null,
             ),
           ],
@@ -146,48 +177,57 @@ class _NumericValueSelectorState extends State<NumericValueSelector> {
 
   /// Applies a value from the slider or buttons and synchronizes the text field.
   void _applyValue(int newValue) {
-    final int clampedValue = newValue.clamp(widget.minValue, widget.maxValue);
+    final clampedValue = newValue.clamp(widget.minValue, widget.maxValue);
     setState(() {
       _currentValue = clampedValue;
-      _textController.text = clampedValue.toString();
+      _textController.text = _format(clampedValue);
     });
     widget.onChanged?.call(clampedValue);
   }
 
-  void _decrementValue() => _applyValue(_currentValue - widget.decrementStep);
-
-  void _incrementValue() => _applyValue(_currentValue + widget.incrementStep);
-
-  /// Applies valid input without changing text or interrupting typing.
-  void _applyTypedValue(String rawValue) {
-    final int? typedValue = int.tryParse(rawValue);
-    if (typedValue == null ||
-        typedValue < widget.minValue ||
-        typedValue > widget.maxValue) {
-      return;
-    }
-
-    setState(() => _currentValue = typedValue);
-    widget.onChanged?.call(typedValue);
-  }
-
-  void _handleFocusChanged() {
-    if (_focusNode.hasFocus) return;
-
-    final int? typedValue = int.tryParse(_textController.text);
+  /// Handles typed input from the text field, validating and applying it.
+  void _handleTypedValue(String rawValue, {bool editingComplete = false}) {
+    final typedValue = _parse(rawValue);
     if (typedValue != null &&
         typedValue >= widget.minValue &&
         typedValue <= widget.maxValue) {
+      if (editingComplete) {
+        _textController.text = _format(typedValue);
+        return;
+      }
+      setState(() => _currentValue = typedValue);
+      widget.onChanged?.call(typedValue);
       return;
     }
 
-    final int correctedValue = (typedValue ?? _currentValue).clamp(
-      widget.minValue,
-      widget.maxValue,
-    );
-    _applyValue(correctedValue);
+    if (!editingComplete) return;
+    _applyValue(typedValue ?? _currentValue);
     ToastHandler.showWarning(
-      '${context.locale.invalidValue} [${widget.minValue}–${widget.maxValue}].',
+      '${context.locale.invalidValue} [${_format(widget.minValue)}–${_format(widget.maxValue)}].',
     );
+  }
+
+  void _handleFocusChanged() {
+    if (!_focusNode.hasFocus) {
+      _handleTypedValue(_textController.text, editingComplete: true);
+    }
+  }
+
+  void _moveToDivision({required bool forward}) {
+    final min = widget.minValue.toDouble();
+    final max = widget.maxValue.toDouble();
+    final divisions = widget.sliderDivisions;
+    for (var offset = 1; offset <= divisions; offset++) {
+      final index = forward ? offset : divisions - offset;
+      final value = index == 0
+          ? widget.minValue
+          : index == divisions
+          ? widget.maxValue
+          : (min + (index / divisions) * (max - min)).round();
+      if (forward ? value > _currentValue : value < _currentValue) {
+        _applyValue(value);
+        return;
+      }
+    }
   }
 }

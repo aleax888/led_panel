@@ -75,22 +75,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get glow => 'BRILLO';
 
   @override
-  String get letterSpacing => 'ESPACIADO ENTRE LETRAS';
-
-  @override
-  String get wordSpacing => 'ESPACIADO ENTRE PALABRAS';
-
-  @override
   String get ledsSize => 'TAMAÑO';
 
   @override
-  String get ledsPadding => 'ESPACIADO';
+  String get ledsSpacing => 'SEPARACIÓN';
 
   @override
   String get ledsShape => 'FORMA';
 
   @override
-  String get speed => 'VELOCIDAD';
+  String get timePerWidth => 'TIEMPO POR ANCHO DE PANEL';
+
+  @override
+  String get timePerHeight => 'TIEMPO POR ALTO DE PANEL';
 
   @override
   String get tilt => 'INCLINACIÓN';
@@ -111,7 +108,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get amplitude => 'AMPLITUD';
 
   @override
-  String get frequency => 'FRECUENCIA';
+  String get wavePeriod => 'PERÍODO DE ONDA (0 = FIJA)';
 
   @override
   String get phaseStep => 'PASO DE FASE';

@@ -238,29 +238,17 @@ abstract class AppLocalizations {
   /// **'GLOW'**
   String get glow;
 
-  /// No description provided for @letterSpacing.
-  ///
-  /// In en, this message translates to:
-  /// **'LETTER SPACING'**
-  String get letterSpacing;
-
-  /// No description provided for @wordSpacing.
-  ///
-  /// In en, this message translates to:
-  /// **'WORD SPACING'**
-  String get wordSpacing;
-
   /// No description provided for @ledsSize.
   ///
   /// In en, this message translates to:
   /// **'SIZE'**
   String get ledsSize;
 
-  /// No description provided for @ledsPadding.
+  /// No description provided for @ledsSpacing.
   ///
   /// In en, this message translates to:
-  /// **'PADDING'**
-  String get ledsPadding;
+  /// **'SPACING'**
+  String get ledsSpacing;
 
   /// No description provided for @ledsShape.
   ///
@@ -268,11 +256,17 @@ abstract class AppLocalizations {
   /// **'SHAPE'**
   String get ledsShape;
 
-  /// No description provided for @speed.
+  /// No description provided for @timePerWidth.
   ///
   /// In en, this message translates to:
-  /// **'SPEED'**
-  String get speed;
+  /// **'TIME PER PANEL WIDTH'**
+  String get timePerWidth;
+
+  /// No description provided for @timePerHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'TIME PER PANEL HEIGHT'**
+  String get timePerHeight;
 
   /// No description provided for @tilt.
   ///
@@ -310,11 +304,11 @@ abstract class AppLocalizations {
   /// **'AMPLITUDE'**
   String get amplitude;
 
-  /// No description provided for @frequency.
+  /// No description provided for @wavePeriod.
   ///
   /// In en, this message translates to:
-  /// **'FREQUENCY'**
-  String get frequency;
+  /// **'WAVE PERIOD (0 = STILL)'**
+  String get wavePeriod;
 
   /// No description provided for @phaseStep.
   ///

@@ -3,16 +3,18 @@ import 'package:flutter/scheduler.dart';
 import 'package:led_panel/data/models/led_panel/animation_configs/marquee_config_model.dart';
 import 'package:led_panel/data/models/led_panel/text_config_model.dart';
 import 'package:led_panel/presentation/widgets/led_panel/width_spacer.dart';
-import 'package:led_panel/presentation/widgets/led_panel/animations/styled_animation.dart';
+import 'package:led_panel/presentation/widgets/led_panel/styled_text.dart';
 
 /// Displays an animated scrolling LED text panel.
 class MarqueeAnimation extends StatefulWidget {
+  final double panelHeight;
   final TextConfigModel textConfig;
   final MarqueeConfigModel animationConfig;
   final double panelWidth;
 
   const MarqueeAnimation({
     super.key,
+    required this.panelHeight,
     required this.textConfig,
     required this.animationConfig,
     required this.panelWidth,
@@ -58,6 +60,7 @@ class _MarqueeAnimationState extends State<MarqueeAnimation>
         oldWidget.textConfig.message != widget.textConfig.message ||
         oldWidget.textConfig.fontSize != widget.textConfig.fontSize ||
         oldWidget.textConfig.fontFamily != widget.textConfig.fontFamily ||
+        oldWidget.panelHeight != widget.panelHeight ||
         oldWidget.panelWidth != widget.panelWidth;
 
     if (layoutMayHaveChanged) {
@@ -106,7 +109,10 @@ class _MarqueeAnimationState extends State<MarqueeAnimation>
             WidthSpacer(space: widget.panelWidth),
 
             // Led text ----------------------------------------------
-            StyledAnimation(textConfig: widget.textConfig),
+            StyledText(
+              panelHeight: widget.panelHeight,
+              textConfig: widget.textConfig,
+            ),
 
             // Spacer (animation logic) ----------------------------------------------
             WidthSpacer(space: widget.panelWidth),
@@ -135,10 +141,14 @@ class _MarqueeAnimationState extends State<MarqueeAnimation>
         Duration.microsecondsPerSecond;
     _lastElapsed = elapsed;
 
-    if (_maxOffset <= 0 || widget.animationConfig.speed <= 0) return;
+    if (_maxOffset <= 0 || widget.animationConfig.travelTimeMs <= 0) return;
 
     final double nextOffset =
-        _offset.value + widget.animationConfig.speed * deltaSeconds;
+        _offset.value +
+        widget.panelWidth *
+            deltaSeconds *
+            1000 /
+            widget.animationConfig.travelTimeMs;
 
     _offset.value = nextOffset >= _maxOffset
         ? nextOffset % _maxOffset

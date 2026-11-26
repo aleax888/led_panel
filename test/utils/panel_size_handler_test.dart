@@ -24,6 +24,5 @@ void main() {
     );
     expect(size.width, 180);
     expect(size.height, 90);
-    expect(size.proportion, 0.225);
   });
 }

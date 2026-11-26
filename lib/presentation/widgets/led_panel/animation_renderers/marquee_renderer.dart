@@ -9,6 +9,7 @@ class MarqueeRenderer extends AnimationRenderer<MarqueeConfigModel> {
 
   @override
   Widget build(text, config, width, height) => MarqueeAnimation(
+    panelHeight: height,
     textConfig: text,
     animationConfig: config,
     panelWidth: width,

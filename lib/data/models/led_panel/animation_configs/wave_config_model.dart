@@ -7,44 +7,44 @@ class WaveConfigModel extends AnimationConfigModel {
   /// The type of animation, which is set to [AnimationTypeEnum.wave].
   @override
   final AnimationTypeEnum type = AnimationTypeEnum.wave;
-  /// The amplitude of the wave animation, affecting the height of the wave.
+
+  /// Amplitude as a fraction of the resolved font size.
   final double amplitude;
-  /// The frequency of the wave animation, affecting how many waves are displayed.
-  final double frequency;
+  int get amplitudePercent => (amplitude * 100).round();
+
+  /// Milliseconds per oscillation. Zero freezes the wave.
+  final int periodMs;
+
   /// The phase step of the wave animation, affecting the speed of the wave's movement.
   final double phaseStep;
-  
+
   /// Returns the phase step in degrees, which is useful for understanding the wave's movement in a more intuitive unit.
   double get phaseStepDegrees => AngleHandler.radiansToDegrees(phaseStep);
 
   const WaveConfigModel({
-    this.amplitude = 18.0,
-    this.frequency = 4.0,
+    this.amplitude = 0.12,
+    this.periodMs = 1571,
     this.phaseStep = 0.65,
-  });
+  }) : assert(amplitude >= 0 && amplitude <= 1),
+       assert(periodMs >= 0);
 
   @override
   WaveConfigModel copyWith({
     double? amplitude,
-    double? frequency,
+    int? periodMs,
     double? phaseStep,
   }) {
     return WaveConfigModel(
       amplitude: amplitude ?? this.amplitude,
-      frequency: frequency ?? this.frequency,
+      periodMs: periodMs ?? this.periodMs,
       phaseStep: phaseStep ?? this.phaseStep,
     );
   }
 
-  @override
-  WaveConfigModel copyWithProportion(double proportion) {
-    return copyWith(amplitude: amplitude * proportion);
-  }
-
   factory WaveConfigModel.fromJson(Map<String, dynamic> json) {
     return WaveConfigModel(
-      amplitude: (json['amplitude'] as num?)?.toDouble() ?? 18.0,
-      frequency: (json['frequency'] as num?)?.toDouble() ?? 4.0,
+      amplitude: (json['amplitude'] as num?)?.toDouble() ?? 0.12,
+      periodMs: (json['period_ms'] as num?)?.toInt() ?? 1571,
       phaseStep: (json['phase_step'] as num?)?.toDouble() ?? 0.65,
     );
   }
@@ -54,7 +54,7 @@ class WaveConfigModel extends AnimationConfigModel {
     return {
       'type': type.name,
       'amplitude': amplitude,
-      'frequency': frequency,
+      'period_ms': periodMs,
       'phase_step': phaseStep,
     };
   }
@@ -63,7 +63,7 @@ class WaveConfigModel extends AnimationConfigModel {
   bool isEqual(AnimationConfigModel other) {
     return other is WaveConfigModel &&
         amplitude == other.amplitude &&
-        frequency == other.frequency &&
+        periodMs == other.periodMs &&
         phaseStep == other.phaseStep;
   }
 }

@@ -10,43 +10,42 @@ class CrawlConfigModel extends AnimationConfigModel {
   /// The type of animation, which is set to [AnimationTypeEnum.crawl].
   @override
   final AnimationTypeEnum type = AnimationTypeEnum.crawl;
+
   /// The perspective of the crawl animation, affecting the 3D effect.
   final double perspective;
+
   /// The tilt angle of the crawl animation, affecting the direction of the crawl.
   final double tilt;
-  /// The speed of the crawl animation, affecting how fast the text moves.
-  final double speed;
+
+  /// Milliseconds to travel one panel height.
+  final int travelTimeMs;
+
   /// The direction in which the text crawls, represented by [CrawlTextDirectionEnum].
   final CrawlTextDirectionEnum direction;
-  
+
   /// Returns the tilt angle in degrees, which is useful for understanding the crawl's orientation in a more intuitive unit.
   double get tiltDegrees => AngleHandler.radiansToDegrees(tilt);
 
   const CrawlConfigModel({
     this.perspective = 0.0014,
     this.tilt = -0.62,
-    this.speed = 80.0,
+    this.travelTimeMs = 4000,
     this.direction = .toTop,
-  });
+  }) : assert(travelTimeMs > 0);
 
   @override
   CrawlConfigModel copyWith({
     double? perspective,
     double? tilt,
-    double? speed,
+    int? travelTimeMs,
     CrawlTextDirectionEnum? direction,
   }) {
     return CrawlConfigModel(
       perspective: perspective ?? this.perspective,
       tilt: tilt ?? this.tilt,
-      speed: speed ?? this.speed,
+      travelTimeMs: travelTimeMs ?? this.travelTimeMs,
       direction: direction ?? this.direction,
     );
-  }
-
-  @override
-  CrawlConfigModel copyWithProportion(double proportion) {
-    return copyWith(speed: speed * proportion);
   }
 
   /// Returns a new [CrawlConfigModel] with the specified [tilt] while preserving the perceived depth of the animation.
@@ -69,7 +68,7 @@ class CrawlConfigModel extends AnimationConfigModel {
     return CrawlConfigModel(
       perspective: (json['perspective'] as num?)?.toDouble() ?? 0.0014,
       tilt: (json['tilt'] as num?)?.toDouble() ?? -0.62,
-      speed: (json['speed'] as num?)?.toDouble() ?? 80.0,
+      travelTimeMs: (json['travel_time_ms'] as num?)?.toInt() ?? 4000,
       direction: CrawlTextDirectionEnum.values.firstWhere(
         (e) => e.label == json['direction'],
         orElse: () => .toTop,
@@ -83,7 +82,7 @@ class CrawlConfigModel extends AnimationConfigModel {
       'type': type.name,
       'perspective': perspective,
       'tilt': tilt,
-      'speed': speed,
+      'travel_time_ms': travelTimeMs,
       'direction': direction.label,
     };
   }
@@ -93,7 +92,7 @@ class CrawlConfigModel extends AnimationConfigModel {
     return other is CrawlConfigModel &&
         perspective == other.perspective &&
         tilt == other.tilt &&
-        speed == other.speed &&
+        travelTimeMs == other.travelTimeMs &&
         direction == other.direction;
   }
 }

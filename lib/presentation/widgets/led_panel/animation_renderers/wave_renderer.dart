@@ -8,6 +8,9 @@ class WaveRenderer extends AnimationRenderer<WaveConfigModel> {
   const WaveRenderer();
 
   @override
-  Widget build(text, config, width, height) =>
-      WaveAnimation(textConfig: text, animationConfig: config);
+  Widget build(text, config, width, height) => WaveAnimation(
+    panelHeight: height,
+    textConfig: text,
+    animationConfig: config,
+  );
 }

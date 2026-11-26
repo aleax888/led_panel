@@ -8,6 +8,9 @@ class TypewriterRenderer extends AnimationRenderer<TypewriterConfigModel> {
   const TypewriterRenderer();
 
   @override
-  Widget build(text, config, width, height) =>
-      TypewriterAnimation(textConfig: text, animationConfig: config);
+  Widget build(text, config, width, height) => TypewriterAnimation(
+    panelHeight: height,
+    textConfig: text,
+    animationConfig: config,
+  );
 }

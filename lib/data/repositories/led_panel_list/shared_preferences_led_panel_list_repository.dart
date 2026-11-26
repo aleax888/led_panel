@@ -6,11 +6,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// Implementation of [LedPanelListRepository] that uses SharedPreferences for data persistence.
 class SharedPrefsLedPanelListRepository implements LedPanelListRepository {
-  static const _key = 'led_panel_list';
+  static const _key = 'led_panel_list_v2';
 
   @override
   Future<List<LedPanelConfigModel>> getAll() async {
     final prefs = await SharedPreferences.getInstance();
+    if (prefs.containsKey('led_panel_list')) {
+      await prefs.remove('led_panel_list');
+    }
     final raw = prefs.getString(_key);
     if (raw == null) return [];
     final list = jsonDecode(raw) as List;

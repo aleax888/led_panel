@@ -3,7 +3,7 @@ import 'package:led_panel/presentation/widgets/option_selector/option_selector_f
 import 'package:led_panel/utils/extensions/context_extension.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:led_panel/bloc/configs/leds/leds_cubit.dart';
-import 'package:led_panel/data/models/led_panel/animation_configs/leds_config_model.dart';
+import 'package:led_panel/data/models/led_panel/leds_config_model.dart';
 import 'package:led_panel/presentation/widgets/color_picker/color_picker_field.dart';
 import 'package:led_panel/presentation/widgets/numeric_value_selector/numeric_value_selector.dart';
 
@@ -39,25 +39,21 @@ class LedsFields {
       // Size ----------------------------------------------
       NumericValueSelector(
         label: context.locale.ledsSize,
-        unit: 'pt',
-        value: config.size.round(),
-        minValue: 8,
-        maxValue: 20,
-        incrementStep: 2,
-        decrementStep: 2,
-        onChanged: (size) => ledsCubit.onSizeChanged(size.toDouble()),
+        unit: '%',
+        value: config.sizePercent,
+        minValue: 1,
+        maxValue: 100,
+        onChanged: (size) => ledsCubit.onSizeChanged(size / 100),
       ),
 
       // Padding ----------------------------------------------
       NumericValueSelector(
-        label: context.locale.ledsPadding,
-        unit: 'pt',
-        value: config.padding.round(),
+        label: context.locale.ledsSpacing,
+        unit: '%',
+        value: config.spacingPercent,
         minValue: 0,
-        maxValue: 5,
-        incrementStep: 2,
-        decrementStep: 2,
-        onChanged: (padding) => ledsCubit.onPaddingChanged(padding.toDouble()),
+        maxValue: 100,
+        onChanged: (spacing) => ledsCubit.onSpacingChanged(spacing / 100),
       ),
     ];
   }
