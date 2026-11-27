@@ -27,8 +27,9 @@ void main() {
       String? callbackId;
       bloc.add(
         LedPanelListConfigSaved(
-          const LedPanelConfigModel(),
-          (p) => callbackId = p.id,
+          initialConfig: const LedPanelConfigModel(),
+          config: LedPanelConfigModel(text: samplePanel.text),
+          onSaved: (p) => callbackId = p.id,
         ),
       );
       final panel = (await saved).configList.first;
@@ -42,4 +43,24 @@ void main() {
       expect((await deleted).configList.map((p) => p.id), ['later', 'station']);
     },
   );
+
+  test('skips unchanged new and existing panels', () async {
+    SharedPreferences.setMockInitialValues({});
+    final repo = SharedPrefsLedPanelListRepository();
+    await repo.save(samplePanel);
+    final bloc = LedPanelListBloc();
+    final states = bloc.stream.toList();
+    for (final panel in [const LedPanelConfigModel(), samplePanel]) {
+      bloc.add(
+        LedPanelListConfigSaved(
+          initialConfig: panel,
+          config: panel.copyWith(text: panel.text.copyWith()),
+          onSaved: (_) => fail('Unexpected save'),
+        ),
+      );
+    }
+    await bloc.close();
+    expect(await states, isEmpty);
+    expect((await repo.getAll()).single.toJson(), samplePanel.toJson());
+  });
 }

@@ -35,9 +35,7 @@ class LedPanelBloc extends Bloc<LedPanelEvent, LedPanelState> {
     LedPanelConfigSelected event,
     Emitter<LedPanelState> emit,
   ) {
-    event.config == null
-        ? emit(const LedPanelState())
-        : emit(state.copyWith(config: event.config));
+    emit(LedPanelState(config: event.config ?? const LedPanelConfigModel()));
   }
 
   // Text ----------------------------------------------

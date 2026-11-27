@@ -6,9 +6,14 @@ sealed class LedPanelListEvent {}
 class LedPanelListOpened extends LedPanelListEvent {}
 
 class LedPanelListConfigSaved extends LedPanelListEvent {
+  final LedPanelConfigModel initialConfig;
   final LedPanelConfigModel config;
-  final Function(LedPanelConfigModel config) callBack;
-  LedPanelListConfigSaved(this.config, this.callBack);
+  final void Function(LedPanelConfigModel config)? onSaved;
+  LedPanelListConfigSaved({
+    required this.initialConfig,
+    required this.config,
+    this.onSaved,
+  });
 }
 
 class LedPanelListConfigDeleted extends LedPanelListEvent {

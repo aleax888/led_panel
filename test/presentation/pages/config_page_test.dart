@@ -28,6 +28,7 @@ void main() {
     expect(docked.dy, lessThan(initial.dy));
 
     await tapControl(tester, find.byType(BackButton));
+    expect(savedCard, findsNothing);
     await tapControl(tester, find.text('+ NEW'));
     expect(tester.getCenter(bubble), offsetMoreOrLessEquals(docked, epsilon: 0.5));
   });

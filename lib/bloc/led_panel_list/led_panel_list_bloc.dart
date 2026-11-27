@@ -32,6 +32,8 @@ class LedPanelListBloc extends Bloc<LedPanelListEvent, LedPanelListState> {
     LedPanelListConfigSaved event,
     Emitter<LedPanelListState> emit,
   ) async {
+    if (event.initialConfig.isEqual(event.config)) return;
+
     final LedPanelConfigModel updatedConfig = event.config.copyWith(
       id: event.config.id ?? DateTime.now().millisecondsSinceEpoch.toString(),
       createdAt: DateTime.now(),
@@ -39,7 +41,7 @@ class LedPanelListBloc extends Bloc<LedPanelListEvent, LedPanelListState> {
     await _repository.save(updatedConfig);
     final list = await _repository.getAll();
     emit(state.copyWith(configList: _sorted(list)));
-    event.callBack.call(updatedConfig);
+    event.onSaved?.call(updatedConfig);
   }
 
   Future<void> _onConfigDeleted(

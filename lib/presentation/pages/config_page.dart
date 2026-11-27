@@ -249,11 +249,13 @@ class _ConfigPageState extends State<ConfigPage>
   void _saveConfig({bool updateSelectedConfig = true}) {
     final LedPanelBloc ledPanelBloc = context.read<LedPanelBloc>();
     final LedPanelListBloc ledPanelListBloc = context.read<LedPanelListBloc>();
+    final state = ledPanelBloc.state;
     ledPanelListBloc.add(
       LedPanelListConfigSaved(
-        ledPanelBloc.state.config,
-        (config) => updateSelectedConfig
-            ? ledPanelBloc.add(LedPanelConfigSelected(config))
+        initialConfig: state.initialConfig,
+        config: state.config,
+        onSaved: updateSelectedConfig
+            ? (config) => ledPanelBloc.add(LedPanelConfigSelected(config))
             : null,
       ),
     );

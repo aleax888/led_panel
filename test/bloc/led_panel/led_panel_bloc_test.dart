@@ -24,6 +24,7 @@ void main() {
       LedPanelConfigModel updated,
     ) async {
       expect((await apply(event)).toJson(), updated.toJson());
+      expect(bloc.state.initialConfig, same(samplePanel));
       expected = updated;
     }
 
@@ -52,5 +53,6 @@ void main() {
       expected.copyWith(leds: defaults.leds),
     );
     expect((await apply(LedPanelUnselected())).toJson(), defaults.toJson());
+    expect(bloc.state.initialConfig.isEqual(defaults), isTrue);
   });
 }
