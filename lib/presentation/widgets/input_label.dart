@@ -14,13 +14,17 @@ class InputLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final title = Text(
+      label.toUpperCase(),
+      style: context.textTheme.labelLarge,
+    );
     return Column(
       crossAxisAlignment: .start,
-      mainAxisSize: MainAxisSize.min,
+      mainAxisSize: .min,
       spacing: AppSpacing.sm,
       children: [
         if (help == null)
-          Text(label, style: context.textTheme.labelLarge)
+          title
         else
           Tooltip(
             message: help!,
@@ -29,10 +33,12 @@ class InputLabel extends StatelessWidget {
               mainAxisSize: .min,
               spacing: AppSpacing.xs,
               children: [
-                Flexible(
-                  child: Text(label, style: context.textTheme.labelLarge),
+                Flexible(child: title),
+                Icon(
+                  Icons.info_outline,
+                  size: AppSizes.iconSm,
+                  color: context.theme.iconTheme.color?.withAlpha(100),
                 ),
-                const Icon(Icons.info_outline, size: AppSizes.iconSm),
               ],
             ),
           ),
