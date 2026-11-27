@@ -7,6 +7,7 @@ import 'package:led_panel/bloc/configs/animations/typewritter/typewritter_cubit.
 import 'package:led_panel/bloc/configs/animations/wave/wave_cubit.dart';
 import 'package:led_panel/bloc/configs/backgrounds/image/image_cubit.dart';
 import 'package:led_panel/bloc/configs/backgrounds/linear_gradient/linear_gradient_cubit.dart';
+import 'package:led_panel/bloc/configs/backgrounds/radial_gradient/radial_gradient_cubit.dart';
 import 'package:led_panel/bloc/configs/backgrounds/solid_color/solid_color_cubit.dart';
 import 'package:led_panel/bloc/configs/leds/leds_cubit.dart';
 import 'package:led_panel/bloc/configs/text/text_cubit.dart';
@@ -17,6 +18,7 @@ import 'package:led_panel/data/models/led_panel/animation_configs/typewriter_con
 import 'package:led_panel/data/models/led_panel/animation_configs/wave_config_model.dart';
 import 'package:led_panel/data/models/led_panel/background_configs/image_config_model.dart';
 import 'package:led_panel/data/models/led_panel/background_configs/linear_gradient_config_model.dart';
+import 'package:led_panel/data/models/led_panel/background_configs/radial_gradient_config_model.dart';
 import 'package:led_panel/data/models/led_panel/background_configs/solid_color_config_model.dart';
 import 'package:led_panel/data/models/led_panel/led_panel_config_model.dart';
 import 'package:led_panel/presentation/pages/config_page.dart';
@@ -82,6 +84,13 @@ class AuxConfigPage extends StatelessWidget {
           create: (context) => LinearGradientCubit(
             config: initialConfig?.background is LinearGradientConfigModel
                 ? initialConfig?.background as LinearGradientConfigModel
+                : null,
+          ),
+        ),
+        BlocProvider<RadialGradientCubit>(
+          create: (context) => RadialGradientCubit(
+            config: initialConfig?.background is RadialGradientConfigModel
+                ? initialConfig?.background as RadialGradientConfigModel
                 : null,
           ),
         ),

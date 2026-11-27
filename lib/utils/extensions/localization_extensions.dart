@@ -21,6 +21,7 @@ extension BackgroundTypeLocalization on BackgroundTypeEnum {
   String localizedLabel(AppLocalizations l10n) => switch (this) {
     BackgroundTypeEnum.solidColor => l10n.backgroundSolid,
     BackgroundTypeEnum.linearGradient => l10n.backgroundGradient,
+    BackgroundTypeEnum.radialGradient => l10n.backgroundRadialGradient,
     BackgroundTypeEnum.image => l10n.backgroundImage,
   };
 }

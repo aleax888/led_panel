@@ -20,13 +20,16 @@ class _StopPositionDialogState extends State<StopPositionDialog> {
         context.locale.stopPosition,
         style: context.textTheme.titleLarge,
       ),
-      content: NumericValueSelector<int>(
-        label: context.locale.position,
-        help: context.locale.stopHelp,
-        unit: '%',
-        value: _position,
-        values: const [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
-        onChanged: (value) => setState(() => _position = value),
+      content: SizedBox(
+        width: 320,
+        child: NumericValueSelector<int>(
+          label: context.locale.position,
+          help: context.locale.stopHelp,
+          unit: '%',
+          value: _position,
+          values: const [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
+          onChanged: (value) => setState(() => _position = value),
+        ),
       ),
       actions: [
         // Cancel ----------------------------------------------

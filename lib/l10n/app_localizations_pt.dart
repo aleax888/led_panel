@@ -190,7 +190,16 @@ class AppLocalizationsPt extends AppLocalizations {
   String get backgroundSolid => 'Sólido';
 
   @override
-  String get backgroundGradient => 'Degradê';
+  String get backgroundGradient => 'Degradê linear';
+
+  @override
+  String get backgroundRadialGradient => 'Degradê radial';
+
+  @override
+  String get gradientRadius => 'Raio';
+
+  @override
+  String get radialCenterHelp => 'Toque ou arraste para mover o centro.';
 
   @override
   String get backgroundImage => 'Imagem';

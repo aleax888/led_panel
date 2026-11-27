@@ -469,8 +469,26 @@ abstract class AppLocalizations {
   /// No description provided for @backgroundGradient.
   ///
   /// In en, this message translates to:
-  /// **'Gradient'**
+  /// **'Linear gradient'**
   String get backgroundGradient;
+
+  /// No description provided for @backgroundRadialGradient.
+  ///
+  /// In en, this message translates to:
+  /// **'Radial gradient'**
+  String get backgroundRadialGradient;
+
+  /// No description provided for @gradientRadius.
+  ///
+  /// In en, this message translates to:
+  /// **'Radius'**
+  String get gradientRadius;
+
+  /// No description provided for @radialCenterHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap or drag to move the center.'**
+  String get radialCenterHelp;
 
   /// No description provided for @backgroundImage.
   ///

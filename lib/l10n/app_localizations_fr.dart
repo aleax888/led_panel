@@ -190,7 +190,17 @@ class AppLocalizationsFr extends AppLocalizations {
   String get backgroundSolid => 'Uni';
 
   @override
-  String get backgroundGradient => 'Dégradé';
+  String get backgroundGradient => 'Dégradé linéaire';
+
+  @override
+  String get backgroundRadialGradient => 'Dégradé radial';
+
+  @override
+  String get gradientRadius => 'Rayon';
+
+  @override
+  String get radialCenterHelp =>
+      'Touchez ou faites glisser pour déplacer le centre.';
 
   @override
   String get backgroundImage => 'Image';

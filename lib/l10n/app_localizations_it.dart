@@ -190,7 +190,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get backgroundSolid => 'Tinta unita';
 
   @override
-  String get backgroundGradient => 'Sfumatura';
+  String get backgroundGradient => 'Sfumatura lineare';
+
+  @override
+  String get backgroundRadialGradient => 'Sfumatura radiale';
+
+  @override
+  String get gradientRadius => 'Raggio';
+
+  @override
+  String get radialCenterHelp => 'Tocca o trascina per spostare il centro.';
 
   @override
   String get backgroundImage => 'Immagine';

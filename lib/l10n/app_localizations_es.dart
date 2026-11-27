@@ -190,7 +190,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get backgroundSolid => 'Sólido';
 
   @override
-  String get backgroundGradient => 'Degradado';
+  String get backgroundGradient => 'Degradado lineal';
+
+  @override
+  String get backgroundRadialGradient => 'Degradado circular';
+
+  @override
+  String get gradientRadius => 'Radio';
+
+  @override
+  String get radialCenterHelp => 'Toca o arrastra para mover el centro.';
 
   @override
   String get backgroundImage => 'Imagen';

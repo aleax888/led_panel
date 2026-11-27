@@ -5,9 +5,16 @@ import 'package:led_panel/data/models/led_panel/background_configs/background_co
 import 'package:led_panel/data/models/led_panel/background_configs/image_config_model.dart';
 import 'package:led_panel/data/models/led_panel/background_configs/solid_color_config_model.dart';
 import 'package:led_panel/data/models/led_panel/background_configs/linear_gradient_config_model.dart';
+import 'package:led_panel/data/models/led_panel/background_configs/radial_gradient_config_model.dart';
 
 void main() {
   for (final config in const <BackgroundConfigModel>[
+    RadialGradientConfigModel(
+      colors: [Colors.black, Color(0x80556677), Colors.white],
+      stops: [0, 0.45, 1],
+      center: Alignment(-0.5, 0.75),
+      radius: 1.3,
+    ),
     ImageConfigModel(url: '/photos/test.jpg'),
     SolidColorConfigModel(color: Colors.blue),
     LinearGradientConfigModel(
