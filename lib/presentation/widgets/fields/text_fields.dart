@@ -55,24 +55,22 @@ class TextFields {
       ),
 
       // Font Size ----------------------------------------------
-      NumericValueSelector(
+      NumericValueSelector<int>(
         label: context.locale.size,
         help: context.locale.fontSizeHelp,
         unit: '%',
         value: config.fontSizePercent,
-        minValue: 1,
-        maxValue: 120,
+        values: const [1, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120],
         onChanged: (size) => textCubit.onFontSizeChanged(size / 100),
       ),
 
       // Glow Radius ----------------------------------------------
-      NumericValueSelector(
+      NumericValueSelector<int>(
         label: context.locale.glow,
         help: context.locale.glowHelp,
         unit: '%',
         value: config.glowRadiusPercent,
-        minValue: 0,
-        maxValue: 100,
+        values: const [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
         onChanged: (radius) => textCubit.onGlowRadiusChanged(radius / 100),
       ),
     ];

@@ -23,37 +23,44 @@ class WaveFields extends AnimationFields {
 
     return [
       // Amplitude ----------------------------------------------
-      NumericValueSelector(
+      NumericValueSelector<int>(
         label: context.locale.amplitude,
         help: context.locale.amplitudeHelp,
         unit: '%',
         value: config.amplitudePercent,
-        minValue: 0,
-        maxValue: 100,
+        values: const [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
         onChanged: (amplitude) => waveCubit.onAmplitudeChanged(amplitude / 100),
       ),
 
       // Frequency ----------------------------------------------
-      NumericValueSelector(
+      NumericValueSelector<double>(
         label: context.locale.waveFrequency,
         help: context.locale.frequencyHelp,
-        decimalPlaces: 3,
         unit: 'Hz',
-        value: (config.frequencyHz * 1000).round(),
-        minValue: 0,
-        maxValue: 20000,
-        onChanged: (frequencyHz) =>
-            waveCubit.onFrequencyChanged(frequencyHz / 1000),
+        value: config.frequencyHz,
+        values: const [
+          0.0,
+          2.0,
+          4.0,
+          6.0,
+          8.0,
+          10.0,
+          12.0,
+          14.0,
+          16.0,
+          18.0,
+          20.0,
+        ],
+        onChanged: (frequencyHz) => waveCubit.onFrequencyChanged(frequencyHz),
       ),
 
       // Phase Step ----------------------------------------------
-      NumericValueSelector(
+      NumericValueSelector<int>(
         label: context.locale.phaseStep,
         help: context.locale.phaseHelp,
         unit: '°',
         value: config.phaseStepDegrees.round(),
-        minValue: 0,
-        maxValue: 180,
+        values: const [0, 15, 30, 45, 60, 90, 120, 135, 150, 165, 180],
         onChanged: (phaseStep) => waveCubit.onPhaseStepChanged(phaseStep),
       ),
     ];

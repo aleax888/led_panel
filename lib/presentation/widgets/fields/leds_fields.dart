@@ -38,24 +38,22 @@ class LedsFields {
       ),
 
       // Size ----------------------------------------------
-      NumericValueSelector(
+      NumericValueSelector<int>(
         label: context.locale.ledsSize,
         help: context.locale.ledSizeHelp,
         unit: '%',
         value: config.sizePercent,
-        minValue: 1,
-        maxValue: 100,
+        values: const [1, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
         onChanged: (size) => ledsCubit.onSizeChanged(size / 100),
       ),
 
       // Padding ----------------------------------------------
-      NumericValueSelector(
+      NumericValueSelector<int>(
         label: context.locale.ledsSpacing,
         help: context.locale.spacingHelp,
         unit: '%',
         value: config.spacingPercent,
-        minValue: 0,
-        maxValue: 100,
+        values: const [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
         onChanged: (spacing) => ledsCubit.onSpacingChanged(spacing / 100),
       ),
     ];

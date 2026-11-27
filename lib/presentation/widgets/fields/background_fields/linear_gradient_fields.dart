@@ -46,13 +46,12 @@ class LinearGradientFields implements BackgroundFields {
       ),
 
       // Tilt
-      NumericValueSelector(
+      NumericValueSelector<int>(
         label: context.locale.tilt,
         help: context.locale.gradientAngleHelp,
         unit: '°',
         value: config.tiltDegrees.round(),
-        minValue: 00,
-        maxValue: 360,
+        values: const [0, 45, 90, 135, 180, 225, 270, 315, 360],
         onChanged: (tilt) => linearGradientCubit.onTiltChanged(tilt),
       ),
     ];

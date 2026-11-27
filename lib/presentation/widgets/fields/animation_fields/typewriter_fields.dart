@@ -23,42 +23,50 @@ class TypewriterFields extends AnimationFields {
 
     return [
       // Character Duration ----------------------------------------------
-      NumericValueSelector(
+      NumericValueSelector<double>(
         label: context.locale.characterDuration,
         help: context.locale.letterTimeHelp,
-        decimalPlaces: 2,
         unit: 's',
-        value: (config.characterDuration.inMilliseconds / 10).round(),
-        minValue: 2,
-        maxValue: 50,
-        onChanged: (duration) =>
-            typewritterCubit.onCharacterDurationChanged(duration * 10),
+        value: config.characterDuration.inMilliseconds / 1000,
+        values: const [
+          0.02,
+          0.03,
+          0.04,
+          0.05,
+          0.06,
+          0.08,
+          0.1,
+          0.15,
+          0.2,
+          0.3,
+          0.5,
+        ],
+        onChanged: (duration) => typewritterCubit.onCharacterDurationChanged(
+          (duration * 1000).round(),
+        ),
       ),
 
       // Noise ----------------------------------------------
-      NumericValueSelector(
+      NumericValueSelector<double>(
         label: context.locale.characterDurationNoise,
         help: context.locale.delayHelp,
-        decimalPlaces: 2,
         unit: 's',
-        value: (config.characterDurationNoise.inMilliseconds / 10).round(),
-        minValue: 0,
-        maxValue: 100,
-        onChanged: (duration) =>
-            typewritterCubit.onCharacterDurationNoiseChanged(duration * 10),
+        value: config.characterDurationNoise.inMilliseconds / 1000,
+        values: const [0, 0.02, 0.05, 0.1, 0.2, 0.3, 0.4, 0.6, 0.8, 1],
+        onChanged: (duration) => typewritterCubit
+            .onCharacterDurationNoiseChanged((duration * 1000).round()),
       ),
 
       // Completion Pause ----------------------------------------------
-      NumericValueSelector(
+      NumericValueSelector<double>(
         label: context.locale.completionPause,
         help: context.locale.pauseHelp,
-        decimalPlaces: 2,
         unit: 's',
-        value: (config.completionPause.inMilliseconds / 10).round(),
-        minValue: 0,
-        maxValue: 500,
-        onChanged: (duration) =>
-            typewritterCubit.onCompletionPauseChanged(duration * 10),
+        value: config.completionPause.inMilliseconds / 1000,
+        values: const [0, 0.1, 0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4, 5],
+        onChanged: (duration) => typewritterCubit.onCompletionPauseChanged(
+          (duration * 1000).round(),
+        ),
       ),
     ];
   }

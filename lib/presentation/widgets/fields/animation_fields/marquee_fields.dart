@@ -31,15 +31,25 @@ class MarqueeFields extends AnimationFields {
       ),
 
       // Speed ----------------------------------------------
-      NumericValueSelector(
+      NumericValueSelector<double>(
         label: context.locale.speed,
         help: context.locale.widthSpeedHelp,
-        decimalPlaces: 3,
         unit: '%/s',
-        value: (config.speed * 1000).round(),
-        minValue: 0,
-        maxValue: 250000,
-        onChanged: (speed) => marqueeCubit.onSpeedChanged(speed / 1000),
+        value: config.speed,
+        values: const [
+          0.0,
+          25.0,
+          50.0,
+          75.0,
+          100.0,
+          125.0,
+          150.0,
+          175.0,
+          200.0,
+          225.0,
+          250.0,
+        ],
+        onChanged: (speed) => marqueeCubit.onSpeedChanged(speed),
       ),
     ];
   }

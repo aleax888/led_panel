@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:led_panel/presentation/widgets/numeric_value_selector/numeric_value_selector.dart';
 import 'package:led_panel/presentation/widgets/numeric_value_selector/step_button.dart';
+import 'package:led_panel/presentation/widgets/numeric_value_selector/custom_slider.dart';
 import '../../../support/widget_app.dart';
 
 void main() {
@@ -13,6 +14,8 @@ void main() {
         localizedWidget(
           const NumericValueSelector(
             label: 'Speed',
+            values: [0, 10],
+            value: 0,
             help: 'Distance traveled each second.',
           ),
         ),
@@ -25,18 +28,16 @@ void main() {
     });
   }
 
-  testWidgets('seconds accept at most two decimals between slider stops', (
+  testWidgets('seconds accept fractional values between slider stops', (
     tester,
   ) async {
-    final changes = <int>[];
+    final changes = <double>[];
     await tester.pumpWidget(
       localizedWidget(
         NumericValueSelector(
           label: 'Time',
-          decimalPlaces: 2,
-          value: 125,
-          maxValue: 200,
-          sliderDivisions: 2,
+          values: const <double>[0, 1, 2],
+          value: 1.25,
           onChanged: changes.add,
         ),
       ),
@@ -44,11 +45,11 @@ void main() {
     expect(find.text('1.25'), findsOneWidget);
     await tester.enterText(find.byType(TextFormField), '0,08');
     await tester.enterText(find.byType(TextFormField), '0,085');
-    expect(find.text('0,08'), findsOneWidget);
-    expect(changes.last, 8);
+    expect(find.text('0,085'), findsOneWidget);
+    expect(changes.last, 0.085);
     await tester.tap(find.byType(StepButton).last);
     await tester.pump();
-    expect(changes.last, 100);
+    expect(changes.last, 1);
     expect(find.text('1'), findsOneWidget);
   });
 
@@ -61,9 +62,7 @@ void main() {
         NumericValueSelector(
           label: 'Size',
           value: 1,
-          minValue: 0,
-          maxValue: 2,
-          sliderDivisions: 1,
+          values: const [0, 2],
           onChanged: changes.add,
         ),
       ),
@@ -72,7 +71,10 @@ void main() {
     await tester.tap(steps.last);
     await tester.pump();
     expect(tester.widget<StepButton>(steps.last).onPressed, isNull);
-    expect(tester.widget<Slider>(find.byType(Slider)).value, 2);
+    expect(
+      tester.widget<CustomSlider<int>>(find.byType(CustomSlider<int>)).value,
+      2,
+    );
     await tester.tap(steps.first);
     await tester.pump();
     expect(tester.widget<StepButton>(steps.first).onPressed, isNull);

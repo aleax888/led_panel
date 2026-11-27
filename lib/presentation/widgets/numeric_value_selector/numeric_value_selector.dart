@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'custom_slider.dart';
 import 'package:intl/intl.dart';
 import 'package:led_panel/presentation/widgets/input_label.dart';
 import 'package:led_panel/presentation/widgets/numeric_value_selector/step_button.dart';
@@ -8,70 +8,70 @@ import 'package:led_panel/utils/extensions/context_extension.dart';
 import 'package:led_panel/utils/toast_handler.dart';
 
 /// Provides synchronized slider, step button, and text field value controls.
-class NumericValueSelector extends StatefulWidget {
+class NumericValueSelector<T extends num> extends StatefulWidget {
   final String? help;
   final String label;
   final String? unit;
-  final int value;
-  final int minValue;
-  final int maxValue;
+  final T value;
 
-  /// Number of decimal places represented by the integer value.
-  final int decimalPlaces;
-  final int sliderDivisions;
-  final ValueChanged<int>? onChanged;
+  /// Finite stops in strictly increasing order.
+  final List<T> values;
+  final ValueChanged<T>? onChanged;
 
   const NumericValueSelector({
     super.key,
     this.help,
     required this.label,
     this.unit,
-    this.value = 0,
-    this.minValue = 0,
-    this.maxValue = 100,
-    this.decimalPlaces = 0,
-    this.sliderDivisions = 10,
+    required this.value,
+    required this.values,
     this.onChanged,
-  }) : assert(minValue <= maxValue),
-       assert(decimalPlaces >= 0 && decimalPlaces <= 3),
-       assert(sliderDivisions > 0);
+  });
 
   @override
-  State<NumericValueSelector> createState() => _NumericValueSelectorState();
+  State<NumericValueSelector<T>> createState() =>
+      _NumericValueSelectorState<T>();
 }
 
-class _NumericValueSelectorState extends State<NumericValueSelector> {
+class _NumericValueSelectorState<T extends num>
+    extends State<NumericValueSelector<T>> {
+  T _bounded(T value) {
+    final stops = widget.values;
+    assert(stops.isNotEmpty && stops.every((v) => v.isFinite));
+    assert(
+      Iterable<int>.generate(
+        stops.length - 1,
+      ).every((i) => stops[i] < stops[i + 1]),
+    );
+    return value < stops.first
+        ? stops.first
+        : value > stops.last
+        ? stops.last
+        : value;
+  }
+
   late final FocusNode _focusNode = FocusNode()
     ..addListener(_handleFocusChanged);
-  late int _currentValue = widget.value.clamp(widget.minValue, widget.maxValue);
+  late T _currentValue = _bounded(widget.value);
   final _textController = TextEditingController();
-  NumberFormat get _decimalFormat =>
-      NumberFormat.decimalPatternDigits(
-          locale: _localeName,
-          decimalDigits: widget.decimalPlaces,
-        )
-        ..minimumFractionDigits = 0
-        ..turnOffGrouping();
   String? _localeName;
 
-  String _format(int value) => widget.decimalPlaces > 0
-      ? _decimalFormat.format(value / [1, 10, 100, 1000][widget.decimalPlaces])
-      : value.toString();
+  String _format(T value) => value
+      .toString()
+      .replaceFirst(RegExp(r'\.0$'), '')
+      .replaceAll(
+        '.',
+        NumberFormat.decimalPattern(_localeName).symbols.DECIMAL_SEP,
+      );
 
-  int? _parse(String text) {
-    if (widget.decimalPlaces == 0) return int.tryParse(text);
-    final normalized = text.trim().replaceAll(',', '.');
-    if (!RegExp(
-      r'^-?(?:[0-9]+(?:\.[0-9]{0,3})?|\.[0-9]{1,3})$',
-    ).hasMatch(normalized)) {
-      return null;
-    }
-    final parts = normalized.split('.');
-    final fraction = parts.length == 2 ? parts.last : '';
-    if (fraction.length > widget.decimalPlaces) return null;
-    return int.tryParse(
-      parts.first + fraction.padRight(widget.decimalPlaces, '0'),
-    );
+  T? _parse(String raw) {
+    final text = raw.trim().replaceAll(',', '.');
+    final num? parsed = T == int
+        ? int.tryParse(text)
+        : T == double
+        ? double.tryParse(text)
+        : num.tryParse(text);
+    return parsed is T && parsed.isFinite ? parsed : null;
   }
 
   @override
@@ -85,24 +85,15 @@ class _NumericValueSelectorState extends State<NumericValueSelector> {
   }
 
   @override
-  void didUpdateWidget(covariant NumericValueSelector oldWidget) {
+  void didUpdateWidget(covariant NumericValueSelector<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
-    final valueChanged = widget.value != oldWidget.value;
-    final boundsChanged =
-        widget.minValue != oldWidget.minValue ||
-        widget.maxValue != oldWidget.maxValue;
-    final unitChanged = widget.decimalPlaces != oldWidget.decimalPlaces;
-    if (!valueChanged && !boundsChanged && !unitChanged) return;
-
-    final value = valueChanged ? widget.value : _currentValue;
-    final bounded = value.clamp(widget.minValue, widget.maxValue);
-    if (unitChanged ||
-        !_focusNode.hasFocus ||
-        bounded != value ||
-        bounded != _currentValue) {
-      _textController.text = _format(bounded);
+    final next = _bounded(
+      widget.value != oldWidget.value ? widget.value : _currentValue,
+    );
+    if (next != _currentValue) {
+      _currentValue = next;
+      _textController.text = _format(next);
     }
-    _currentValue = bounded;
   }
 
   @override
@@ -133,24 +124,13 @@ class _NumericValueSelectorState extends State<NumericValueSelector> {
               flex: 2,
               child: TextFormField(
                 controller: _textController,
-                inputFormatters: widget.decimalPlaces == 2
-                    ? [
-                        TextInputFormatter.withFunction((oldValue, newValue) {
-                          return RegExp(
-                                r'^-?[0-9]*([.,][0-9]{0,2})?$',
-                              ).hasMatch(newValue.text)
-                              ? newValue
-                              : oldValue;
-                        }),
-                      ]
-                    : null,
                 focusNode: _focusNode,
                 onChanged: _handleTypedValue,
                 onEditingComplete: () => FocusScope.of(context).unfocus(),
                 onTapOutside: (event) => FocusScope.of(context).unfocus(),
                 keyboardType: TextInputType.numberWithOptions(
-                  decimal: widget.decimalPlaces > 0,
-                  signed: widget.minValue < 0,
+                  decimal: T != int,
+                  signed: widget.values.first < 0,
                 ),
                 textAlign: .end,
                 decoration: InputDecoration(
@@ -168,32 +148,34 @@ class _NumericValueSelectorState extends State<NumericValueSelector> {
           ],
         ),
         Row(
+          spacing: AppSpacing.sm,
           children: [
             // Decrement input ----------------------------------------------
             StepButton(
               symbol: '−',
-              onPressed: _currentValue > widget.minValue
-                  ? () => _moveToDivision(forward: false)
+              onPressed: _currentValue > widget.values.first
+                  ? () => _applyValue(
+                      widget.values.lastWhere((v) => v < _currentValue),
+                    )
                   : null,
             ),
 
             // Slider input ----------------------------------------------
             Expanded(
-              child: Slider(
-                value: _currentValue.toDouble(),
-                min: widget.minValue.toDouble(),
-                max: widget.maxValue.toDouble(),
-                divisions: widget.sliderDivisions,
-                label: _format(_currentValue),
-                onChanged: (value) => _applyValue(value.round()),
+              child: CustomSlider<T>(
+                values: widget.values,
+                value: _currentValue,
+                onChanged: _applyValue,
               ),
             ),
 
             // Increment input ----------------------------------------------
             StepButton(
               symbol: '+',
-              onPressed: _currentValue < widget.maxValue
-                  ? () => _moveToDivision(forward: true)
+              onPressed: _currentValue < widget.values.last
+                  ? () => _applyValue(
+                      widget.values.firstWhere((v) => v > _currentValue),
+                    )
                   : null,
             ),
           ],
@@ -203,8 +185,8 @@ class _NumericValueSelectorState extends State<NumericValueSelector> {
   }
 
   /// Applies a value from the slider or buttons and synchronizes the text field.
-  void _applyValue(int newValue) {
-    final clampedValue = newValue.clamp(widget.minValue, widget.maxValue);
+  void _applyValue(T newValue) {
+    final clampedValue = _bounded(newValue);
     setState(() {
       _currentValue = clampedValue;
       _textController.text = _format(clampedValue);
@@ -216,8 +198,8 @@ class _NumericValueSelectorState extends State<NumericValueSelector> {
   void _handleTypedValue(String rawValue, {bool editingComplete = false}) {
     final typedValue = _parse(rawValue);
     if (typedValue != null &&
-        typedValue >= widget.minValue &&
-        typedValue <= widget.maxValue) {
+        typedValue >= widget.values.first &&
+        typedValue <= widget.values.last) {
       if (editingComplete) {
         _textController.text = _format(typedValue);
         return;
@@ -230,31 +212,13 @@ class _NumericValueSelectorState extends State<NumericValueSelector> {
     if (!editingComplete) return;
     _applyValue(typedValue ?? _currentValue);
     ToastHandler.showWarning(
-      '${context.locale.invalidValue} [${_format(widget.minValue)}–${_format(widget.maxValue)}].',
+      '${context.locale.invalidValue} [${_format(widget.values.first)}–${_format(widget.values.last)}].',
     );
   }
 
   void _handleFocusChanged() {
     if (!_focusNode.hasFocus) {
       _handleTypedValue(_textController.text, editingComplete: true);
-    }
-  }
-
-  void _moveToDivision({required bool forward}) {
-    final min = widget.minValue.toDouble();
-    final max = widget.maxValue.toDouble();
-    final divisions = widget.sliderDivisions;
-    for (var offset = 1; offset <= divisions; offset++) {
-      final index = forward ? offset : divisions - offset;
-      final value = index == 0
-          ? widget.minValue
-          : index == divisions
-          ? widget.maxValue
-          : (min + (index / divisions) * (max - min)).round();
-      if (forward ? value > _currentValue : value < _currentValue) {
-        _applyValue(value);
-        return;
-      }
     }
   }
 }
