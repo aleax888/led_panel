@@ -27,6 +27,7 @@ class LedsFields {
         label: context.locale.leds,
         help: context.locale.ledColorHelp,
         color: config.color,
+        alpha: 64,
         onChanged: (color) => ledsCubit.onColorChanged(color),
       ),
 

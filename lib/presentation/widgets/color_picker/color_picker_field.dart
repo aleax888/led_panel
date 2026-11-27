@@ -15,6 +15,7 @@ class ColorPickerField extends StatefulWidget {
   final String? help;
   final String? label;
   final Color? color;
+  final int? alpha;
   final ValueChanged<Color> onChanged;
 
   const ColorPickerField({
@@ -22,6 +23,7 @@ class ColorPickerField extends StatefulWidget {
     this.help,
     this.label,
     required this.color,
+    this.alpha,
     required this.onChanged,
   });
 
@@ -106,7 +108,7 @@ class _ColorPickerFieldState extends State<ColorPickerField> {
                 items: [
                   ..._colorOptions.map(
                     (e) =>
-                        ColorOption(color: e, onTap: () => _onColorChanged(e)),
+                        ColorOption(color: e.withAlpha(widget.alpha ?? 255), onTap: () => _onColorChanged(e)),
                   ),
                 ],
               ),
@@ -131,6 +133,6 @@ class _ColorPickerFieldState extends State<ColorPickerField> {
     setState(() {
       _selectedColor = color;
     });
-    widget.onChanged(color);
+    widget.onChanged(color.withAlpha(widget.alpha ?? 255));
   }
 }
