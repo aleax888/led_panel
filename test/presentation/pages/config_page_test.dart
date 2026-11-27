@@ -13,6 +13,25 @@ import '../../support/app_driver.dart';
 import '../../support/panel_fixture.dart';
 
 void main() {
+  testWidgets('reopening the editor restores the last docked position', (
+    tester,
+  ) async {
+    await pumpPanelApp(tester);
+    await tapControl(tester, find.text('+ NEW'));
+    final bubble = find.byIcon(Icons.more_horiz);
+    final initial = tester.getCenter(bubble);
+    await tester.drag(bubble, const Offset(-300, -160));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    final docked = tester.getCenter(bubble);
+    expect(docked.dx, lessThan(initial.dx));
+    expect(docked.dy, lessThan(initial.dy));
+
+    await tapControl(tester, find.byType(BackButton));
+    await tapControl(tester, find.text('+ NEW'));
+    expect(tester.getCenter(bubble), offsetMoreOrLessEquals(docked, epsilon: 0.5));
+  });
+
   testWidgets(
     'editor bubble docks and shows panel actions inside each corner',
     (tester) async {
@@ -53,7 +72,12 @@ void main() {
           await tester.pump(const Duration(milliseconds: 300));
           final openDistance = moonDistance();
           expect(openingDistance, inExclusiveRange(0, openDistance));
-          final buttons = [share, imageOnly, fullscreen, find.byTooltip('Close')];
+          final buttons = [
+            share,
+            imageOnly,
+            fullscreen,
+            find.byTooltip('Close'),
+          ];
           final rects = buttons.map(tester.getRect).toList();
           for (var i = 0; i < rects.length; i++) {
             expect(rects[i].intersect(visible), rects[i]);
