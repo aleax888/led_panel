@@ -1,5 +1,8 @@
 {
   "@@locale": "fr",
+  "shareImageOnly": "Partager uniquement l’image",
+  "sharePanel": "Partager le panneau",
+  "openFullscreen": "Ouvrir le panneau en plein écran",
   "appName": "PANNEAU LED",
   "customization": "PERSONNALISATION",
   "home": "ACCUEIL",

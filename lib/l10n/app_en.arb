@@ -1,5 +1,8 @@
 {
   "@@locale": "en",
+  "shareImageOnly": "Share image only",
+  "sharePanel": "Share panel",
+  "openFullscreen": "Open panel in full screen",
   "appName": "LED PANEL",
   "customization": "CUSTOMIZATION",
   "home": "HOME",

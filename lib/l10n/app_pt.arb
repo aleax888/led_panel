@@ -1,5 +1,8 @@
 {
   "@@locale": "pt",
+  "shareImageOnly": "Compartilhar apenas a imagem",
+  "sharePanel": "Compartilhar painel",
+  "openFullscreen": "Abrir o painel em tela cheia",
   "appName": "PAINEL LED",
   "customization": "PERSONALIZAÇÃO",
   "home": "INÍCIO",

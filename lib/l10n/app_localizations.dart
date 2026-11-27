@@ -106,6 +106,24 @@ abstract class AppLocalizations {
     Locale('pt'),
   ];
 
+  /// No description provided for @shareImageOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Share image only'**
+  String get shareImageOnly;
+
+  /// No description provided for @sharePanel.
+  ///
+  /// In en, this message translates to:
+  /// **'Share panel'**
+  String get sharePanel;
+
+  /// No description provided for @openFullscreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open panel in full screen'**
+  String get openFullscreen;
+
   /// No description provided for @appName.
   ///
   /// In en, this message translates to:

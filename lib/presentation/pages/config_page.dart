@@ -9,9 +9,10 @@ import 'package:led_panel/bloc/led_panel/led_panel_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:led_panel/bloc/led_panel_list/led_panel_list_bloc.dart';
 import 'package:led_panel/data/models/led_panel/led_panel_config_model.dart';
-import 'package:led_panel/presentation/widgets/app_icon_button.dart';
 import 'package:led_panel/presentation/widgets/fields/leds_fields.dart';
 import 'package:led_panel/presentation/widgets/fields/text_fields.dart';
+import 'package:led_panel/presentation/widgets/floating_bubble/orbital_bubble.dart';
+import 'package:led_panel/presentation/widgets/floating_bubble/floating_bubble_overlay.dart';
 
 import 'package:led_panel/utils/extensions/context_extension.dart';
 import 'package:led_panel/presentation/pages/display_page.dart';
@@ -68,173 +69,174 @@ class _ConfigPageState extends State<ConfigPage>
   @override
   Widget build(BuildContext context) {
     final LedPanelBloc ledPanelBloc = context.read<LedPanelBloc>();
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          context.locale.customization,
-          style: context.textTheme.labelLarge,
-        ),
+    return FloatingBubbleOverlay(
+      bubble: OrbitalBubble(
+        tooltip: MaterialLocalizations.of(context).showMenuTooltip,
+        moons: [
+          BubbleMoon(
+            icon: Icons.share_outlined,
+            tooltip: context.locale.sharePanel,
+            onPressed: () => _sharePanel(includeConfig: true),
+          ),
+          BubbleMoon(
+            icon: Icons.image_outlined,
+            tooltip: context.locale.shareImageOnly,
+            onPressed: () => _sharePanel(includeConfig: false),
+          ),
+          BubbleMoon(
+            icon: Icons.fullscreen_rounded,
+            tooltip: context.locale.openFullscreen,
+            onPressed: _navigateToDisplay,
+          ),
+        ],
       ),
-      body: AppPageBody(
-        child: Column(
-          spacing: AppSpacing.md,
-          children: [
-            AppPageInset(
-              child: Stack(
-                children: [
-                  GestureDetector(
-                    onTap: () {
-                      _tabController.animateTo(0);
-                      _messageFocusNode.requestFocus();
-                    },
-                    child: BlocBuilder<LedPanelBloc, LedPanelState>(
-                      builder: (context, state) {
-                        final fixedDimensions =
-                            PanelSizehandler.getFixedDimensions(
-                              context,
-                              AppSpacing.pageHorizontalPadding,
-                            );
-                        // Led Panel Preview ----------------------------------------------
-                        return RepaintBoundary(
-                          key: _ledPanelKey,
-                          child: LedPanel(
-                            panelWidth: fixedDimensions.width,
-                            panelHeight: fixedDimensions.height,
-                            borderRadius: AppRadius.borderRadiusLg,
-                            config: state.config,
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                  Positioned(
-                    right: AppSpacing.xs,
-                    top: AppSpacing.xs,
-                    child: Row(
-                      spacing: AppSpacing.xs,
-                      children: [
-                        // Share Button ----------------------------------------------
-                        AppIconButton(
-                          icon: Icons.share_outlined,
-                          onPressed: () async {
-                            final file = await WidgetCaptureHandler.toXFile(
-                              _ledPanelKey,
-                            );
-                            if (file != null) {
-                              await ShareHandler.shareFiles(
-                                [file],
-                                text: jsonEncode(
-                                  ledPanelBloc.state.config.toJson(),
-                                ),
-                              );
-                            }
-                          },
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(
+            context.locale.customization,
+            style: context.textTheme.labelLarge,
+          ),
+        ),
+        body: AppPageBody(
+          child: Column(
+            spacing: AppSpacing.md,
+            children: [
+              AppPageInset(
+                child: GestureDetector(
+                  onTap: () {
+                    _tabController.animateTo(0);
+                    _messageFocusNode.requestFocus();
+                  },
+                  child: BlocBuilder<LedPanelBloc, LedPanelState>(
+                    builder: (context, state) {
+                      final fixedDimensions =
+                          PanelSizehandler.getFixedDimensions(
+                            context,
+                            AppSpacing.pageHorizontalPadding,
+                          );
+                      // Led Panel Preview ----------------------------------------------
+                      return RepaintBoundary(
+                        key: _ledPanelKey,
+                        child: LedPanel(
+                          panelWidth: fixedDimensions.width,
+                          panelHeight: fixedDimensions.height,
+                          borderRadius: AppRadius.borderRadiusLg,
+                          config: state.config,
                         ),
-                        // Play Button ----------------------------------------------
-                        AppIconButton(
-                          icon: Icons.open_in_full_rounded,
-                          onPressed: _navigateToDisplay,
+                      );
+                    },
+                  ),
+                ),
+              ),
+
+              // Configuration Controls ----------------------------------------------
+              Expanded(
+                child: MultiTabsView(
+                  controller: _tabController,
+                  tabNames: [
+                    context.locale.text,
+                    context.locale.anim,
+                    context.locale.bg,
+                    context.locale.leds,
+                  ],
+                  tabViews: [
+                    SeparatedListTab(
+                      children: [
+                        // Text Config ----------------------------------------------
+                        ..._textFields.build(
+                          context,
+                          _messageFocusNode,
+                          (config) => ledPanelBloc.add(
+                            LedPanelTextConfigChanged(config),
+                          ),
                         ),
                       ],
                     ),
-                  ),
-                ],
-              ),
-            ),
-
-            // Configuration Controls ----------------------------------------------
-            Expanded(
-              child: MultiTabsView(
-                controller: _tabController,
-                tabNames: [
-                  context.locale.text,
-                  context.locale.anim,
-                  context.locale.bg,
-                  context.locale.leds,
-                ],
-                tabViews: [
-                  SeparatedListTab(
-                    children: [
-                      // Text Config ----------------------------------------------
-                      ..._textFields.build(
-                        context,
-                        _messageFocusNode,
-                        (config) =>
-                            ledPanelBloc.add(LedPanelTextConfigChanged(config)),
-                      ),
-                    ],
-                  ),
-                  SeparatedListTab(
-                    children: [
-                      // Animation Type ----------------------------------------------
-                      OptionSelectorFactory.animation(
-                        context,
-                        selectedValue: context
-                            .watch<LedPanelBloc>()
-                            .state
-                            .config
-                            .animation
-                            .type,
-                        onChanged: (animationType) => ledPanelBloc.add(
-                          LedPanelAnimationTypeChanged(
-                            animationType.fields.currentConfig(context),
+                    SeparatedListTab(
+                      children: [
+                        // Animation Type ----------------------------------------------
+                        OptionSelectorFactory.animation(
+                          context,
+                          selectedValue: context
+                              .watch<LedPanelBloc>()
+                              .state
+                              .config
+                              .animation
+                              .type,
+                          onChanged: (animationType) => ledPanelBloc.add(
+                            LedPanelAnimationTypeChanged(
+                              animationType.fields.currentConfig(context),
+                            ),
                           ),
                         ),
-                      ),
 
-                      // Animation Config ----------------------------------------------
-                      ...ledPanelBloc.state.config.animation.type.fields.build(
-                        context,
-                        (config) => ledPanelBloc.add(
-                          LedPanelAnimationConfigChanged(config),
-                        ),
-                      ),
-                    ],
-                  ),
-                  SeparatedListTab(
-                    children: [
-                      // Background Type ----------------------------------------------
-                      OptionSelectorFactory.background(
-                        context,
-                        selectedValue: context
-                            .watch<LedPanelBloc>()
-                            .state
-                            .config
-                            .background
-                            .type,
-                        onChanged: (backgroundType) => ledPanelBloc.add(
-                          LedPanelBackgroundTypeChanged(
-                            backgroundType.fields.currentConfig(context),
+                        // Animation Config ----------------------------------------------
+                        ...ledPanelBloc.state.config.animation.type.fields
+                            .build(
+                              context,
+                              (config) => ledPanelBloc.add(
+                                LedPanelAnimationConfigChanged(config),
+                              ),
+                            ),
+                      ],
+                    ),
+                    SeparatedListTab(
+                      children: [
+                        // Background Type ----------------------------------------------
+                        OptionSelectorFactory.background(
+                          context,
+                          selectedValue: context
+                              .watch<LedPanelBloc>()
+                              .state
+                              .config
+                              .background
+                              .type,
+                          onChanged: (backgroundType) => ledPanelBloc.add(
+                            LedPanelBackgroundTypeChanged(
+                              backgroundType.fields.currentConfig(context),
+                            ),
                           ),
                         ),
-                      ),
 
-                      // Background Config ----------------------------------------------
-                      ...ledPanelBloc.state.config.background.type.fields.build(
-                        context,
-                        (config) => ledPanelBloc.add(
-                          LedPanelBackgroundConfigChanged(config),
+                        // Background Config ----------------------------------------------
+                        ...ledPanelBloc.state.config.background.type.fields
+                            .build(
+                              context,
+                              (config) => ledPanelBloc.add(
+                                LedPanelBackgroundConfigChanged(config),
+                              ),
+                            ),
+                      ],
+                    ),
+                    SeparatedListTab(
+                      children: [
+                        // Leds Config ----------------------------------------------
+                        ..._ledsFields.build(
+                          context,
+                          (config) => ledPanelBloc.add(
+                            LedPanelLedsConfigChanged(config),
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                  SeparatedListTab(
-                    children: [
-                      // Leds Config ----------------------------------------------
-                      ..._ledsFields.build(
-                        context,
-                        (config) =>
-                            ledPanelBloc.add(LedPanelLedsConfigChanged(config)),
-                      ),
-                    ],
-                  ),
-                ],
+                      ],
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
+  }
+
+  Future<void> _sharePanel({required bool includeConfig}) async {
+    final text = includeConfig
+        ? jsonEncode(context.read<LedPanelBloc>().state.config.toJson())
+        : null;
+    final file = await WidgetCaptureHandler.toXFile(_ledPanelKey);
+    if (file != null && mounted) {
+      await ShareHandler.shareFiles([file], text: text, context: context);
+    }
   }
 
   void _navigateToDisplay() {

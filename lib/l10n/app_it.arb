@@ -1,5 +1,8 @@
 {
   "@@locale": "it",
+  "shareImageOnly": "Condividi solo l’immagine",
+  "sharePanel": "Condividi pannello",
+  "openFullscreen": "Apri il pannello a schermo intero",
   "appName": "PANNELLO LED",
   "customization": "PERSONALIZZAZIONE",
   "home": "HOME",

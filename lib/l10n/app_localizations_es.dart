@@ -9,6 +9,15 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
+  String get shareImageOnly => 'Compartir solo la imagen';
+
+  @override
+  String get sharePanel => 'Compartir panel';
+
+  @override
+  String get openFullscreen => 'Abrir panel en pantalla completa';
+
+  @override
   String get appName => 'LED PANEL';
 
   @override

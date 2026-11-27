@@ -18,7 +18,7 @@ void main() {
         ),
       );
       await tester.tap(
-        tapIcon ? find.byIcon(Icons.info_outline) : find.text('Speed'),
+        tapIcon ? find.byIcon(Icons.info_outline) : find.text('SPEED'),
       );
       await tester.pumpAndSettle();
       expect(find.text('Distance traveled each second.'), findsOneWidget);

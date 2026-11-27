@@ -1,5 +1,8 @@
 {
   "@@locale": "de",
+  "shareImageOnly": "Nur das Bild teilen",
+  "sharePanel": "Panel teilen",
+  "openFullscreen": "Panel im Vollbild öffnen",
   "appName": "LED-PANEL",
   "customization": "ANPASSUNG",
   "home": "START",
