@@ -106,6 +106,30 @@ abstract class AppLocalizations {
     Locale('pt'),
   ];
 
+  /// No description provided for @imageFraming.
+  ///
+  /// In en, this message translates to:
+  /// **'Framing'**
+  String get imageFraming;
+
+  /// No description provided for @imageFramingHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap or drag the marker to choose the visible area.'**
+  String get imageFramingHelp;
+
+  /// No description provided for @imageZoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom'**
+  String get imageZoom;
+
+  /// No description provided for @imageOpacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Opacity'**
+  String get imageOpacity;
+
   /// No description provided for @shareImageOnly.
   ///
   /// In en, this message translates to:

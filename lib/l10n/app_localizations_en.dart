@@ -9,6 +9,19 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get imageFraming => 'Framing';
+
+  @override
+  String get imageFramingHelp =>
+      'Tap or drag the marker to choose the visible area.';
+
+  @override
+  String get imageZoom => 'Zoom';
+
+  @override
+  String get imageOpacity => 'Opacity';
+
+  @override
   String get shareImageOnly => 'Share image only';
 
   @override

@@ -13,19 +13,29 @@ class RadialGradientFields implements BackgroundFields {
   List<Widget> build(
     BuildContext context,
     ValueChanged<BackgroundConfigModel> sync,
-  ) => [
-    BlocBuilder<RadialGradientCubit, RadialGradientConfigModel>(
-      builder: (context, config) => RadialGradientEditor(
+  ) {
+    final radialGradientCubit = context.watch<RadialGradientCubit>();
+    radialGradientCubit.stream.listen((state) {
+      sync(state.config);
+    });
+    final config = radialGradientCubit.state.config;
+
+    return [
+      RadialGradientEditor(
         config: config,
-        onChanged: (updated) {
-          context.read<RadialGradientCubit>().update(updated);
-          sync(updated);
+        onCenterChanged: radialGradientCubit.onCenterChanged,
+        onRadiusChanged: radialGradientCubit.onRadiusChanged,
+        onStopsChanged: (stops) {
+          radialGradientCubit.onGradientChanged(
+            [for (final stop in stops) stop.color],
+            [for (final stop in stops) stop.position / 100],
+          );
         },
       ),
-    ),
-  ];
+    ];
+  }
 
   @override
   RadialGradientConfigModel currentConfig(BuildContext context) =>
-      context.read<RadialGradientCubit>().state;
+      context.read<RadialGradientCubit>().state.config;
 }

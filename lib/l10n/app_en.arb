@@ -1,5 +1,9 @@
 {
   "@@locale": "en",
+  "imageFraming": "Framing",
+  "imageFramingHelp": "Tap or drag the marker to choose the visible area.",
+  "imageZoom": "Zoom",
+  "imageOpacity": "Opacity",
   "shareImageOnly": "Share image only",
   "sharePanel": "Share panel",
   "openFullscreen": "Open panel in full screen",

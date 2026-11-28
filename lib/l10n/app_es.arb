@@ -1,5 +1,9 @@
 {
   "@@locale": "es",
+  "imageFraming": "Encuadre",
+  "imageFramingHelp": "Toca o arrastra el marcador para elegir la zona visible.",
+  "imageZoom": "Zoom",
+  "imageOpacity": "Opacidad",
   "shareImageOnly": "Compartir solo la imagen",
   "sharePanel": "Compartir panel",
   "openFullscreen": "Abrir panel en pantalla completa",

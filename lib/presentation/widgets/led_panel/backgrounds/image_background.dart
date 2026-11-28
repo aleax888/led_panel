@@ -35,16 +35,18 @@ class ImageBackground extends StatelessWidget {
     final value = (config.url ?? '').trim();
     final source = _resolveSource(value);
 
-    return SizedBox.expand(
+    final image = SizedBox.expand(
       child: switch (source) {
         _ImageSourceType.network => Image.network(
           value,
+          alignment: config.alignment,
           fit: .cover,
           loadingBuilder: _loadingBuilder,
           errorBuilder: _errorBuilder,
         ),
         _ImageSourceType.asset => Image.asset(
           value,
+          alignment: config.alignment,
           fit: .cover,
           frameBuilder: _frameBuilder,
           errorBuilder: _errorBuilder,
@@ -53,6 +55,7 @@ class ImageBackground extends StatelessWidget {
           value.startsWith('file://')
               ? File.fromUri(Uri.parse(value))
               : File(value),
+          alignment: config.alignment,
           fit: .cover,
           frameBuilder: _frameBuilder,
           errorBuilder: _errorBuilder,
@@ -61,6 +64,19 @@ class ImageBackground extends StatelessWidget {
           child: Icon(Icons.broken_image_outlined, size: AppSizes.iconXl),
         ),
       },
+    );
+    return ColoredBox(
+      color: Colors.black,
+      child: ClipRect(
+        child: Opacity(
+          opacity: config.opacity,
+          child: Transform.scale(
+            scale: config.zoom,
+            alignment: config.alignment,
+            child: image,
+          ),
+        ),
+      ),
     );
   }
 

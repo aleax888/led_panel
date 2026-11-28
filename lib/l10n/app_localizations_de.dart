@@ -9,6 +9,19 @@ class AppLocalizationsDe extends AppLocalizations {
   AppLocalizationsDe([String locale = 'de']) : super(locale);
 
   @override
+  String get imageFraming => 'Bildausschnitt';
+
+  @override
+  String get imageFramingHelp =>
+      'Tippe oder ziehe die Markierung, um den sichtbaren Bereich zu wählen.';
+
+  @override
+  String get imageZoom => 'Zoom';
+
+  @override
+  String get imageOpacity => 'Deckkraft';
+
+  @override
   String get shareImageOnly => 'Nur das Bild teilen';
 
   @override

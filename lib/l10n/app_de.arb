@@ -1,5 +1,9 @@
 {
   "@@locale": "de",
+  "imageFraming": "Bildausschnitt",
+  "imageFramingHelp": "Tippe oder ziehe die Markierung, um den sichtbaren Bereich zu wählen.",
+  "imageZoom": "Zoom",
+  "imageOpacity": "Deckkraft",
   "shareImageOnly": "Nur das Bild teilen",
   "sharePanel": "Panel teilen",
   "openFullscreen": "Panel im Vollbild öffnen",

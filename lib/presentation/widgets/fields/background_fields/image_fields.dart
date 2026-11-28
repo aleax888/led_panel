@@ -1,4 +1,5 @@
 import 'package:led_panel/presentation/widgets/input_label.dart';
+import 'package:led_panel/presentation/widgets/fields/background_fields/image_frame_editor.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:led_panel/bloc/configs/backgrounds/image/image_cubit.dart';
@@ -22,6 +23,13 @@ class ImageFields implements BackgroundFields {
     imageCubit.stream.listen((state) {
       sync(state.config);
     });
+    final config = imageCubit.state.config;
+
+    void updateUrl(String? url) {
+      if (context.mounted && url != null && url.trim().isNotEmpty) {
+        imageCubit.onUrlChanged(url.trim());
+      }
+    }
 
     return [
       InputLabel(
@@ -36,10 +44,8 @@ class ImageFields implements BackgroundFields {
                 height: AppSizes.buttonHeightXl,
                 padding: AppSpacing.screenPadding,
                 child: ElevatedButton(
-                  onPressed: () async => _updateUrl(
-                    await ImagePickerService.fromCamera(),
-                    imageCubit,
-                  ),
+                  onPressed: () async =>
+                      updateUrl(await ImagePickerService.fromCamera()),
                   child: Icon(Icons.camera_alt_outlined, size: AppSizes.iconLg),
                 ),
               ),
@@ -51,10 +57,8 @@ class ImageFields implements BackgroundFields {
                 height: AppSizes.buttonHeightXl,
                 padding: AppSpacing.screenPadding,
                 child: ElevatedButton(
-                  onPressed: () async => _updateUrl(
-                    await ImagePickerService.fromGallery(),
-                    imageCubit,
-                  ),
+                  onPressed: () async =>
+                      updateUrl(await ImagePickerService.fromGallery()),
                   child: Icon(
                     Icons.photo_library_outlined,
                     size: AppSizes.iconLg,
@@ -69,35 +73,32 @@ class ImageFields implements BackgroundFields {
                 height: AppSizes.buttonHeightXl,
                 padding: AppSpacing.screenPadding,
                 child: ElevatedButton(
-                  onPressed: () async => _updateUrl(
+                  onPressed: () async => updateUrl(
                     await showDialog<String?>(
                       context: context,
                       builder: (_) => _GetUrlDialog(),
                     ),
-                    imageCubit,
                   ),
                   child: Icon(Icons.link, size: AppSizes.iconLg),
                 ),
               ),
             ),
-
-            // Opacity ----------------------------------------------
-            // TODO
           ],
         ),
       ),
+      if (config.url?.trim().isNotEmpty == true)
+        ImageFrameEditor(
+          config: config,
+          onAlignmentChanged: imageCubit.onAlignmentChanged,
+          onZoomChanged: imageCubit.onZoomChanged,
+          onOpacityChanged: imageCubit.onOpacityChanged,
+        ),
     ];
   }
 
   @override
   BackgroundConfigModel currentConfig(BuildContext context) =>
       context.read<ImageCubit>().state.config;
-
-  void _updateUrl(String? url, ImageCubit imageCubit) {
-    if (url?.isNotEmpty == true) {
-      imageCubit.onUrlChanged(url!);
-    }
-  }
 }
 
 /// Displays a dialog for confirming deletion of a saved configuration.

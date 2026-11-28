@@ -1,5 +1,9 @@
 {
   "@@locale": "fr",
+  "imageFraming": "Cadrage",
+  "imageFramingHelp": "Touchez ou faites glisser le repère pour choisir la zone visible.",
+  "imageZoom": "Zoom",
+  "imageOpacity": "Opacité",
   "shareImageOnly": "Partager uniquement l’image",
   "sharePanel": "Partager le panneau",
   "openFullscreen": "Ouvrir le panneau en plein écran",

@@ -15,7 +15,12 @@ void main() {
       center: Alignment(-0.5, 0.75),
       radius: 1.3,
     ),
-    ImageConfigModel(url: '/photos/test.jpg'),
+    ImageConfigModel(
+      url: '/photos/test.jpg',
+      alignment: Alignment.bottomLeft,
+      zoom: 2.5,
+      opacity: 0.35,
+    ),
     SolidColorConfigModel(color: Colors.blue),
     LinearGradientConfigModel(
       colors: [Colors.red, Colors.green],

@@ -9,6 +9,19 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
+  String get imageFraming => 'Cadrage';
+
+  @override
+  String get imageFramingHelp =>
+      'Touchez ou faites glisser le repère pour choisir la zone visible.';
+
+  @override
+  String get imageZoom => 'Zoom';
+
+  @override
+  String get imageOpacity => 'Opacité';
+
+  @override
   String get shareImageOnly => 'Partager uniquement l’image';
 
   @override

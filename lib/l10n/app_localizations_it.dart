@@ -9,6 +9,19 @@ class AppLocalizationsIt extends AppLocalizations {
   AppLocalizationsIt([String locale = 'it']) : super(locale);
 
   @override
+  String get imageFraming => 'Inquadratura';
+
+  @override
+  String get imageFramingHelp =>
+      'Tocca o trascina il marcatore per scegliere l’area visibile.';
+
+  @override
+  String get imageZoom => 'Zoom';
+
+  @override
+  String get imageOpacity => 'Opacità';
+
+  @override
   String get shareImageOnly => 'Condividi solo l’immagine';
 
   @override

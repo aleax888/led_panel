@@ -12,12 +12,16 @@ import 'package:led_panel/utils/extensions/context_extension.dart';
 
 class RadialGradientEditor extends StatelessWidget {
   final RadialGradientConfigModel config;
-  final ValueChanged<RadialGradientConfigModel> onChanged;
+  final ValueChanged<Alignment> onCenterChanged;
+  final ValueChanged<double> onRadiusChanged;
+  final ValueChanged<List<GradientStop>> onStopsChanged;
 
   const RadialGradientEditor({
     super.key,
     required this.config,
-    required this.onChanged,
+    required this.onCenterChanged,
+    required this.onRadiusChanged,
+    required this.onStopsChanged,
   });
 
   @override
@@ -28,10 +32,7 @@ class RadialGradientEditor extends StatelessWidget {
       InputLabel(
         label: context.locale.backgroundRadialGradient,
         help: context.locale.radialCenterHelp,
-        child: _CenterPicker(
-          config: config,
-          onChanged: (center) => onChanged(config.copyWith(center: center)),
-        ),
+        child: _CenterPicker(config: config, onChanged: onCenterChanged),
       ),
       GradientEditor(
         stops: [
@@ -41,19 +42,14 @@ class RadialGradientEditor extends StatelessWidget {
               color: color,
             ),
         ],
-        onChanged: (stops) => onChanged(
-          config.copyWith(
-            colors: [for (final stop in stops) stop.color],
-            stops: [for (final stop in stops) stop.position / 100],
-          ),
-        ),
+        onChanged: onStopsChanged,
       ),
       NumericValueSelector<int>(
         label: context.locale.gradientRadius,
         unit: '%',
         value: (config.radius * 100).round(),
         values: const [5, 25, 50, 75, 100, 125, 150, 175, 200],
-        onChanged: (value) => onChanged(config.copyWith(radius: value / 100)),
+        onChanged: (value) => onRadiusChanged(value / 100),
       ),
     ],
   );
