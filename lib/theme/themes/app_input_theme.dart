@@ -9,63 +9,59 @@ import '../constants/app_typography.dart';
 class AppInputTheme {
   AppInputTheme._();
 
-  static final InputDecorationTheme light = _build(
-    fillColor: AppColors.surfaceLight,
-    borderColor: AppColors.borderLight,
-    hintColor: AppColors.textSecondaryLight,
-    labelColor: AppColors.textPrimaryLight,
-  );
-
-  static final InputDecorationTheme dark = _build(
-    fillColor: AppColors.surfaceVariantDark,
-    borderColor: AppColors.borderDark,
-    hintColor: AppColors.textSecondaryDark,
-    labelColor: AppColors.textPrimaryDark,
-  );
-
-  static InputDecorationTheme _build({
-    required Color fillColor,
-    required Color borderColor,
-    required Color hintColor,
-    required Color labelColor,
-  }) {
+  static InputDecorationThemeData build(AppColorVariant colors) {
     final OutlineInputBorder baseBorder = OutlineInputBorder(
       borderRadius: AppRadius.borderRadiusLg,
-      borderSide: BorderSide(color: borderColor, width: AppSizes.borderWidthThin),
+      borderSide: BorderSide(
+        color: colors.scheme.outline,
+        width: AppSizes.borderWidthThin,
+      ),
     );
 
-    return InputDecorationTheme(
+    return InputDecorationThemeData(
       filled: true,
-      fillColor: fillColor,
+      fillColor: colors.inputFill,
       contentPadding: AppSpacing.inputPadding,
       border: baseBorder,
       enabledBorder: baseBorder,
       focusedBorder: baseBorder.copyWith(
-        borderSide: const BorderSide(color: AppColors.primary, width: AppSizes.borderWidthThick),
+        borderSide: BorderSide(
+          color: colors.scheme.primary,
+          width: AppSizes.borderWidthThick,
+        ),
       ),
       errorBorder: baseBorder.copyWith(
-        borderSide: const BorderSide(color: AppColors.error, width: AppSizes.borderWidthThin),
+        borderSide: BorderSide(
+          color: colors.scheme.error,
+          width: AppSizes.borderWidthThin,
+        ),
       ),
       focusedErrorBorder: baseBorder.copyWith(
-        borderSide: const BorderSide(color: AppColors.error, width: AppSizes.borderWidthThick),
+        borderSide: BorderSide(
+          color: colors.scheme.error,
+          width: AppSizes.borderWidthThick,
+        ),
       ),
       disabledBorder: baseBorder.copyWith(
-        borderSide: const BorderSide(color: AppColors.disabledButton, width: AppSizes.borderWidthThin),
+        borderSide: BorderSide(
+          color: colors.disabledBackground,
+          width: AppSizes.borderWidthThin,
+        ),
       ),
       hintStyle: TextStyle(
         fontFamily: AppTypography.fontRoboto,
         fontSize: AppTypography.sizeBodyMd,
-        color: hintColor,
+        color: colors.scheme.onSurfaceVariant,
       ),
       labelStyle: TextStyle(
         fontFamily: AppTypography.fontRoboto,
         fontSize: AppTypography.sizeBodyMd,
-        color: labelColor,
+        color: colors.scheme.onSurface,
       ),
-      errorStyle: const TextStyle(
+      errorStyle: TextStyle(
         fontFamily: AppTypography.fontRoboto,
         fontSize: AppTypography.sizeCaption,
-        color: AppColors.error,
+        color: colors.scheme.error,
       ),
     );
   }

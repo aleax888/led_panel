@@ -6,8 +6,6 @@ import '../constants/app_spacing.dart';
 import '../constants/app_typography.dart';
 
 /// Estilos de los distintos tipos de botones de la app.
-/// Todos los valores provienen de las clases de constantes
-/// (AppColors, AppRadius, AppSizes, AppSpacing, AppTypography).
 class AppButtonStyles {
   AppButtonStyles._();
 
@@ -19,58 +17,80 @@ class AppButtonStyles {
   );
 
   /// Botón principal (acción primaria de la pantalla).
-  static ElevatedButtonThemeData get elevatedButtonTheme {
+  static ElevatedButtonThemeData elevatedButtonTheme(AppColorVariant colors) {
     return ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        backgroundColor: AppColors.primary,
-        foregroundColor: AppColors.onPrimary,
-        disabledBackgroundColor: AppColors.disabledButton,
-        disabledForegroundColor: AppColors.textDisabledLight,
-        minimumSize: const Size(AppSizes.buttonMinWidth, AppSizes.buttonHeightMd),
+        backgroundColor: colors.scheme.primary,
+        foregroundColor: colors.scheme.onPrimary,
+        disabledBackgroundColor: colors.disabledBackground,
+        disabledForegroundColor: colors.disabledForeground,
+        minimumSize: const Size(
+          AppSizes.buttonMinWidth,
+          AppSizes.buttonHeightMd,
+        ),
         padding: AppSpacing.buttonPadding,
         elevation: AppSizes.elevationSm,
-        shape: const RoundedRectangleBorder(borderRadius: AppRadius.borderRadiusLg),
+        shape: const RoundedRectangleBorder(
+          borderRadius: AppRadius.borderRadiusLg,
+        ),
         textStyle: _labelStyle,
       ),
     );
   }
 
   /// Botón secundario (acción alternativa, menos peso visual).
-  static OutlinedButtonThemeData get outlinedButtonTheme {
+  static OutlinedButtonThemeData outlinedButtonTheme(AppColorVariant colors) {
     return OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-        foregroundColor: AppColors.primary,
-        disabledForegroundColor: AppColors.textDisabledLight,
-        minimumSize: const Size(AppSizes.buttonMinWidth, AppSizes.buttonHeightMd),
+        foregroundColor: colors.scheme.primary,
+        disabledForegroundColor: colors.disabledForeground,
+        minimumSize: const Size(
+          AppSizes.buttonMinWidth,
+          AppSizes.buttonHeightMd,
+        ),
         padding: AppSpacing.buttonPadding,
-        side: const BorderSide(color: AppColors.primary, width: AppSizes.borderWidthMedium),
-        shape: const RoundedRectangleBorder(borderRadius: AppRadius.borderRadiusMd),
+        side: BorderSide(
+          color: colors.scheme.primary,
+          width: AppSizes.borderWidthMedium,
+        ),
+        shape: const RoundedRectangleBorder(
+          borderRadius: AppRadius.borderRadiusMd,
+        ),
         textStyle: _labelStyle,
       ),
     );
   }
 
   /// Botón terciario (acciones de bajo énfasis, tipo "Cancelar").
-  static TextButtonThemeData get textButtonTheme {
+  static TextButtonThemeData textButtonTheme(AppColorVariant colors) {
     return TextButtonThemeData(
       style: TextButton.styleFrom(
-        foregroundColor: AppColors.primaryDark,
-        disabledForegroundColor: AppColors.textDisabledLight,
-        minimumSize: const Size(AppSizes.buttonMinWidth, AppSizes.buttonHeightSm),
+        foregroundColor: colors.textAction,
+        disabledForegroundColor: colors.disabledForeground,
+        minimumSize: const Size(
+          AppSizes.buttonMinWidth,
+          AppSizes.buttonHeightSm,
+        ),
         padding: AppSpacing.buttonPadding,
-        shape: const RoundedRectangleBorder(borderRadius: AppRadius.borderRadiusSm),
+        shape: const RoundedRectangleBorder(
+          borderRadius: AppRadius.borderRadiusSm,
+        ),
         textStyle: _labelStyle,
       ),
     );
   }
 
   /// Botón flotante de acción (FAB).
-  static FloatingActionButtonThemeData get floatingActionButtonTheme {
-    return const FloatingActionButtonThemeData(
-      backgroundColor: AppColors.primary,
-      foregroundColor: AppColors.onPrimary,
+  static FloatingActionButtonThemeData floatingActionButtonTheme(
+    AppColorVariant colors,
+  ) {
+    return FloatingActionButtonThemeData(
+      backgroundColor: colors.scheme.primary,
+      foregroundColor: colors.scheme.onPrimary,
       elevation: AppSizes.elevationMd,
-      shape: RoundedRectangleBorder(borderRadius: AppRadius.borderRadiusLg),
+      shape: const RoundedRectangleBorder(
+        borderRadius: AppRadius.borderRadiusLg,
+      ),
     );
   }
 }

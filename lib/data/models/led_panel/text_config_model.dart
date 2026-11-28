@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:led_panel/theme/constants/app_colors.dart';
 import 'package:led_panel/theme/constants/app_typography.dart';
 
 /// Model class representing the configuration for text display on the LED panel.
 class TextConfigModel {
+  static const Color defaultColor = Color(0xFF45B649);
+
   /// The message to be displayed on the LED panel.
   final String message;
 
@@ -23,7 +24,7 @@ class TextConfigModel {
 
   const TextConfigModel({
     this.message = 'HELLO WORLD!',
-    this.color = AppColors.primary,
+    this.color = defaultColor,
     this.fontSize = 0.4,
     this.fontFamily = AppTypography.fontPixelifySans,
     this.glowRadius = 0.13,
@@ -49,9 +50,7 @@ class TextConfigModel {
   factory TextConfigModel.fromJson(Map<String, dynamic> json) {
     return TextConfigModel(
       message: json['message'] as String? ?? 'HELLO WORLD!',
-      color: json['color'] != null
-          ? Color(json['color'] as int)
-          : AppColors.primary,
+      color: json['color'] != null ? Color(json['color'] as int) : defaultColor,
       fontSize: (json['font_size'] as num?)?.toDouble() ?? 0.4,
       fontFamily:
           json['font_family'] as String? ?? AppTypography.fontPixelifySans,

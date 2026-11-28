@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:led_panel/theme/constants/app_colors.dart';
+import 'package:led_panel/theme/palettes/app_status_colors.dart';
 import 'package:led_panel/theme/constants/app_radius.dart';
 import 'package:led_panel/theme/constants/app_spacing.dart';
 import 'package:led_panel/utils/extensions/context_extension.dart';
@@ -12,49 +12,52 @@ class ToastHandler {
 
   static FToast? _fToast;
 
-  static FToast _getFToast() {
+  static BuildContext get _context {
     final context = GlobalContext.globalContext;
 
     if (context == null) {
       throw StateError('The global navigator context is not available.');
     }
 
-    return _fToast ??= FToast()..init(context);
+    return context;
   }
+
+  static AppStatusColors get _status =>
+      _context.theme.extension<AppStatusColors>()!;
 
   static void showSuccess(String message) {
     _show(
       message: message,
-      color: AppColors.success,
+      color: _status.success,
       icon: Icons.check_circle,
-      foregroundColor: AppColors.white,
+      foregroundColor: _status.onSuccess,
     );
   }
 
   static void showWarning(String message) {
     _show(
       message: message,
-      color: AppColors.warning,
+      color: _status.warning,
       icon: Icons.warning,
-      foregroundColor: AppColors.black,
+      foregroundColor: _status.onWarning,
     );
   }
 
   static void showError(String message) {
     _show(
       message: message,
-      color: AppColors.error,
+      color: _context.colors.error,
       icon: Icons.error,
-      foregroundColor: AppColors.white,
+      foregroundColor: _context.colors.onError,
     );
   }
 
   static void showInfo(String message) {
     _show(
       message: message,
-      color: AppColors.info,
+      color: _status.info,
       icon: Icons.info,
-      foregroundColor: AppColors.white,
+      foregroundColor: _status.onInfo,
     );
   }
 
@@ -63,7 +66,7 @@ class ToastHandler {
     required Color color,
     required IconData icon,
     required Color foregroundColor,
-  }) => _getFToast().showToast(
+  }) => (_fToast ??= FToast()..init(_context)).showToast(
     child: Container(
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.lg,

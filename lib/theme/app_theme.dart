@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:led_panel/theme/constants/app_opacity.dart';
 import 'styles/app_button_styles.dart';
+import 'palettes/classic_colors.dart';
 import 'constants/app_colors.dart';
 import 'themes/app_input_theme.dart';
 import 'constants/app_radius.dart';
@@ -14,69 +15,62 @@ import 'constants/app_typography.dart';
 class AppTheme {
   AppTheme._();
 
-  static ThemeData get light => _build(isDark: false);
-  static ThemeData get dark => _build(isDark: true);
+  static ThemeData get light => build(const ClassicColors(), Brightness.light);
+  static ThemeData get dark => build(const ClassicColors(), Brightness.dark);
 
-  static ThemeData _build({required bool isDark}) {
-    final TextTheme textTheme = isDark ? AppTextTheme.dark : AppTextTheme.light;
-    final ColorScheme colorScheme = isDark
-        ? _darkColorScheme
-        : _lightColorScheme;
-    final Color background = isDark
-        ? AppColors.backgroundDark
-        : AppColors.backgroundLight;
-    final Color surface = isDark
-        ? AppColors.surfaceDark
-        : AppColors.surfaceLight;
-    final Color divider = isDark
-        ? AppColors.dividerDark
-        : AppColors.dividerLight;
-    final Color textPrimary = isDark
-        ? AppColors.textPrimaryDark
-        : AppColors.textPrimaryLight;
+  static ThemeData build(AppColors palette, Brightness brightness) {
+    final colors = palette.forBrightness(brightness);
+    final colorScheme = colors.scheme;
+    final textTheme = AppTextTheme.build(colorScheme);
 
     return ThemeData(
       useMaterial3: true,
-      brightness: isDark ? Brightness.dark : Brightness.light,
+      brightness: brightness,
       fontFamily: AppTypography.fontRoboto,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: background,
-      canvasColor: background,
-      dividerColor: divider,
+      extensions: [colors.status],
+      scaffoldBackgroundColor: colors.scaffoldBackground,
+      canvasColor: colors.scaffoldBackground,
+      dividerColor: colorScheme.outlineVariant,
       textTheme: textTheme,
 
       // ---------------------------------------------------------------
       // AppBar
       // ---------------------------------------------------------------
       appBarTheme: AppBarThemeData(
-        backgroundColor: surface,
-        foregroundColor: textPrimary,
+        backgroundColor: colorScheme.surface,
+        foregroundColor: colorScheme.onSurface,
         elevation: AppSizes.elevationNone,
         centerTitle: true,
         toolbarHeight: AppSizes.appBarHeight,
         titleTextStyle: textTheme.titleLarge,
-        iconTheme: IconThemeData(color: textPrimary, size: AppSizes.iconMd),
+        iconTheme: IconThemeData(
+          color: colorScheme.onSurface,
+          size: AppSizes.iconMd,
+        ),
       ),
 
       // ---------------------------------------------------------------
       // Botones
       // ---------------------------------------------------------------
-      elevatedButtonTheme: AppButtonStyles.elevatedButtonTheme,
-      outlinedButtonTheme: AppButtonStyles.outlinedButtonTheme,
-      textButtonTheme: AppButtonStyles.textButtonTheme,
-      floatingActionButtonTheme: AppButtonStyles.floatingActionButtonTheme,
+      elevatedButtonTheme: AppButtonStyles.elevatedButtonTheme(colors),
+      outlinedButtonTheme: AppButtonStyles.outlinedButtonTheme(colors),
+      textButtonTheme: AppButtonStyles.textButtonTheme(colors),
+      floatingActionButtonTheme: AppButtonStyles.floatingActionButtonTheme(
+        colors,
+      ),
 
       // ---------------------------------------------------------------
       // Inputs
       // ---------------------------------------------------------------
-      inputDecorationTheme: isDark ? AppInputTheme.dark : AppInputTheme.light,
-      tabBarTheme: isDark ? AppTabBarTheme.dark : AppTabBarTheme.light,
+      inputDecorationTheme: AppInputTheme.build(colors),
+      tabBarTheme: AppTabBarTheme.build(colorScheme),
 
       // ---------------------------------------------------------------
       // Cards
       // ---------------------------------------------------------------
       cardTheme: CardThemeData(
-        color: surface,
+        color: colorScheme.surface,
         elevation: AppSizes.elevationSm,
         margin: EdgeInsets.zero,
         shape: const RoundedRectangleBorder(
@@ -88,7 +82,7 @@ class AppTheme {
       // Divisores
       // ---------------------------------------------------------------
       dividerTheme: DividerThemeData(
-        color: divider,
+        color: colorScheme.outlineVariant,
         thickness: AppSizes.dividerThickness,
         space: AppSpacing.md,
       ),
@@ -96,15 +90,16 @@ class AppTheme {
       // ---------------------------------------------------------------
       // Íconos
       // ---------------------------------------------------------------
-      iconTheme: IconThemeData(color: textPrimary, size: AppSizes.iconMd),
+      iconTheme: IconThemeData(
+        color: colorScheme.onSurface,
+        size: AppSizes.iconMd,
+      ),
 
       // ---------------------------------------------------------------
       // Chips
       // ---------------------------------------------------------------
       chipTheme: ChipThemeData(
-        backgroundColor: isDark
-            ? AppColors.surfaceVariantDark
-            : AppColors.surfaceVariantLight,
+        backgroundColor: colorScheme.surfaceContainerHighest,
         labelStyle: textTheme.labelMedium!,
         padding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.sm,
@@ -120,13 +115,11 @@ class AppTheme {
       // SnackBar
       // ---------------------------------------------------------------
       snackBarTheme: SnackBarThemeData(
-        backgroundColor: isDark
-            ? AppColors.surfaceVariantDark
-            : AppColors.textPrimaryLight,
-        contentTextStyle: const TextStyle(
+        backgroundColor: colorScheme.inverseSurface,
+        contentTextStyle: TextStyle(
           fontFamily: AppTypography.fontRoboto,
           fontSize: AppTypography.sizeBodyMd,
-          color: AppColors.white,
+          color: colorScheme.onInverseSurface,
         ),
         shape: const RoundedRectangleBorder(
           borderRadius: AppRadius.borderRadiusSm,
@@ -139,14 +132,12 @@ class AppTheme {
       // ---------------------------------------------------------------
       sliderTheme: SliderThemeData(
         activeTrackColor: colorScheme.primary,
-        inactiveTrackColor: isDark
-            ? AppColors.borderDark
-            : AppColors.borderLight,
+        inactiveTrackColor: colorScheme.outline,
         thumbColor: colorScheme.primary,
         overlayColor: colorScheme.primary.withAlpha(AppOpacity.subtle),
         valueIndicatorColor: colorScheme.primary,
         valueIndicatorTextStyle: textTheme.labelMedium?.copyWith(
-          color: AppColors.white,
+          color: colorScheme.onPrimary,
         ),
         trackHeight: AppSizes.sliderTrackHeight,
         thumbShape: const RoundSliderThumbShape(
@@ -161,7 +152,7 @@ class AppTheme {
       // Diálogos
       // ---------------------------------------------------------------
       dialogTheme: DialogThemeData(
-        backgroundColor: surface,
+        backgroundColor: colorScheme.surface,
         shape: const RoundedRectangleBorder(
           borderRadius: AppRadius.borderRadiusLg,
         ),
@@ -170,43 +161,4 @@ class AppTheme {
       ),
     );
   }
-
-  // -----------------------------------------------------------------------
-  // ColorScheme
-  // -----------------------------------------------------------------------
-  static const ColorScheme _lightColorScheme = ColorScheme(
-    brightness: Brightness.light,
-    primary: AppColors.primary,
-    onPrimary: AppColors.onPrimary,
-    primaryContainer: AppColors.primaryLight,
-    onPrimaryContainer: AppColors.textPrimaryLight,
-    secondary: AppColors.secondary,
-    onSecondary: AppColors.onSecondary,
-    secondaryContainer: AppColors.secondaryLight,
-    onSecondaryContainer: AppColors.textPrimaryLight,
-    error: AppColors.error,
-    onError: AppColors.white,
-    surface: AppColors.surfaceLight,
-    onSurface: AppColors.textPrimaryLight,
-    outline: AppColors.borderLight,
-    shadow: AppColors.shadow,
-  );
-
-  static const ColorScheme _darkColorScheme = ColorScheme(
-    brightness: Brightness.dark,
-    primary: AppColors.primaryLight,
-    onPrimary: AppColors.black,
-    primaryContainer: AppColors.primaryDark,
-    onPrimaryContainer: AppColors.textPrimaryDark,
-    secondary: AppColors.secondary,
-    onSecondary: AppColors.onSecondary,
-    secondaryContainer: AppColors.secondaryDark,
-    onSecondaryContainer: AppColors.textPrimaryDark,
-    error: AppColors.error,
-    onError: AppColors.white,
-    surface: AppColors.surfaceDark,
-    onSurface: AppColors.textPrimaryDark,
-    outline: AppColors.borderDark,
-    shadow: AppColors.shadow,
-  );
 }

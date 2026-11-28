@@ -400,6 +400,42 @@ abstract class AppLocalizations {
   /// **'SHARE APP'**
   String get shareApp;
 
+  /// No description provided for @colorPalette.
+  ///
+  /// In en, this message translates to:
+  /// **'Color palette'**
+  String get colorPalette;
+
+  /// No description provided for @paletteClassic.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get paletteClassic;
+
+  /// No description provided for @paletteOcean.
+  ///
+  /// In en, this message translates to:
+  /// **'Ocean'**
+  String get paletteOcean;
+
+  /// No description provided for @paletteNeon.
+  ///
+  /// In en, this message translates to:
+  /// **'Neon'**
+  String get paletteNeon;
+
+  /// No description provided for @paletteSamurai.
+  ///
+  /// In en, this message translates to:
+  /// **'Eastern Samurai'**
+  String get paletteSamurai;
+
+  /// No description provided for @paletteAleax.
+  ///
+  /// In en, this message translates to:
+  /// **'Aleax'**
+  String get paletteAleax;
+
   /// No description provided for @theme.
   ///
   /// In en, this message translates to:

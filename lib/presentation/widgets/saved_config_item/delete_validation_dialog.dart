@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:led_panel/utils/extensions/context_extension.dart';
-import 'package:led_panel/theme/constants/app_colors.dart';
 
 /// Displays a dialog for confirming deletion of a saved configuration.
 class DeleteValidationDialog extends StatelessWidget {
@@ -30,7 +29,7 @@ class DeleteValidationDialog extends StatelessWidget {
         // Delete ----------------------------------------------
         ElevatedButton(
           onPressed: () => Navigator.pop(context, true),
-          style: ElevatedButton.styleFrom(backgroundColor: AppColors.error),
+          style: ElevatedButton.styleFrom(backgroundColor: context.colors.error),
           child: Text(context.locale.delete),
         ),
       ],

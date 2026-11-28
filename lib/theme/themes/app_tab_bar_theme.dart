@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../constants/app_colors.dart';
 import '../constants/app_radius.dart';
 import '../constants/app_typography.dart';
 
@@ -7,31 +6,15 @@ import '../constants/app_typography.dart';
 class AppTabBarTheme {
   AppTabBarTheme._();
 
-  static final TabBarThemeData light = _build(
-    indicatorColor: AppColors.primary,
-    labelColor: AppColors.onPrimary,
-    unselectedLabelColor: AppColors.textPrimaryLight,
-  );
-
-  static final TabBarThemeData dark = _build(
-    indicatorColor: AppColors.primaryLight,
-    labelColor: AppColors.black,
-    unselectedLabelColor: AppColors.textPrimaryDark,
-  );
-
-  static TabBarThemeData _build({
-    required Color indicatorColor,
-    required Color labelColor,
-    required Color unselectedLabelColor,
-  }) {
+  static TabBarThemeData build(ColorScheme scheme) {
     return TabBarThemeData(
       indicator: BoxDecoration(
-        color: indicatorColor,
+        color: scheme.primary,
         borderRadius: AppRadius.borderRadiusLg,
       ),
       dividerColor: Colors.transparent,
-      labelColor: labelColor,
-      unselectedLabelColor: unselectedLabelColor,
+      labelColor: scheme.onPrimary,
+      unselectedLabelColor: scheme.onSurface,
       labelStyle: TextStyle(
         fontFamily: AppTypography.fontRoboto,
         fontSize: AppTypography.sizeBodyMd,

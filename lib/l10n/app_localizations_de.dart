@@ -157,6 +157,24 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shareApp => 'APP TEILEN';
 
   @override
+  String get colorPalette => 'Farbpalette';
+
+  @override
+  String get paletteClassic => 'Klassisch';
+
+  @override
+  String get paletteOcean => 'Ozean';
+
+  @override
+  String get paletteNeon => 'Neon';
+
+  @override
+  String get paletteSamurai => 'Östlicher Samurai';
+
+  @override
+  String get paletteAleax => 'Aleax';
+
+  @override
   String get theme => 'DESIGN';
 
   @override

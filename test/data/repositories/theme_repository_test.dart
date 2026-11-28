@@ -1,3 +1,4 @@
+import 'package:led_panel/theme/palettes/app_palette_enum.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/material.dart';
@@ -12,4 +13,12 @@ void main() {
       expect(await SharedPrefsThemeRepository().getThemeMode(), value);
     });
   }
+
+  test('missing and retired palettes default to classic', () async {
+    final repo = SharedPrefsThemeRepository();
+    expect(await repo.getPalette(), AppPaletteEnum.classic);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('theme_palette', 'retired');
+    expect(await repo.getPalette(), AppPaletteEnum.classic);
+  });
 }

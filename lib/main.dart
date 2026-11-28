@@ -56,8 +56,14 @@ class _LedPanelAppState extends State<LedPanelApp> {
                   GlobalWidgetsLocalizations.delegate,
                   GlobalCupertinoLocalizations.delegate,
                 ],
-                theme: AppTheme.light,
-                darkTheme: AppTheme.dark,
+                theme: AppTheme.build(
+                  themeState.palette.colors,
+                  Brightness.light,
+                ),
+                darkTheme: AppTheme.build(
+                  themeState.palette.colors,
+                  Brightness.dark,
+                ),
                 themeMode: themeState.themeMode,
                 navigatorKey: GlobalContext.navigatorKey,
                 debugShowCheckedModeBanner: kDebugMode,

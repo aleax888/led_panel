@@ -1,3 +1,4 @@
+import 'package:led_panel/presentation/widgets/option_selector/palette_selector/palette_selection_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:led_panel/bloc/theme/theme_cubit.dart';
@@ -26,8 +27,8 @@ class SideMenu extends StatelessWidget {
       child: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.sm),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+          child: ListView(
+            padding: EdgeInsets.zero,
             children: [
               /// Header ----------------------------------------------
               Padding(
@@ -64,14 +65,22 @@ class SideMenu extends StatelessWidget {
                 ),
               ),
 
+              // Color Palette ----------------------------------------------
+              SideMenuOption(
+                icon: Icons.palette_outlined,
+                label: context.locale.colorPalette,
+                onTap: () => PaletteSelectionDialog.show(context),
+              ),
+
               // Theme Switch ----------------------------------------------
               SideMenuSwitchOption(
                 value: context.theme.brightness == Brightness.dark,
                 icon: context.theme.brightness == Brightness.dark
                     ? Icons.dark_mode_outlined
                     : Icons.light_mode_outlined,
-                onChanged: (bool value) =>
-                    context.read<ThemeCubit>().switchThemeMode(),
+                onChanged: (bool value) => context
+                    .read<ThemeCubit>()
+                    .setThemeMode(value ? ThemeMode.dark : ThemeMode.light),
               ),
             ],
           ),
