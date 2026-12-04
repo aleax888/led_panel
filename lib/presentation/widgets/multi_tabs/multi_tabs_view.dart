@@ -1,4 +1,5 @@
 import 'package:led_panel/presentation/widgets/layout/app_page_body.dart';
+import 'package:led_panel/presentation/widgets/layout/app_fading_scroll.dart';
 import 'package:flutter/material.dart';
 
 import 'package:led_panel/presentation/widgets/multi_tabs/multi_tabs_bar.dart';
@@ -86,9 +87,12 @@ class _MultiTabsViewState extends State<MultiTabsView>
         Expanded(
           child: Padding(
             padding: widget.viewportPadding,
-            child: TabBarView(
-              controller: _controller,
-              children: widget.tabViews,
+            child: AppFadingScroll.builder(
+              axis: Axis.vertical,
+              scrollableBuilder: (context, _) => TabBarView(
+                controller: _controller,
+                children: widget.tabViews,
+              ),
             ),
           ),
         ),

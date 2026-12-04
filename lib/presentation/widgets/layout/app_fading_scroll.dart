@@ -106,6 +106,9 @@ class _AppFadingScrollState extends State<AppFadingScroll> {
   }
 
   bool _onMetricsChanged(ScrollMetricsNotification notification) {
+    if (notification.metrics.axis == widget.axis) {
+      _updateEdgesFromMetrics(notification.metrics);
+    }
     if (notification.depth == 0 && !_metricsUpdatePending) {
       _metricsUpdatePending = true;
       // Metrics arrive during layout; rebuild the mask after that frame.
@@ -118,6 +121,25 @@ class _AppFadingScrollState extends State<AppFadingScroll> {
     return false;
   }
 
+  bool _onScroll(ScrollNotification notification) {
+    if (notification.metrics.axis == widget.axis) {
+      _updateEdgesFromMetrics(notification.metrics);
+    }
+    return false;
+  }
+
+  void _updateEdgesFromMetrics(ScrollMetrics metrics) {
+    final before = metrics.extentBefore;
+    final after = metrics.extentAfter;
+    final direction = metrics.axisDirection;
+    if (_before == before && _after == after && _direction == direction) return;
+    setState(() {
+      _before = before;
+      _after = after;
+      _direction = direction;
+    });
+  }
+
   @override
   void dispose() {
     _controller.dispose();
@@ -128,7 +150,9 @@ class _AppFadingScrollState extends State<AppFadingScroll> {
   Widget build(BuildContext context) {
     return NotificationListener<ScrollMetricsNotification>(
       onNotification: _onMetricsChanged,
-      child: ShaderMask(
+      child: NotificationListener<ScrollNotification>(
+        onNotification: _onScroll,
+        child: ShaderMask(
         blendMode: BlendMode.dstIn,
         shaderCallback: (bounds) {
           final horizontal = widget.axis == Axis.horizontal;
@@ -176,6 +200,7 @@ class _AppFadingScrollState extends State<AppFadingScroll> {
                       ],
                     ),
             ),
+        ),
       ),
     );
   }
