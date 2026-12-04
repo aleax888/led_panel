@@ -50,6 +50,7 @@ class _ConfigPageState extends State<ConfigPage>
     super.initState();
     final LedPanelBloc ledPanelBloc = context.read<LedPanelBloc>();
     ledPanelBloc.add(LedPanelConfigSelected(widget.initialConfig));
+    _messageFocusNode.addListener(() => setState(() {}));
   }
 
   @override
@@ -114,7 +115,9 @@ class _ConfigPageState extends State<ConfigPage>
                         key: _ledPanelKey,
                         child: LedPanel(
                           panelWidth: fixedDimensions.width,
-                          panelHeight: fixedDimensions.height,
+                          panelHeight:
+                              fixedDimensions.height /
+                              (_messageFocusNode.hasFocus ? 2 : 1),
                           borderRadius: AppRadius.borderRadiusLg,
                           config: state.config,
                         ),
