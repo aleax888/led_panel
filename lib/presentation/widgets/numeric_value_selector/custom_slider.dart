@@ -79,8 +79,8 @@ class CustomSlider<T extends num> extends StatelessWidget {
                     LinearProgressIndicator(
                       value: fraction,
                       minHeight: AppSizes.sliderTrackHeight,
-                      color: colors.primary,
-                      backgroundColor: colors.surfaceContainerHighest,
+                      color: colors.tertiary,
+                      backgroundColor: colors.outlineVariant,
                     ),
 
                     // Stop markers ----------------------------------------------
@@ -106,7 +106,7 @@ class CustomSlider<T extends num> extends StatelessWidget {
                           AppSizes.sliderThumbRadius,
                       child: CircleAvatar(
                         radius: AppSizes.sliderThumbRadius,
-                        backgroundColor: colors.primary,
+                        backgroundColor: colors.tertiary,
                       ),
                     ),
                   ],

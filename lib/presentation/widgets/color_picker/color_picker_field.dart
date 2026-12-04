@@ -92,7 +92,6 @@ class _ColorPickerFieldState extends State<ColorPickerField> {
                 radius: AppRadius.borderRadiusLg,
                 indent: AppSpacing.sm,
                 endIndent: AppSpacing.sm,
-                color: context.colors.onSurfaceVariant,
               ),
             ),
 
@@ -107,8 +106,10 @@ class _ColorPickerFieldState extends State<ColorPickerField> {
                 spacing: AppSpacing.sm,
                 items: [
                   ..._colorOptions.map(
-                    (e) =>
-                        ColorOption(color: e.withAlpha(widget.alpha ?? 255), onTap: () => _onColorChanged(e)),
+                    (e) => ColorOption(
+                      color: e.withAlpha(widget.alpha ?? 255),
+                      onTap: () => _onColorChanged(e),
+                    ),
                   ),
                 ],
               ),

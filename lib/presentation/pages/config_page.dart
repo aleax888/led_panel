@@ -91,12 +91,7 @@ class _ConfigPageState extends State<ConfigPage>
         ],
       ),
       child: Scaffold(
-        appBar: AppBar(
-          title: Text(
-            context.locale.customization,
-            style: context.textTheme.labelLarge,
-          ),
-        ),
+        appBar: AppBar(title: Text(context.locale.customization)),
         body: AppPageBody(
           child: Column(
             spacing: AppSpacing.md,

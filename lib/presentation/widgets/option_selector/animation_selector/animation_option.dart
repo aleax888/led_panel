@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../option_surface.dart';
 import 'package:led_panel/theme/constants/app_spacing.dart';
 import 'package:led_panel/utils/extensions/localization_extensions.dart';
 import 'package:led_panel/data/enums/animation_type_enum.dart';
@@ -21,35 +22,12 @@ class AnimationOption extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      selected: selected,
+    return OptionSurface(
       label: animationType.localizedLabel(context.locale),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(AppSizes.avatarLg),
-        child: Container(
-          width: AppSizes.avatarLg,
-          height: AppSizes.avatarLg,
-          padding: AppSpacing.listItemPadding,
-          decoration: BoxDecoration(
-            color: context.colors.surface,
-            shape: .circle,
-            border: Border.all(
-              color: selected ? context.colors.primary : context.colors.outline,
-              width: selected
-                  ? AppSizes.borderWidthThick
-                  : AppSizes.borderWidthThin,
-            ),
-          ),
-          clipBehavior: .antiAlias,
-          child: Icon(
-            animationType.icon,
-            size: AppSizes.iconMd,
-            color: selected ? context.colors.primary : context.colors.onSurface,
-          ),
-        ),
-      ),
+      selected: selected,
+      onTap: onTap,
+      padding: AppSpacing.listItemPadding,
+      child: Icon(animationType.icon, size: AppSizes.iconMd),
     );
   }
 }

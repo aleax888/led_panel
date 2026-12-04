@@ -28,10 +28,7 @@ class LocaleSelectionDialog extends StatelessWidget {
         // Cancel ----------------------------------------------
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: Text(
-            context.locale.cancel,
-            style: context.textTheme.labelLarge,
-          ),
+          child: Text(context.locale.cancel),
         ),
 
         // Done button ----------------------------------------------

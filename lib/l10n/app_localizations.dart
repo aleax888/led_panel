@@ -403,7 +403,7 @@ abstract class AppLocalizations {
   /// No description provided for @colorPalette.
   ///
   /// In en, this message translates to:
-  /// **'Color palette'**
+  /// **'COLOR PALETTE'**
   String get colorPalette;
 
   /// No description provided for @paletteClassic.
@@ -435,6 +435,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Aleax'**
   String get paletteAleax;
+
+  /// No description provided for @paletteMichi.
+  ///
+  /// In en, this message translates to:
+  /// **'Michi'**
+  String get paletteMichi;
 
   /// No description provided for @theme.
   ///

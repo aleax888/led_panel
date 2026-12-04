@@ -7,6 +7,7 @@ import 'package:led_panel/l10n/app_localizations.dart';
 import 'package:led_panel/presentation/widgets/option_selector/palette_selector/palette_selection_dialog.dart';
 import 'package:led_panel/theme/app_theme.dart';
 import 'package:led_panel/theme/palettes/app_palette_enum.dart';
+import 'package:led_panel/utils/extensions/localization_extensions.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -48,24 +49,27 @@ void main() {
       expect(theme.brightness, scheme.brightness);
       expect(
         theme.elevatedButtonTheme.style!.backgroundColor!.resolve({}),
-        scheme.primary,
+        scheme.primaryContainer,
       );
       expect(
         theme.inputDecorationTheme.focusedBorder!.borderSide.color,
-        scheme.primary,
+        scheme.outline,
       );
     }
 
     final prefs = await SharedPreferences.getInstance();
-    for (final (label, palette) in [
-      ('Ocean', AppPaletteEnum.ocean),
-      ('Neon', AppPaletteEnum.neon),
-      ('Eastern Samurai', AppPaletteEnum.samurai),
-      ('Aleax', AppPaletteEnum.aleax),
-    ]) {
+    final locale = AppLocalizations.of(
+      tester.element(find.byType(ElevatedButton)),
+    )!;
+    for (final palette in AppPaletteEnum.values) {
       await tester.tap(find.text('Color palette'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text(label));
+      final row = find.widgetWithText(ListTile, palette.localizedLabel(locale));
+      final swatches = tester.widgetList<ColoredBox>(
+        find.descendant(of: row, matching: find.byType(ColoredBox)),
+      );
+      expect(swatches.map((swatch) => swatch.color), palette.colors.swatches);
+      await tester.tap(row);
       await tester.pumpAndSettle();
       for (final brightness in Brightness.values) {
         tester.platformDispatcher.platformBrightnessTestValue = brightness;

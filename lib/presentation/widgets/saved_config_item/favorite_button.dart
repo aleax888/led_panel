@@ -64,7 +64,7 @@ class _FavoriteButtonState extends State<FavoriteButton>
             : context.locale.addToFavorites,
         onPressed: _handleTap,
         icon: widget.isFavorite
-            ? Icon(Icons.star_rate_rounded, color: Colors.amber)
+            ? Icon(Icons.star_rate_rounded, color: context.colors.tertiary)
             : Icon(Icons.star_border_rounded),
       ),
     );

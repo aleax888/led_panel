@@ -9,12 +9,12 @@ class AppTabBarTheme {
   static TabBarThemeData build(ColorScheme scheme) {
     return TabBarThemeData(
       indicator: BoxDecoration(
-        color: scheme.primary,
+        color: scheme.tertiaryContainer,
         borderRadius: AppRadius.borderRadiusLg,
       ),
       dividerColor: Colors.transparent,
-      labelColor: scheme.onPrimary,
-      unselectedLabelColor: scheme.onSurface,
+      labelColor: scheme.onTertiaryContainer,
+      unselectedLabelColor: scheme.secondary,
       labelStyle: TextStyle(
         fontFamily: AppTypography.fontRoboto,
         fontSize: AppTypography.sizeBodyMd,

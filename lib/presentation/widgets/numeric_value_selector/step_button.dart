@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:led_panel/utils/extensions/context_extension.dart';
-import 'package:led_panel/theme/constants/app_opacity.dart';
 import 'package:led_panel/theme/constants/app_radius.dart';
 import 'package:led_panel/theme/constants/app_spacing.dart';
 
@@ -19,12 +18,12 @@ class _StepButtonState extends State<StepButton> {
   bool get isEnabled => widget.onPressed != null;
 
   Color get backgroundColor => isEnabled
-      ? context.colors.primary
-      : context.colors.primary.withAlpha(AppOpacity.disabled);
+      ? context.colors.secondaryContainer
+      : context.colors.surfaceContainerHighest;
 
   Color get foregroundColor => isEnabled
-      ? context.colors.onPrimary
-      : context.colors.onPrimary.withAlpha(AppOpacity.disabled);
+      ? context.colors.onSecondaryContainer
+      : context.colors.onSurfaceVariant;
 
   @override
   Widget build(BuildContext context) {

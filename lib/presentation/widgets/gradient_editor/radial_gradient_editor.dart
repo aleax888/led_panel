@@ -4,6 +4,7 @@ import 'package:led_panel/data/models/led_panel/background_configs/radial_gradie
 import 'package:led_panel/presentation/widgets/gradient_editor/gradient_editor.dart';
 import 'package:led_panel/presentation/widgets/gradient_editor/gradient_stop.dart';
 import 'package:led_panel/presentation/widgets/input_label.dart';
+import 'package:led_panel/presentation/widgets/fields/alignment_marker.dart';
 import 'package:led_panel/presentation/widgets/numeric_value_selector/numeric_value_selector.dart';
 import 'package:led_panel/theme/constants/app_radius.dart';
 import 'package:led_panel/theme/constants/app_sizes.dart';
@@ -111,8 +112,8 @@ class _CenterPicker extends StatelessWidget {
                       borderRadius: AppRadius.borderRadiusLg,
                       border: Border.all(
                         color: Focus.of(context).hasFocus
-                            ? context.colors.primary
-                            : context.colors.outline,
+                            ? context.colors.outline
+                            : context.colors.outlineVariant,
                         width: AppSizes.borderWidthThick,
                       ),
                     ),
@@ -121,14 +122,7 @@ class _CenterPicker extends StatelessWidget {
                         Positioned(
                           left: point.dx - AppSizes.iconMd / 2,
                           top: point.dy - AppSizes.iconMd / 2,
-                          child: const Icon(
-                            Icons.my_location,
-                            size: AppSizes.iconMd,
-                            color: Colors.white,
-                            shadows: [
-                              Shadow(color: Colors.black, blurRadius: 3),
-                            ],
-                          ),
+                          child: const AlignmentMarker(),
                         ),
                       ],
                     ),

@@ -69,8 +69,8 @@ class _GradientStopFieldState extends State<GradientStopField> {
                     color: widget.stop.color,
                     border: Border.all(
                       color: _isFocused
-                          ? context.colors.primary
-                          : context.colors.outline,
+                          ? context.colors.outline
+                          : context.colors.outlineVariant,
                       width: _isFocused
                           ? AppSizes.borderWidthThick
                           : AppSizes.borderWidthThin,
@@ -91,7 +91,7 @@ class _GradientStopFieldState extends State<GradientStopField> {
           height: GradientEditorMetrics.labelHeight,
           child: DecoratedBox(
             decoration: BoxDecoration(
-              color: context.colors.surface,
+              color: context.colors.surfaceContainerLow,
               border: Border.all(color: context.colors.outlineVariant),
               borderRadius: AppRadius.borderRadiusSm,
             ),

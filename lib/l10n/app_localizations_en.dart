@@ -157,7 +157,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareApp => 'SHARE APP';
 
   @override
-  String get colorPalette => 'Color palette';
+  String get colorPalette => 'COLOR PALETTE';
 
   @override
   String get paletteClassic => 'Classic';
@@ -173,6 +173,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paletteAleax => 'Aleax';
+
+  @override
+  String get paletteMichi => 'Michi';
 
   @override
   String get theme => 'THEME';

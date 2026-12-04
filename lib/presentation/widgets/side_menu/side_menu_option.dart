@@ -19,12 +19,8 @@ class SideMenuOption extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ColorScheme colorScheme = Theme.of(context).colorScheme;
-
     return ListTile(
       onTap: onTap,
-      selectedTileColor: colorScheme.primaryContainer,
-      selectedColor: colorScheme.onPrimaryContainer,
       shape: const RoundedRectangleBorder(
         borderRadius: AppRadius.borderRadiusMd,
       ),

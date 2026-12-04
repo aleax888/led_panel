@@ -34,7 +34,7 @@ class _DisplayPageState extends State<DisplayPage> {
             if (!didPop && !_isDisplayLocked) _handleBack();
           },
           child: Scaffold(
-            backgroundColor: Colors.black,
+            backgroundColor: _isDisplayLoading ? null : Colors.black,
             body: _isDisplayLoading
                 ? Center(child: CircularProgressIndicator())
                 : Stack(

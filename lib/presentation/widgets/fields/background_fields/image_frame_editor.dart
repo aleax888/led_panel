@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:led_panel/data/models/led_panel/background_configs/image_config_model.dart';
 import 'package:led_panel/presentation/widgets/input_label.dart';
+import 'package:led_panel/presentation/widgets/fields/alignment_marker.dart';
+import 'package:led_panel/theme/constants/app_sizes.dart';
 import 'package:led_panel/presentation/widgets/led_panel/backgrounds/image_background.dart';
 import 'package:led_panel/presentation/widgets/numeric_value_selector/numeric_value_selector.dart';
 import 'package:led_panel/theme/constants/app_spacing.dart';
@@ -53,14 +55,9 @@ class ImageFrameEditor extends StatelessWidget {
                     children: [
                       ImageBackground(config: config),
                       Positioned(
-                        left: point.dx - 12,
-                        top: point.dy - 12,
-                        child: const Icon(
-                          Icons.my_location,
-                          size: 24,
-                          color: Colors.white,
-                          shadows: [Shadow(color: Colors.black, blurRadius: 4)],
-                        ),
+                        left: point.dx - AppSizes.iconMd / 2,
+                        top: point.dy - AppSizes.iconMd / 2,
+                        child: const AlignmentMarker(),
                       ),
                     ],
                   ),

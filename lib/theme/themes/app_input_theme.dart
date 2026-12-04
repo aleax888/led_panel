@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../constants/app_colors.dart';
+import '../palettes/app_colors.dart';
 import '../constants/app_radius.dart';
 import '../constants/app_sizes.dart';
 import '../constants/app_spacing.dart';
@@ -26,7 +26,7 @@ class AppInputTheme {
       enabledBorder: baseBorder,
       focusedBorder: baseBorder.copyWith(
         borderSide: BorderSide(
-          color: colors.scheme.primary,
+          color: colors.scheme.outline,
           width: AppSizes.borderWidthThick,
         ),
       ),

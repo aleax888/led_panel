@@ -20,16 +20,16 @@ class DeleteValidationDialog extends StatelessWidget {
         // Cancel ----------------------------------------------
         TextButton(
           onPressed: () => Navigator.pop(context, false),
-          child: Text(
-            context.locale.cancel,
-            style: context.textTheme.labelLarge,
-          ),
+          child: Text(context.locale.cancel),
         ),
 
         // Delete ----------------------------------------------
         ElevatedButton(
           onPressed: () => Navigator.pop(context, true),
-          style: ElevatedButton.styleFrom(backgroundColor: context.colors.error),
+          style: ElevatedButton.styleFrom(
+            backgroundColor: context.colors.error,
+            foregroundColor: context.colors.onError,
+          ),
           child: Text(context.locale.delete),
         ),
       ],

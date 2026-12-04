@@ -22,9 +22,9 @@ class MultiTabsBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: context.colors.surface,
+        color: context.colors.surfaceContainerHigh,
         border: Border.all(
-          color: context.colors.outline,
+          color: context.colors.outlineVariant,
           width: AppSizes.borderWidthThin,
         ),
         borderRadius: AppRadius.borderRadiusLg,

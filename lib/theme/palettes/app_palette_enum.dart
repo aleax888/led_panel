@@ -1,5 +1,6 @@
-import '../constants/app_colors.dart';
+import 'app_colors.dart';
 import 'aleax_colors.dart';
+import 'michi_colors.dart';
 import 'classic_colors.dart';
 import 'neon_colors.dart';
 import 'ocean_colors.dart';
@@ -10,7 +11,8 @@ enum AppPaletteEnum {
   ocean('ocean', OceanColors()),
   neon('neon', NeonColors()),
   samurai('samurai', SamuraiColors()),
-  aleax('aleax', AleaxColors());
+  aleax('aleax', AleaxColors()),
+  michi('michi', MichiColors());
 
   const AppPaletteEnum(this.id, this.colors);
 

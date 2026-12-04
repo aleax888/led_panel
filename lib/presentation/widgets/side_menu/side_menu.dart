@@ -38,7 +38,9 @@ class SideMenu extends StatelessWidget {
                   children: [
                     Text(
                       context.locale.appName,
-                      style: context.textTheme.displayLarge,
+                      style: context.textTheme.displayLarge?.copyWith(
+                        color: context.colors.secondary,
+                      ),
                     ),
                     AppVersion(),
                   ],

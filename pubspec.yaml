@@ -15,6 +15,7 @@ dependencies:
   cupertino_icons: ^1.0.8
 
   flutter_bloc: ^9.1.1
+  material_color_utilities: ^0.13.0
   bloc: ^9.2.1
   intl: ^0.20.3
   meta: ^1.19.0

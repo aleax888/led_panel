@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:led_panel/theme/constants/app_durations.dart';
 import 'package:led_panel/theme/constants/app_sizes.dart';
 import 'package:led_panel/theme/constants/app_spacing.dart';
+import 'package:led_panel/utils/extensions/context_extension.dart';
 
 import 'draggable_bubble_layout.dart';
 
@@ -76,8 +77,9 @@ class _OrbitalBubbleState extends State<OrbitalBubble> {
             p.dx <= bounds.right &&
             p.dy >= bounds.top &&
             p.dy <= bounds.bottom,
-      ))
+      )) {
         return centers;
+      }
     }
     return null;
   }
@@ -123,6 +125,8 @@ class _OrbitalBubbleState extends State<OrbitalBubble> {
                           opacity: progress,
                           child: FloatingActionButton.small(
                             heroTag: null,
+                            backgroundColor: context.colors.secondaryContainer,
+                            foregroundColor: context.colors.onSecondaryContainer,
                             shape: const CircleBorder(),
                             tooltip: widget.moons[i].tooltip,
                             onPressed: () => _select(widget.moons[i]),

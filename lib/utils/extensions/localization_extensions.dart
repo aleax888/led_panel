@@ -5,6 +5,18 @@ import 'package:led_panel/data/enums/dot_shape_enum.dart';
 import 'package:led_panel/data/enums/locale_enum.dart';
 import 'package:led_panel/data/enums/marquee_direction_enum.dart';
 import 'package:led_panel/l10n/app_localizations.dart';
+import 'package:led_panel/theme/palettes/app_palette_enum.dart';
+
+extension AppPaletteLocalization on AppPaletteEnum {
+  String localizedLabel(AppLocalizations l10n) => switch (this) {
+    AppPaletteEnum.classic => l10n.paletteClassic,
+    AppPaletteEnum.ocean => l10n.paletteOcean,
+    AppPaletteEnum.neon => l10n.paletteNeon,
+    AppPaletteEnum.samurai => l10n.paletteSamurai,
+    AppPaletteEnum.aleax => l10n.paletteAleax,
+    AppPaletteEnum.michi => l10n.paletteMichi,
+  };
+}
 
 extension AnimationTypeLocalization on AnimationTypeEnum {
   String localizedLabel(AppLocalizations l10n) => switch (this) {

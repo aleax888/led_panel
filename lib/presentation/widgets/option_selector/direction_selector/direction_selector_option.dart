@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:led_panel/utils/extensions/context_extension.dart';
+import '../option_surface.dart';
 import 'package:led_panel/theme/constants/app_radius.dart';
 import 'package:led_panel/theme/constants/app_sizes.dart';
 import 'package:led_panel/theme/constants/app_spacing.dart';
@@ -21,54 +21,25 @@ class DirectionSelectorOption extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      selected: selected,
+    return OptionSurface(
       label: label,
-      child: InkWell(
-        onTap: onTap,
+      selected: selected,
+      onTap: onTap,
+      shape: const RoundedRectangleBorder(
         borderRadius: AppRadius.borderRadiusLg,
-        child: Container(
-          height: AppSizes.avatarLg,
-          decoration: BoxDecoration(
-            color: context.colors.surface,
-            borderRadius: AppRadius.borderRadiusLg,
-            border: Border.all(
-              color: selected ? context.colors.primary : context.colors.outline,
-              width: selected
-                  ? AppSizes.borderWidthThick
-                  : AppSizes.borderWidthThin,
-            ),
-          ),
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.md,
-            vertical: AppSpacing.sm,
-          ),
-          child: Row(
-            mainAxisAlignment: .center,
-            spacing: AppSpacing.sm,
-            children: [
-              // Option icon ----------------------------------------------
-              Icon(
-                icon,
-                size: AppSizes.iconMd,
-                color: selected
-                    ? context.colors.primary
-                    : context.colors.onSurface,
-              ),
-
-              // Option label ----------------------------------------------
-              Text(
-                label,
-                style: context.textTheme.labelLarge?.copyWith(
-                  color: selected
-                      ? context.colors.primary
-                      : context.colors.onSurface,
-                ),
-              ),
-            ],
-          ),
-        ),
+      ),
+      width: null,
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.md,
+        vertical: AppSpacing.sm,
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        spacing: AppSpacing.sm,
+        children: [
+          Icon(icon, size: AppSizes.iconMd),
+          Text(label),
+        ],
       ),
     );
   }

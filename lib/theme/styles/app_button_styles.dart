@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../constants/app_colors.dart';
+import '../palettes/app_colors.dart';
 import '../constants/app_radius.dart';
 import '../constants/app_sizes.dart';
 import '../constants/app_spacing.dart';
@@ -20,8 +20,8 @@ class AppButtonStyles {
   static ElevatedButtonThemeData elevatedButtonTheme(AppColorVariant colors) {
     return ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        backgroundColor: colors.scheme.primary,
-        foregroundColor: colors.scheme.onPrimary,
+        backgroundColor: colors.scheme.primaryContainer,
+        foregroundColor: colors.scheme.onPrimaryContainer,
         disabledBackgroundColor: colors.disabledBackground,
         disabledForegroundColor: colors.disabledForeground,
         minimumSize: const Size(
@@ -42,7 +42,7 @@ class AppButtonStyles {
   static OutlinedButtonThemeData outlinedButtonTheme(AppColorVariant colors) {
     return OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-        foregroundColor: colors.scheme.primary,
+        foregroundColor: colors.scheme.secondary,
         disabledForegroundColor: colors.disabledForeground,
         minimumSize: const Size(
           AppSizes.buttonMinWidth,
@@ -50,7 +50,7 @@ class AppButtonStyles {
         ),
         padding: AppSpacing.buttonPadding,
         side: BorderSide(
-          color: colors.scheme.primary,
+          color: colors.scheme.outline,
           width: AppSizes.borderWidthMedium,
         ),
         shape: const RoundedRectangleBorder(
@@ -85,8 +85,8 @@ class AppButtonStyles {
     AppColorVariant colors,
   ) {
     return FloatingActionButtonThemeData(
-      backgroundColor: colors.scheme.primary,
-      foregroundColor: colors.scheme.onPrimary,
+      backgroundColor: colors.scheme.primaryContainer,
+      foregroundColor: colors.scheme.onPrimaryContainer,
       elevation: AppSizes.elevationMd,
       shape: const RoundedRectangleBorder(
         borderRadius: AppRadius.borderRadiusLg,

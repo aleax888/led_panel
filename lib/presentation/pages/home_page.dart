@@ -38,12 +38,7 @@ class _HomePageState extends State<HomePage> {
       builder: (context, state) {
         return Scaffold(
           drawer: SideMenu(),
-          appBar: AppBar(
-            title: Text(
-              context.locale.home,
-              style: context.textTheme.labelLarge,
-            ),
-          ),
+          appBar: AppBar(title: Text(context.locale.home)),
           body: AppPageBody(
             child: state.isLoading
                 ? Center(child: CircularProgressIndicator())
@@ -67,7 +62,8 @@ class _HomePageState extends State<HomePage> {
                                     context.locale.newConfig,
                                     style: context.textTheme.headlineLarge
                                         ?.copyWith(
-                                          color: context.colors.onPrimary,
+                                          color:
+                                              context.colors.onPrimaryContainer,
                                         ),
                                   ),
                                 ),
@@ -79,8 +75,8 @@ class _HomePageState extends State<HomePage> {
                               flex: 1,
                               child: SizedBox(
                                 height: AppSizes.buttonHeightXl,
-                                child: ElevatedButton(
-                                  style: ElevatedButton.styleFrom(
+                                child: OutlinedButton(
+                                  style: OutlinedButton.styleFrom(
                                     padding: EdgeInsets.zero,
                                   ),
                                   onPressed: _importConfig,
@@ -90,7 +86,6 @@ class _HomePageState extends State<HomePage> {
                                         .textTheme
                                         .headlineLarge
                                         ?.fontSize,
-                                    color: context.colors.onPrimary,
                                   ),
                                 ),
                               ),
@@ -195,21 +190,13 @@ class _ImportConfigDialog extends StatelessWidget {
         // Cancel ----------------------------------------------
         TextButton(
           onPressed: () => Navigator.pop(context, null),
-          child: Text(
-            context.locale.cancel,
-            style: context.textTheme.labelLarge,
-          ),
+          child: Text(context.locale.cancel),
         ),
 
         // Import ----------------------------------------------
         ElevatedButton(
           onPressed: () => Navigator.pop(context, controller.text),
-          child: Text(
-            context.locale.done,
-            style: context.textTheme.labelLarge?.copyWith(
-              color: context.colors.onPrimary,
-            ),
-          ),
+          child: Text(context.locale.done),
         ),
       ],
     );

@@ -175,6 +175,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get paletteAleax => 'Aleax';
 
   @override
+  String get paletteMichi => 'Michi';
+
+  @override
   String get theme => 'TEMA';
 
   @override

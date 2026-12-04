@@ -131,21 +131,13 @@ class _GetUrlDialog extends StatelessWidget {
         // Cancel ----------------------------------------------
         TextButton(
           onPressed: () => Navigator.pop(context, null),
-          child: Text(
-            context.locale.cancel,
-            style: context.textTheme.labelLarge,
-          ),
+          child: Text(context.locale.cancel),
         ),
 
         // Done ----------------------------------------------
         ElevatedButton(
           onPressed: () => Navigator.pop(context, controller.text),
-          child: Text(
-            context.locale.done,
-            style: context.textTheme.labelLarge?.copyWith(
-              color: context.colors.onPrimary,
-            ),
-          ),
+          child: Text(context.locale.done),
         ),
       ],
     );

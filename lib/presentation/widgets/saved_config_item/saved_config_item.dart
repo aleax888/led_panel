@@ -35,9 +35,9 @@ class _SavedConfigItemState extends State<SavedConfigItem> {
     return Container(
       padding: AppSpacing.cardPadding.copyWith(bottom: 0.0),
       decoration: BoxDecoration(
-        color: context.colors.surface,
+        color: context.colors.surfaceContainerLow,
         border: Border.all(
-          color: context.colors.outline,
+          color: context.colors.outlineVariant,
           width: AppSizes.borderWidthThin,
         ),
         borderRadius: AppRadius.borderRadiusLg,
@@ -86,6 +86,7 @@ class _SavedConfigItemState extends State<SavedConfigItem> {
                   // Edit ----------------------------------------------
                   IconButton(
                     onPressed: _onEdit,
+                    color: context.colors.secondary,
                     icon: Icon(Icons.edit_outlined),
                   ),
 
@@ -95,7 +96,6 @@ class _SavedConfigItemState extends State<SavedConfigItem> {
                       radius: AppRadius.borderRadiusLg,
                       indent: AppSpacing.sm,
                       endIndent: AppSpacing.sm,
-                      color: context.colors.onSurfaceVariant,
                     ),
                   ),
 
